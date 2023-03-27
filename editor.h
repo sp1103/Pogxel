@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include <QKeyEvent>
+#include <QGraphicsScene>
+#include "sequence.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Editor; }
@@ -34,7 +36,17 @@ private slots:
 private:
     void initJoren(QWidget* parent);
     void addPaletteButton(QColor color);
+    // this saved pointer for parent needs to go away -- a delete would lead to a double free (the pointer is nullptr anyway)
+    // TODO: discuss
     QWidget* parentForPaletteButtons;
+
+// ----------------- Charles -- Render ANIM ----------------
+private:
+    Sequence* sequence;
+    void initCharles();
+
+public slots:
+    void onRenderSignal(QGraphicsScene* scene);
 
 };
 #endif // EDITOR_H

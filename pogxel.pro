@@ -11,11 +11,13 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     editor.cpp \
-    palettepushbutton.cpp
+    palettepushbutton.cpp \
+    sequence.cpp
 
 HEADERS += \
     editor.h \
-    palettepushbutton.h
+    palettepushbutton.h \
+    sequence.h
 
 FORMS += \
     editor.ui
@@ -24,3 +26,6 @@ FORMS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+RESOURCES += \
+    resources.qrc

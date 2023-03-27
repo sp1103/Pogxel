@@ -8,11 +8,13 @@ Editor::Editor(QWidget *parent)
 {
     ui->setupUi(this);
     initJoren(parent);
+    initCharles();
 }
 
 Editor::~Editor()
 {
     delete ui;
+    delete sequence;
 
 }
 
@@ -68,3 +70,32 @@ void Editor::addPaletteButton(QColor color)
     }
 
 }
+
+// ----------------- Charles -- RENDER ANIM -----------------
+
+void Editor::initCharles()
+{
+    sequence = new Sequence(32, 32);
+    sequence->addLayer(QPixmap(":/graphics/images/duck_body_1.png"));
+    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_1.png"));
+    sequence->addFrame();
+    sequence->addLayer(QPixmap(":/graphics/images/duck_body_2.png"));
+    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_2.png"));
+    sequence->addFrame();
+    sequence->addLayer(QPixmap(":/graphics/images/duck_body_3.png"));
+    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_3.png"));
+    sequence->addFrame();
+    sequence->addLayer(QPixmap(":/graphics/images/duck_body_4.png"));
+    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_4.png"));
+
+    connect(sequence, &Sequence::sendScene, this, &Editor::onRenderSignal);
+    connect(ui->play_button, &QPushButton::clicked, sequence, &Sequence::playSequence);
+    connect(ui->stop_button, &QPushButton::clicked, sequence, &Sequence::stopSequence);
+}
+
+// slot to receive timeline rendered image and play it in the preview window
+void Editor::onRenderSignal(QGraphicsScene* scene)
+{
+    ui->preview_window->setScene(scene);
+}
+
