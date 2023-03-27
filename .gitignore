@@ -1,0 +1,4 @@
+build*
+*.user
+.qtc_clangd
+*autosave
