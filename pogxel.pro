@@ -10,10 +10,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    editor.cpp
+    editor.cpp \
+    palettepushbutton.cpp
 
 HEADERS += \
-    editor.h
+    editor.h \
+    palettepushbutton.h
 
 FORMS += \
     editor.ui

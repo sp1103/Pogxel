@@ -8,3 +8,9 @@
 
 ---
 
+#### Alpha Meeting Notes
+
+* build a partitioned UI from scratch
+* merge animation POC (Sam) with composite frame (Charles) -- use image layers as frame display
+* incorporate working layer (Isaac) with Editor class
+* basically copy joren's UI code into the UI in its own section of the layout
