@@ -5,7 +5,8 @@
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-    Editor w;
+    MainWorkspace canvas;
+    Editor w(canvas);
     w.show();
     return a.exec();
 }

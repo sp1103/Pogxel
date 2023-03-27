@@ -1,0 +1,26 @@
+#ifndef VISIBILITYBOX_H
+#define VISIBILITYBOX_H
+
+#include <QCheckBox>
+
+class VisibilityBox : public QCheckBox
+{
+    Q_OBJECT
+
+    int layerNumber;
+
+public:
+
+    explicit VisibilityBox(QWidget *parent = nullptr);
+    explicit VisibilityBox(int layer, QWidget *parent = nullptr);
+
+public slots:
+
+    virtual void onPress(bool);
+
+signals:
+
+    void checkClicked(int, bool);
+};
+
+#endif // VISIBILITYBOX_H

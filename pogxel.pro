@@ -9,15 +9,23 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    drawingcanvas.cpp \
+    layerbutton.cpp \
     main.cpp \
     editor.cpp \
+    mainworkspace.cpp \
     palettepushbutton.cpp \
-    sequence.cpp
+    sequence.cpp \
+    visibilitybox.cpp
 
 HEADERS += \
+    drawingcanvas.h \
     editor.h \
+    layerbutton.h \
+    mainworkspace.h \
     palettepushbutton.h \
-    sequence.h
+    sequence.h \
+    visibilitybox.h
 
 FORMS += \
     editor.ui
