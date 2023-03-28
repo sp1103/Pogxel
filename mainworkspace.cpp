@@ -72,3 +72,8 @@ void MainWorkspace::setVisibility(int pos, bool vis)
 {
     layers[pos]->setVisible(vis);
 }
+
+void MainWorkspace::setColor(QColor newColor)
+{
+    brushColor = newColor;
+}

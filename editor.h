@@ -78,6 +78,7 @@ signals:
     void layerAdded();
     void layerSelected(int);
     void layerVisibility(int, bool);
+    void changeColor(QColor);
 
 };
 #endif // EDITOR_H

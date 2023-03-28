@@ -30,6 +30,7 @@ public slots:
     void addLayer();
     void changeLayer(int);
     void setVisibility(int, bool);
+    void setColor(QColor);
 
 signals:
 
