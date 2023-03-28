@@ -49,7 +49,7 @@ void Editor::onPaletteButtonClick(QColor color)
 {
     qDebug("Color %d %d %d", color.red(), color.green(), color.blue());
     QString style = QString("background-color:rgb(%1, %2, %3)").arg(QString::number(color.red()), QString::number(color.green()), QString::number(color.blue()));
-    ui->current_color_display->setStyleSheet(style);
+    ui->color_selection_dock->setStyleSheet(style);
 
     //Tell the mainworkspace to change the color used to draw
     emit changeColor(color);
