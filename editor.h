@@ -67,7 +67,6 @@ public:
 
 public slots:
 
-    void drawScreen(QGraphicsScene* scene);
     void addLayer();
     void layerClicked(int);
     void checkBoxClicked(int, bool);

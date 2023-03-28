@@ -116,7 +116,6 @@ void Editor::initIsaac(MainWorkspace& model)
     connect(this, &Editor::layerVisibility, &model, &MainWorkspace::setVisibility);
     connect(&model, &MainWorkspace::displayScene, this, &Editor::setScene);
     connect(ui->workspace_view, &DrawingCanvas::mousePressed, &model, &MainWorkspace::drawPixel);
-    connect(&model, &MainWorkspace::imageChanged, this, &Editor::drawScreen);
     connect(this, &Editor::created, &model, &MainWorkspace::firstCall);
 
     //Emit to substitute for the creation of the canvas.
@@ -132,11 +131,6 @@ void Editor::setScene(QGraphicsScene* scene)
     //Set the canvas to display the scene, then scale the scene to match the canvas
     ui->workspace_view->setScene(scene);
     ui->workspace_view->scale(ui->workspace_view->height()/(scene->height()),ui->workspace_view->height()/(scene->width()));
-}
-
-void Editor::drawScreen(QGraphicsScene* scene)
-{
-    ui->workspace_view->setScene(scene);
 }
 
 void Editor::addLayer()

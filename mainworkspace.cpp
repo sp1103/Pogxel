@@ -43,9 +43,6 @@ void MainWorkspace::drawPixel(QPoint pos)
 
     //replace the pixmap of the current layer
     layers[currentLayer]->setPixmap(QPixmap::fromImage(image));
-
-    //Tell the view the scene has been changed
-    emit imageChanged(scene);
 }
 
 void MainWorkspace::addLayer()

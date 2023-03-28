@@ -35,7 +35,6 @@ public slots:
 signals:
 
     void displayScene(QGraphicsScene* scene);
-    void imageChanged(QGraphicsScene* scene);
 };
 
 #endif // MAINWORKSPACE_H
