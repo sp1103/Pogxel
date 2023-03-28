@@ -14,9 +14,11 @@ SOURCES += \
     layerbutton.cpp \
     main.cpp \
     editor.cpp \
+    paletteform.cpp \
     palettepushbutton.cpp \
-    reorganizationwindow.cpp \
     sequence.cpp \
+    timelineform.cpp \
+    toolform.cpp \
     visibilitybox.cpp
 
 HEADERS += \
@@ -24,15 +26,19 @@ HEADERS += \
     drawingcanvas.h \
     editor.h \
     layerbutton.h \
+    paletteform.h \
     palettepushbutton.h \
-    reorganizationwindow.h \
     sequence.h \
+    timelineform.h \
+    toolform.h \
     visibilitybox.h
 
 FORMS += \
     colorselectionform.ui \
     editor.ui \
-    reorganizationwindow.ui
+    paletteform.ui \
+    timelineform.ui \
+    toolform.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
