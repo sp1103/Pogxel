@@ -15,8 +15,18 @@ public:
     explicit PaletteForm(QWidget *parent = nullptr);
     ~PaletteForm();
 
+public slots:
+    void onPaletteButtonClick(QColor color);
+    void addPalette(QColor);
+
 private:
     Ui::PaletteForm *ui;
+    QWidget* parentForPaletteButtons;
+    size_t currentPaletteColumn;
+    size_t currentPaletteRow;
+
+    void addPaletteButton(QColor color);
+
 };
 
 #endif // PALETTEFORM_H

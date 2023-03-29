@@ -42,7 +42,7 @@ void Editor::initJoren(QWidget* parent) {
 
     // Button For Adding
 
-    connect(ui->color_add_button, &QPushButton::clicked, this, &Editor::addPalette);
+    //connect(ui->color_add_button, &QPushButton::clicked, this, &Editor::addPalette);
 }
 
 void Editor::onPaletteButtonClick(QColor color)
@@ -64,7 +64,7 @@ void Editor::addPaletteButton(QColor color)
 {
     PalettePushButton* paletteButton = new PalettePushButton(parentForPaletteButtons, color);
     connect(paletteButton, &PalettePushButton::sendColor, this, &Editor::onPaletteButtonClick);
-    ui->pallette_container->addWidget(paletteButton, currentPaletteRow, currentPaletteColumn);
+    //ui->palette_container->addWidget(paletteButton, currentPaletteRow, currentPaletteColumn);
 
     qDebug("%d, %d", (int)currentPaletteColumn, (int)currentPaletteRow);
 
