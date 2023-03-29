@@ -43,7 +43,7 @@
         <set>Qt::AlignCenter</set>
        </property>
       </widget>
-      <widget class="QGraphicsView" name="workspace_view">
+      <widget class="DrawingCanvas" name="workspace_view">
        <property name="geometry">
         <rect>
          <x>130</x>
@@ -142,6 +142,23 @@
     </layout>
    </widget>
   </widget>
+  <widget class="QDockWidget" name="layers_dock">
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="ld_contents">
+    <widget class="LayersForm" name="layers_widget" native="true">
+     <property name="geometry">
+      <rect>
+       <x>9</x>
+       <y>9</y>
+       <width>107</width>
+       <height>172</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+  </widget>
   <action name="actionEdit">
    <property name="text">
     <string>Save</string>
@@ -163,6 +180,17 @@
    <class>ColorSelectionForm</class>
    <extends>QWidget</extends>
    <header>colorselectionform.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>DrawingCanvas</class>
+   <extends>QGraphicsView</extends>
+   <header>drawingcanvas.h</header>
+  </customwidget>
+  <customwidget>
+   <class>LayersForm</class>
+   <extends>QWidget</extends>
+   <header>layersform.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

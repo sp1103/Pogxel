@@ -55,28 +55,16 @@ public slots:
 
 private:
 
-    QPushButton* currentLayer;
-    QVector<QPushButton*> layerButtons;
-    QVector<QCheckBox*> layerChecks;
-
     void initIsaac(MainWorkspace& model);
-
-public:
-
-    void setScene(QGraphicsScene* scene);
 
 public slots:
 
-    void addLayer();
-    void layerClicked(int);
-    void checkBoxClicked(int, bool);
+    void setScene(QGraphicsScene* scene);
 
 signals:
 
     void created(int, int, int, QColor);
-    void layerAdded();
-    void layerSelected(int);
-    void layerVisibility(int, bool);
+    void setUpLayers();
     void changeColor(QColor);
 
 };

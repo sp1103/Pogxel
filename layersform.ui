@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LayersForm</class>
+ <widget class="QWidget" name="LayersForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>200</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <widget class="QWidget" name="gridLayoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>-1</x>
+     <y>-1</y>
+     <width>201</width>
+     <height>271</height>
+    </rect>
+   </property>
+   <layout class="QGridLayout" name="layersGrid">
+    <item row="0" column="0">
+     <widget class="QLabel" name="layersLabel">
+      <property name="text">
+       <string>Layer                                        </string>
+      </property>
+     </widget>
+    </item>
+    <item row="0" column="1">
+     <widget class="QLabel" name="visibilityLabel">
+      <property name="text">
+       <string>O</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QPushButton" name="addLayerButton">
+   <property name="geometry">
+    <rect>
+     <x>25</x>
+     <y>270</y>
+     <width>150</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Add Layer</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

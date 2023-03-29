@@ -18,7 +18,6 @@ Editor::~Editor()
 {
     delete ui;
     delete sequence;
-    delete currentLayer;
 }
 
 void Editor::keyPressEvent(QKeyEvent* event)
@@ -110,20 +109,17 @@ void Editor::onRenderSignal(QGraphicsScene* scene)
 void Editor::initIsaac(MainWorkspace& model)
 {   
     connect(this, &Editor::changeColor, &model, &MainWorkspace::setColor);
-    connect(ui->addLayer, &QPushButton::clicked, this, &Editor::addLayer);
-    connect(this, &Editor::layerAdded, &model, &MainWorkspace::addLayer);
-    connect(this, &Editor::layerSelected, &model, &MainWorkspace::changeLayer);
-    connect(this, &Editor::layerVisibility, &model, &MainWorkspace::setVisibility);
+    connect(ui->layers_widget, &LayersForm::layerAdded, &model, &MainWorkspace::addLayer);
+    connect(ui->layers_widget, &LayersForm::layerSelected, &model, &MainWorkspace::changeLayer);
+    connect(ui->layers_widget, &LayersForm::layerVisibility, &model, &MainWorkspace::setVisibility);
     connect(&model, &MainWorkspace::displayScene, this, &Editor::setScene);
     connect(ui->workspace_view, &DrawingCanvas::mousePressed, &model, &MainWorkspace::drawPixel);
     connect(this, &Editor::created, &model, &MainWorkspace::firstCall);
+    connect(this, &Editor::setUpLayers, ui->layers_widget, &LayersForm::setUp);
 
     //Emit to substitute for the creation of the canvas.
     emit created(64,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(98, 73, 127, 255));
-
-    addLayer();
-    currentLayer = layerButtons[0];
-    layerClicked(0);
+    emit setUpLayers();
 }
 
 void Editor::setScene(QGraphicsScene* scene)
@@ -131,43 +127,6 @@ void Editor::setScene(QGraphicsScene* scene)
     //Set the canvas to display the scene, then scale the scene to match the canvas
     ui->workspace_view->setScene(scene);
     ui->workspace_view->scale(ui->workspace_view->height()/(scene->height()),ui->workspace_view->height()/(scene->width()));
-}
-
-void Editor::addLayer()
-{
-    //Create a new push button and add a connection to the layerClicked method
-    LayerButton* newLayer = new LayerButton(ui->layerGrid->count()/2 - 1, "Layer_" + QString::number(ui->layerGrid->count()/2 - 1));
-    newLayer->connect(newLayer, &LayerButton::buttonClicked, this, &Editor::layerClicked);
-    newLayer->setCheckable(true);
-
-    //Add the new push button to the vector and ui, then tell the model a layer has been added
-    layerButtons.append(newLayer);
-    ui->layerGrid->addWidget(newLayer);
-    emit layerAdded();
-
-    //Create a new check box and add a connection to the checkBoxClicked method
-    VisibilityBox* newCheckBox = new VisibilityBox((ui->layerGrid->count()-1)/2 - 1);
-    newCheckBox->connect(newCheckBox, &VisibilityBox::checkClicked, this, &Editor::checkBoxClicked);
-    newCheckBox->toggle();
-
-    //Add the checkbox to the ui and the vector. (Checkbox Vector is temporary for testing)
-    layerChecks.append(newCheckBox);
-    ui->layerGrid->addWidget(newCheckBox);
-}
-
-void Editor::layerClicked(int layer)
-{
-
-    //Turn off the previous layer
-    currentLayer->toggle();
-    currentLayer = layerButtons[layer];
-
-    emit layerSelected(layer);
-}
-
-void Editor::checkBoxClicked(int layer, bool value)
-{
-    emit layerVisibility(layer, value);
 }
 
 

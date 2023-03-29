@@ -12,6 +12,7 @@ SOURCES += \
     colorselectionform.cpp \
     drawingcanvas.cpp \
     layerbutton.cpp \
+    layersform.cpp \
     main.cpp \
     editor.cpp \
     paletteform.cpp \
@@ -19,23 +20,27 @@ SOURCES += \
     sequence.cpp \
     timelineform.cpp \
     toolform.cpp \
-    visibilitybox.cpp
+    visibilitybox.cpp \
+    mainworkspace.cpp
 
 HEADERS += \
     colorselectionform.h \
     drawingcanvas.h \
     editor.h \
     layerbutton.h \
+    layersform.h \
     paletteform.h \
     palettepushbutton.h \
     sequence.h \
     timelineform.h \
     toolform.h \
-    visibilitybox.h
+    visibilitybox.h \
+    mainworkspace.h
 
 FORMS += \
     colorselectionform.ui \
     editor.ui \
+    layersform.ui \
     paletteform.ui \
     timelineform.ui \
     toolform.ui
