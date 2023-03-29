@@ -63,7 +63,7 @@
      <x>0</x>
      <y>0</y>
      <width>1116</width>
-     <height>21</height>
+     <height>17</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -143,6 +143,9 @@
    </widget>
   </widget>
   <widget class="QDockWidget" name="layers_dock">
+   <property name="windowTitle">
+    <string>Layers</string>
+   </property>
    <attribute name="dockWidgetArea">
     <number>2</number>
    </attribute>
