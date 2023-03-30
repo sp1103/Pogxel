@@ -23,6 +23,8 @@ public:
     void deleteCurrentFrame();
     void deleteCurrentLayer();
 
+    void sendFirstFrame();
+
 private:
     // holds scenes as frames, there IS a memory leak associated with this, we need
     // to implement pointer deletion every time we remove a pointer from this list

@@ -25,13 +25,6 @@
          </property>
         </widget>
        </item>
-       <item row="1" column="0">
-        <widget class="QPushButton" name="addLayerButton">
-         <property name="text">
-          <string>Add Layer</string>
-         </property>
-        </widget>
-       </item>
        <item row="0" column="1">
         <widget class="QLabel" name="visibilityLabel">
          <property name="text">
@@ -42,6 +35,13 @@
       </layout>
      </item>
     </layout>
+   </item>
+   <item row="1" column="0">
+    <widget class="QPushButton" name="addLayerButton">
+     <property name="text">
+      <string>Add Layer</string>
+     </property>
+    </widget>
    </item>
   </layout>
  </widget>

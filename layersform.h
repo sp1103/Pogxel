@@ -27,6 +27,7 @@ public slots:
     void addLayer();
     void layerClicked(int);
     void checkBoxClicked(int, bool);
+    void displayLayers(int);
 
 signals:
 
@@ -36,6 +37,8 @@ signals:
 
 private:
     Ui::LayersForm *ui;
+
+    void addLayerToDisplay();
 };
 
 #endif // LAYERSFORM_H

@@ -107,3 +107,8 @@ void Sequence::playSequence() {
 void Sequence::stopSequence() {
     frameTimer->stop();
 }
+
+void Sequence::sendFirstFrame()
+{
+    emit sendScene(frames.value(0));
+}

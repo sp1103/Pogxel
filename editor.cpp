@@ -70,15 +70,23 @@ void Editor::initIsaac(MainWorkspace& model)
     connect(this, &Editor::created, &model, &MainWorkspace::firstCall);
     connect(this, &Editor::setUpLayers, ui->layers_widget, &LayersForm::setUp);
 
+    connect(sequence, &Sequence::sendScene, &model, &MainWorkspace::openScene);
+    connect(&model, &MainWorkspace::sendLayers, ui->layers_widget, &LayersForm::displayLayers);
+
     //Emit to substitute for the creation of the canvas.
-    emit created(64,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(98, 73, 127, 255));
+    emit created(64,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
     emit setUpLayers();
+
+    //Get the first frame of the sequence
+    sequence->sendFirstFrame();
 }
 
 void Editor::setScene(QGraphicsScene* scene)
 {
     //Set the canvas to display the scene, then scale the scene to match the canvas
     ui->workspace_view->setScene(scene);
+
+    ui->workspace_view->resetTransform();
     ui->workspace_view->scale(ui->workspace_view->height()/(scene->height()),ui->workspace_view->height()/(scene->width()));
 }
 

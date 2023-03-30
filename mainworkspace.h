@@ -31,10 +31,12 @@ public slots:
     void changeLayer(int);
     void setVisibility(int, bool);
     void setColor(QColor);
+    void openScene(QGraphicsScene*);
 
 signals:
 
     void displayScene(QGraphicsScene* scene);
+    void sendLayers(int);
 };
 
 #endif // MAINWORKSPACE_H

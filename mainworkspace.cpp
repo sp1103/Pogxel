@@ -6,11 +6,13 @@ MainWorkspace::MainWorkspace()
 
 MainWorkspace::~MainWorkspace()
 {
+    /*
     for(QGraphicsPixmapItem* pixmap : layers)
     {
         delete pixmap;
     }
     layers.clear();
+    */
 }
 
 void MainWorkspace::firstCall(int pixel, int canvasL, int canvasH, QColor startColor)
@@ -73,4 +75,22 @@ void MainWorkspace::setVisibility(int pos, bool vis)
 void MainWorkspace::setColor(QColor newColor)
 {
     brushColor = newColor;
+}
+
+void MainWorkspace::openScene(QGraphicsScene* newScene)
+{
+    scene = newScene;
+
+    currentLayer = 0;
+    layers.clear();
+
+    for(auto pixmap : scene->items())
+    {
+        layers.push_back((QGraphicsPixmapItem*) pixmap);
+    }
+
+    image = layers[currentLayer]->pixmap().toImage();
+
+    emit sendLayers(layers.size());
+    emit displayScene(scene);
 }
