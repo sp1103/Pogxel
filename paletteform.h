@@ -17,15 +17,15 @@ public:
 
 public slots:
     void onPaletteButtonClick(QColor color);
-    void addPalette(QColor);
+    void addPaletteButton(QColor);
+
+signals:
+    void setCurrentColor(QColor color);
 
 private:
     Ui::PaletteForm *ui;
     size_t currentPaletteColumn;
     size_t currentPaletteRow;
-
-    void addPaletteButton(QColor color);
-
 };
 
 #endif // PALETTEFORM_H

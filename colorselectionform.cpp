@@ -6,7 +6,7 @@ ColorSelectionForm::ColorSelectionForm(QWidget *parent) :
     ui(new Ui::ColorSelectionForm)
 {
     ui->setupUi(this);
-    connect(ui->add_color_button, &QPushButton::clicked, &ColorSelectionForm::onAddColorClicked);
+    connect(ui->add_color_button, &QPushButton::clicked, this, &ColorSelectionForm::onAddColorClicked);
 }
 
 ColorSelectionForm::~ColorSelectionForm()

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>241</width>
-    <height>281</height>
+    <width>852</width>
+    <height>530</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -25,17 +25,17 @@
          </property>
         </widget>
        </item>
-       <item row="0" column="1">
-        <widget class="QLabel" name="visibilityLabel">
-         <property name="text">
-          <string>O</string>
-         </property>
-        </widget>
-       </item>
        <item row="1" column="0">
         <widget class="QPushButton" name="addLayerButton">
          <property name="text">
           <string>Add Layer</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLabel" name="visibilityLabel">
+         <property name="text">
+          <string>O</string>
          </property>
         </widget>
        </item>

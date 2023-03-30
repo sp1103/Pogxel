@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1116</width>
-    <height>675</height>
+    <width>1253</width>
+    <height>774</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,22 +17,22 @@
    <layout class="QGridLayout" name="gridLayout_2">
     <item row="5" column="2">
      <widget class="QWidget" name="viewport" native="true">
-      <widget class="QGraphicsView" name="preview_window">
+      <widget class="DrawingCanvas" name="workspace_view">
        <property name="geometry">
         <rect>
-         <x>640</x>
-         <y>20</y>
-         <width>161</width>
-         <height>151</height>
+         <x>40</x>
+         <y>40</y>
+         <width>501</width>
+         <height>461</height>
         </rect>
        </property>
       </widget>
       <widget class="QLabel" name="label">
        <property name="geometry">
         <rect>
-         <x>690</x>
-         <y>0</y>
-         <width>62</width>
+         <x>620</x>
+         <y>20</y>
+         <width>51</width>
          <height>16</height>
         </rect>
        </property>
@@ -43,13 +43,13 @@
         <set>Qt::AlignCenter</set>
        </property>
       </widget>
-      <widget class="DrawingCanvas" name="workspace_view">
+      <widget class="QGraphicsView" name="preview_window">
        <property name="geometry">
         <rect>
-         <x>130</x>
-         <y>60</y>
-         <width>481</width>
-         <height>441</height>
+         <x>560</x>
+         <y>40</y>
+         <width>171</width>
+         <height>161</height>
         </rect>
        </property>
       </widget>
@@ -62,7 +62,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1116</width>
+     <width>1253</width>
      <height>21</height>
     </rect>
    </property>
@@ -107,7 +107,7 @@
    <widget class="QWidget" name="pd_contents">
     <layout class="QGridLayout" name="gridLayout_3">
      <item row="0" column="0">
-      <widget class="QWidget" name="pd_widget" native="true"/>
+      <widget class="PaletteForm" name="pd_widget" native="true"/>
      </item>
     </layout>
    </widget>
@@ -137,7 +137,7 @@
    <widget class="QWidget" name="tooldoc_contents">
     <layout class="QGridLayout" name="gridLayout_5">
      <item row="0" column="0">
-      <widget class="QWidget" name="tooldoc_widget" native="true"/>
+      <widget class="ToolForm" name="tooldoc_widget" native="true"/>
      </item>
     </layout>
    </widget>
@@ -150,16 +150,11 @@
     <number>2</number>
    </attribute>
    <widget class="QWidget" name="ld_contents">
-    <widget class="LayersForm" name="layers_widget" native="true">
-     <property name="geometry">
-      <rect>
-       <x>9</x>
-       <y>9</y>
-       <width>107</width>
-       <height>172</height>
-      </rect>
-     </property>
-    </widget>
+    <layout class="QGridLayout" name="gridLayout_8">
+     <item row="0" column="0">
+      <widget class="LayersForm" name="layers_widget" native="true"/>
+     </item>
+    </layout>
    </widget>
   </widget>
   <action name="actionEdit">
@@ -200,6 +195,18 @@
    <class>TimelineForm</class>
    <extends>QWidget</extends>
    <header>timelineform.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>PaletteForm</class>
+   <extends>QWidget</extends>
+   <header>paletteform.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ToolForm</class>
+   <extends>QWidget</extends>
+   <header>toolform.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

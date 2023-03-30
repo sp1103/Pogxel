@@ -8,6 +8,7 @@
 #include <QCheckBox>
 #include "sequence.h"
 #include "mainworkspace.h"
+#include "colorselection.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Editor; }
@@ -23,25 +24,10 @@ public:
 
 private:
     Ui::Editor *ui;
+    ColorSelection colorWheel;
 
 protected:
     void keyPressEvent(QKeyEvent* event);
-
-// ---------------- JOREN - PALLETTE -------------
-
-    size_t currentPaletteColumn;
-    size_t currentPaletteRow;
-
-private slots:
-    void onPaletteButtonClick(QColor color);
-    void addPalette();
-
-private:
-    void initJoren(QWidget* parent);
-    void addPaletteButton(QColor color);
-    // this saved pointer for parent needs to go away -- a delete would lead to a double free (the pointer is nullptr anyway)
-    // TODO: discuss
-    QWidget* parentForPaletteButtons;
 
 // ----------------- Charles -- Render ANIM ----------------
 private:

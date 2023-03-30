@@ -28,11 +28,6 @@ PaletteForm::~PaletteForm()
     delete ui;
 }
 
-void PaletteForm::addPalette(QColor color)
-{
-    addPaletteButton(color);
-}
-
 void PaletteForm::addPaletteButton(QColor color)
 {
     PalettePushButton* paletteButton = new PalettePushButton(this, color);
@@ -47,4 +42,10 @@ void PaletteForm::addPaletteButton(QColor color)
         currentPaletteRow++;
         currentPaletteColumn = 0;
     }
+}
+
+// emits signal when one of the existing palette colors is clicked with the color of that button
+void PaletteForm::onPaletteButtonClick(QColor color)
+{
+    emit setCurrentColor(color);
 }
