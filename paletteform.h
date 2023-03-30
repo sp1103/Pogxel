@@ -21,7 +21,6 @@ public slots:
 
 private:
     Ui::PaletteForm *ui;
-    QWidget* parentForPaletteButtons;
     size_t currentPaletteColumn;
     size_t currentPaletteRow;
 

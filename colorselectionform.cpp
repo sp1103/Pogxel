@@ -6,9 +6,15 @@ ColorSelectionForm::ColorSelectionForm(QWidget *parent) :
     ui(new Ui::ColorSelectionForm)
 {
     ui->setupUi(this);
+    connect(ui->add_color_button, &QPushButton::clicked, &ColorSelectionForm::onAddColorClicked);
 }
 
 ColorSelectionForm::~ColorSelectionForm()
 {
     delete ui;
+}
+
+void ColorSelectionForm::onAddColorClicked()
+{
+    emit addColorToPalette();
 }

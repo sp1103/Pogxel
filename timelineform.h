@@ -17,6 +17,14 @@ public:
 
 private:
     Ui::TimelineForm *ui;
+
+signals:
+    void playButtonClicked();
+    void stopButtonClicked();
+
+public slots:
+    void onPlayButtonClicked();
+    void onStopButtonClicked();
 };
 
 #endif // TIMELINEFORM_H

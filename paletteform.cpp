@@ -1,7 +1,6 @@
 #include "paletteform.h"
 #include "ui_paletteform.h"
 #include "palettepushbutton.h"
-#include "qdebug.h"
 
 PaletteForm::PaletteForm(QWidget* parent) :
     QWidget(parent),
@@ -10,8 +9,6 @@ PaletteForm::PaletteForm(QWidget* parent) :
     ui->setupUi(this);
 
     // ---------------- JOREN - PALLETTE -------------
-
-        parentForPaletteButtons = parent;
 
         currentPaletteColumn = 0;
         currentPaletteRow = 0;
@@ -24,6 +21,11 @@ PaletteForm::PaletteForm(QWidget* parent) :
         // Button For Adding
 
         //connect(ui->color_add_button, &QPushButton::clicked, this, &PaletteForm::addPalette);
+}
+
+PaletteForm::~PaletteForm()
+{
+    delete ui;
 }
 
 void PaletteForm::addPalette(QColor color)
@@ -45,9 +47,4 @@ void PaletteForm::addPaletteButton(QColor color)
         currentPaletteRow++;
         currentPaletteColumn = 0;
     }
-}
-
-PaletteForm::~PaletteForm()
-{
-    delete ui;
 }

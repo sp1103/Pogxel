@@ -17,6 +17,12 @@ public:
 
 private:
     Ui::ColorSelectionForm *ui;
+
+signals:
+    void addColorToPalette();
+
+public slots:
+    void onAddColorClicked();
 };
 
 #endif // COLORSELECTIONFORM_H

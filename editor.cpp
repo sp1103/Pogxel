@@ -3,6 +3,7 @@
 #include "palettepushbutton.h"
 #include "layerbutton.h"
 #include "visibilitybox.h"
+#include "timelineform.h"
 
 Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     : QMainWindow(parent)
@@ -94,8 +95,8 @@ void Editor::initCharles()
     sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_4.png"));
 
     connect(sequence, &Sequence::sendScene, this, &Editor::onRenderSignal);
-    connect(ui->play_button, &QPushButton::clicked, sequence, &Sequence::playSequence);
-    connect(ui->stop_button, &QPushButton::clicked, sequence, &Sequence::stopSequence);
+    connect(ui->td_widget, &TimelineForm::playButtonClicked, sequence, &Sequence::playSequence);
+    connect(ui->td_widget, &TimelineForm::stopButtonClicked, sequence, &Sequence::stopSequence);
 }
 
 // slot to receive timeline rendered image and play it in the preview window
