@@ -2,6 +2,7 @@
 
 MainWorkspace::MainWorkspace()
 {
+    currentTool = 1;
 }
 
 MainWorkspace::~MainWorkspace()
@@ -40,8 +41,16 @@ void MainWorkspace::drawPixel(QPoint pos)
     int x = (pos.x() - (canvasLength-canvasHeight)/2) * scene->width() / canvasHeight + 1;
     int y = pos.y() * scene->height() /canvasHeight;
 
-    //Set the clicked on pixel to the current brush color
-    image.setPixel(x, y, brushColor.rgba());
+    if(currentTool == 1) //Pen tool
+    {
+        //Set the clicked on pixel to the current brush color
+        image.setPixel(x, y, brushColor.rgba());
+    }
+    else if(currentTool == 0) //Eraser tool
+    {
+        //Set the clicked on pixel to a blank pixel
+        image.setPixel(x, y, qRgba(0, 0, 0, 0));
+    }
 
     //replace the pixmap of the current layer
     layers[currentLayer]->setPixmap(QPixmap::fromImage(image));
@@ -93,4 +102,9 @@ void MainWorkspace::openScene(QGraphicsScene* newScene)
 
     emit sendLayers(layers.size());
     emit displayScene(scene);
+}
+
+void MainWorkspace::setTool(int tool)
+{
+    currentTool = tool;
 }

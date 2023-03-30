@@ -15,6 +15,15 @@ public:
     explicit ToolForm(QWidget *parent = nullptr);
     ~ToolForm();
 
+public slots:
+
+    void onPenToolClicked();
+    void onEraserToolClicked();
+
+signals:
+
+    void toolSelected(int);
+
 private:
     Ui::ToolForm *ui;
 };

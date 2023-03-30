@@ -73,6 +73,8 @@ void Editor::initIsaac(MainWorkspace& model)
     connect(sequence, &Sequence::sendScene, &model, &MainWorkspace::openScene);
     connect(&model, &MainWorkspace::sendLayers, ui->layers_widget, &LayersForm::displayLayers);
 
+    connect(ui->tooldoc_widget, &ToolForm::toolSelected, &model, &MainWorkspace::setTool);
+
     //Emit to substitute for the creation of the canvas.
     emit created(64,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
     emit setUpLayers();

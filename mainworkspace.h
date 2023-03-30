@@ -18,6 +18,7 @@ class MainWorkspace : public QObject
     int pixelRatio;
     int canvasLength;
     int canvasHeight;
+    int currentTool;
 
 public:
     MainWorkspace();
@@ -32,6 +33,7 @@ public slots:
     void setVisibility(int, bool);
     void setColor(QColor);
     void openScene(QGraphicsScene*);
+    void setTool(int);
 
 signals:
 
