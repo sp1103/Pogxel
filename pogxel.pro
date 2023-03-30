@@ -9,43 +9,43 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    colorselection.cpp \
-    colorselectionform.cpp \
     drawingcanvas.cpp \
+    form_colorselection.cpp \
+    form_layers.cpp \
+    form_palette.cpp \
+    form_timeline.cpp \
+    form_tools.cpp \
     layerbutton.cpp \
-    layersform.cpp \
     main.cpp \
     editor.cpp \
-    paletteform.cpp \
+    model_colorselection.cpp \
+    model_sequence.cpp \
     palettepushbutton.cpp \
-    sequence.cpp \
-    timelineform.cpp \
-    toolform.cpp \
     visibilitybox.cpp \
     mainworkspace.cpp
 
 HEADERS += \
-    colorselection.h \
-    colorselectionform.h \
     drawingcanvas.h \
     editor.h \
+    form_colorselection.h \
+    form_layers.h \
+    form_palette.h \
+    form_timeline.h \
+    form_tools.h \
     layerbutton.h \
-    layersform.h \
-    paletteform.h \
+    model_colorselection.h \
+    model_sequence.h \
     palettepushbutton.h \
-    sequence.h \
-    timelineform.h \
-    toolform.h \
     visibilitybox.h \
     mainworkspace.h
 
 FORMS += \
-    colorselectionform.ui \
     editor.ui \
-    layersform.ui \
-    paletteform.ui \
-    timelineform.ui \
-    toolform.ui
+    form_colorselection.ui \
+    form_layers.ui \
+    form_palette.ui \
+    form_timeline.ui \
+    form_tools.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

@@ -1,4 +1,4 @@
-#include "sequence.h"
+#include "model_sequence.h"
 
 // floating widget for now
 Sequence::Sequence(unsigned int sizeX, unsigned int sizeY, QWidget *parent)

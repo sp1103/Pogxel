@@ -1,5 +1,5 @@
-#ifndef COLORSELECTIONFORM_H
-#define COLORSELECTIONFORM_H
+#ifndef FORM_COLORSELECTION_H
+#define FORM_COLORSELECTION_H
 
 #include <QWidget>
 
@@ -25,4 +25,4 @@ public slots:
     void onAddColorClicked();
 };
 
-#endif // COLORSELECTIONFORM_H
+#endif // FORM_COLORSELECTION_H

@@ -1,5 +1,5 @@
-#ifndef PALETTEFORM_H
-#define PALETTEFORM_H
+#ifndef FORM_PALETTE_H
+#define FORM_PALETTE_H
 
 #include <QWidget>
 
@@ -28,4 +28,4 @@ private:
     size_t currentPaletteRow;
 };
 
-#endif // PALETTEFORM_H
+#endif // FORM_PALETTE_H

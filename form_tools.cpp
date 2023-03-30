@@ -1,4 +1,4 @@
-#include "toolform.h"
+#include "form_tools.h"
 #include "ui_toolform.h"
 
 ToolForm::ToolForm(QWidget *parent) :

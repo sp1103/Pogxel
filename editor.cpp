@@ -1,7 +1,7 @@
 #include "editor.h"
 #include "ui_editor.h"
-#include "timelineform.h"
-#include "paletteform.h"
+#include "form_timeline.h"
+#include "form_palette.h"
 
 Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     : QMainWindow(parent)

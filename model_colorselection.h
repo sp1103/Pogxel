@@ -1,5 +1,5 @@
-#ifndef COLORSELECTION_H
-#define COLORSELECTION_H
+#ifndef MODEL_COLORSELECTION_H
+#define MODEL_COLORSELECTION_H
 
 #include <QObject>
 #include <QColor>
@@ -21,4 +21,4 @@ public slots:
 
 };
 
-#endif // COLORSELECTION_H
+#endif // MODEL_COLORSELECTION_H

@@ -1,5 +1,5 @@
-#ifndef TIMELINEFORM_H
-#define TIMELINEFORM_H
+#ifndef FORM_TIMELINE_H
+#define FORM_TIMELINE_H
 
 #include <QWidget>
 
@@ -27,4 +27,4 @@ public slots:
     void onStopButtonClicked();
 };
 
-#endif // TIMELINEFORM_H
+#endif // FORM_TIMELINE_H

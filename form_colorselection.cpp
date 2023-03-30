@@ -1,4 +1,4 @@
-#include "colorselectionform.h"
+#include "form_colorselection.h"
 #include "ui_colorselectionform.h"
 
 ColorSelectionForm::ColorSelectionForm(QWidget *parent) :

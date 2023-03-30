@@ -1,5 +1,5 @@
-#ifndef SEQUENCE_H
-#define SEQUENCE_H
+#ifndef MODEL_SEQUENCE_H
+#define MODEL_SEQUENCE_H
 
 #include <QWidget>
 #include <QTimer>
@@ -67,4 +67,4 @@ public slots:
 
 };
 
-#endif // SEQUENCE_H
+#endif // MODEL_SEQUENCE_H

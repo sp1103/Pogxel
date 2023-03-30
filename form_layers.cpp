@@ -1,4 +1,4 @@
-#include "layersform.h"
+#include "form_layers.h"
 #include "ui_layersform.h"
 #include "visibilitybox.h"
 #include "layerbutton.h"

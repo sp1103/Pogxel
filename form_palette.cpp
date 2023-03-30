@@ -1,4 +1,4 @@
-#include "paletteform.h"
+#include "form_palette.h"
 #include "ui_paletteform.h"
 #include "palettepushbutton.h"
 

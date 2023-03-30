@@ -1,4 +1,4 @@
-#include "colorselection.h"
+#include "model_colorselection.h"
 
 
 ColorSelection::ColorSelection(QObject *parent)

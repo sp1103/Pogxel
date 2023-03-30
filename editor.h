@@ -6,9 +6,9 @@
 #include <QGraphicsScene>
 #include <QPushButton>
 #include <QCheckBox>
-#include "sequence.h"
+#include "model_sequence.h"
 #include "mainworkspace.h"
-#include "colorselection.h"
+#include "model_colorselection.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Editor; }

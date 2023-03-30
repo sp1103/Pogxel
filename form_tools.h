@@ -1,5 +1,5 @@
-#ifndef TOOLFORM_H
-#define TOOLFORM_H
+#ifndef FORM_TOOLS_H
+#define FORM_TOOLS_H
 
 #include <QWidget>
 
@@ -28,4 +28,4 @@ private:
     Ui::ToolForm *ui;
 };
 
-#endif // TOOLFORM_H
+#endif // FORM_TOOLS_H

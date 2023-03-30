@@ -1,5 +1,5 @@
-#ifndef LAYERSFORM_H
-#define LAYERSFORM_H
+#ifndef FORM_LAYERS_H
+#define FORM_LAYERS_H
 
 #include <QWidget>
 #include <QPushButton>
@@ -41,4 +41,4 @@ private:
     void addLayerToDisplay();
 };
 
-#endif // LAYERSFORM_H
+#endif // FORM_LAYERS_H
