@@ -48,6 +48,7 @@ void Sequence::addFrame() {
 //    if (frames.size() == 20) { //Some max to be decided
 //        //Show error message
 //    }
+    qDebug() << "Frame added"; //Just for testing purposes
     frames.insert(++activeFrame, new QGraphicsScene(QRect(0, 0, size.width(), size.height()))); //Otherwise add new frame
 }
 
@@ -60,6 +61,10 @@ void Sequence::addLayer(QPixmap layer)
 
 void Sequence::deleteCurrentFrame()
 {
+    qDebug() << "Frame deleted"; //Just for testing purposes
+    if (frames.size() == 1) {
+        return; //Want to prevent last frame from being deleted and causing a crash
+    }
     frames.removeAt(activeFrame);
 }
 
@@ -87,6 +92,9 @@ void Sequence::setFrameRate(unsigned int framesPerSecond) {
 // frame duration) until playback stops.
 // the sequence can be started from a button click, or continued by the timer.
 void Sequence::playSequence() {
+    if (frameDuration == 0) {
+        stopSequence(); //Should fix the crash
+    }
     activeFrame++;
     if (activeFrame >= frames.size())
         activeFrame = 0;

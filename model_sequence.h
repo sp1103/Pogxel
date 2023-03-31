@@ -18,9 +18,7 @@ public:
     Sequence(unsigned int sizeX, unsigned int sizeY, QWidget* parent = nullptr);
     ~Sequence();
 
-    void addFrame();
     void addLayer(QPixmap layer);
-    void deleteCurrentFrame();
     void deleteCurrentLayer();
 
     void sendFirstFrame();
@@ -64,6 +62,10 @@ public slots:
     void playSequence();
     // stop button pressed
     void stopSequence();
+    // add frame button pressed
+    void addFrame();
+    // delete frame button pressed
+    void deleteCurrentFrame();
 
 };
 
