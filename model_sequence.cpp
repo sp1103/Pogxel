@@ -83,11 +83,7 @@ void Sequence::setFrameRate(unsigned int framesPerSecond) {
     // we convert to miliseconds per frame here, for the timer
     // not concerned about integer division precision -- frame rates
     // will be much lower than 1000
-    if (framesPerSecond == 0) {
-        stopSequence(); //Should fix the crash
-        return;
-    }
-    frameDuration = 1000 / framesPerSecond;
+    frameDuration = 1000 / (framesPerSecond+1);
 }
 
 // this renders the stack of layers in the current frame to an image to be sent

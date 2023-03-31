@@ -8,7 +8,6 @@ TimelineForm::TimelineForm(QWidget *parent) :
     ui->setupUi(this);
 
     //Populate frame rate box
-    ui->frame_rate_box->addItem("0");
     ui->frame_rate_box->addItem("1");
     ui->frame_rate_box->addItem("2");
     ui->frame_rate_box->addItem("3");
