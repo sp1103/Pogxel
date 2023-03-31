@@ -90,7 +90,7 @@ void Sequence::playSequence() {
     activeFrame++;
     if (activeFrame >= frames.size())
         activeFrame = 0;
-    emit sendScene(frames.value(activeFrame));
+    emit activeScene(frames.value(activeFrame));
     frameTimer->start(frameDuration);
 
     // by using a while loop here we freeze the UI -- this is blocking
@@ -110,5 +110,5 @@ void Sequence::stopSequence() {
 
 void Sequence::sendFirstFrame()
 {
-    emit sendScene(frames.value(0));
+    emit activeScene(frames.value(0));
 }

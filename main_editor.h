@@ -6,7 +6,6 @@
 #include <QGraphicsScene>
 #include <QPushButton>
 #include <QCheckBox>
-#include "model_sequence.h"
 #include "main_workspace.h"
 #include "model_colorselection.h"
 
@@ -28,16 +27,6 @@ private:
 
 protected:
     void keyPressEvent(QKeyEvent* event);
-
-// ----------------- Charles -- Render ANIM ----------------
-private:
-    Sequence* sequence;
-    void initCharles();
-
-public slots:
-    void onRenderSignal(QGraphicsScene* scene);
-
-// ----------------- Isaac -- Pixel Editing ----------------
 
 private:
 

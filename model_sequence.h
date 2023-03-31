@@ -49,7 +49,7 @@ private:
 signals:
     // will emit a single-layer pixmap the preview window can display
     // (or that can be displayed on any other surfaces not currently being edited
-    void sendScene(QGraphicsScene* scene);
+    void activeScene(QGraphicsScene* scene);
 
 public slots:
     // signals received from Ui

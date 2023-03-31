@@ -2,6 +2,7 @@
 #define FORM_TIMELINE_H
 
 #include <QWidget>
+#include "model_sequence.h"
 
 namespace Ui {
 class TimelineForm;
@@ -10,6 +11,7 @@ class TimelineForm;
 class TimelineForm : public QWidget
 {
     Q_OBJECT
+    Sequence* sequence;
 
 public:
     explicit TimelineForm(QWidget *parent = nullptr);
@@ -19,12 +21,10 @@ private:
     Ui::TimelineForm *ui;
 
 signals:
-    void playButtonClicked();
-    void stopButtonClicked();
+    void activeScene(QGraphicsScene* scene);
 
 public slots:
-    void onPlayButtonClicked();
-    void onStopButtonClicked();
+    void onActiveScene(QGraphicsScene* scene);
 };
 
 #endif // FORM_TIMELINE_H
