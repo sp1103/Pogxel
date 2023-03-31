@@ -143,7 +143,7 @@
    <widget class="QWidget" name="tooldoc_contents">
     <layout class="QGridLayout" name="gridLayout_5">
      <item row="0" column="0">
-      <widget class="ToolForm" name="tooldoc_widget" native="true"/>
+      <widget class="ToolsForm" name="tooldoc_widget" native="true"/>
      </item>
     </layout>
    </widget>
@@ -183,36 +183,36 @@
   <customwidget>
    <class>ColorSelectionForm</class>
    <extends>QWidget</extends>
-   <header>colorselectionform.h</header>
+   <header>form_colorselection.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>DrawingCanvas</class>
    <extends>QGraphicsView</extends>
-   <header>drawingcanvas.h</header>
+   <header>main_drawingcanvas.h</header>
   </customwidget>
   <customwidget>
    <class>LayersForm</class>
    <extends>QWidget</extends>
-   <header>layersform.h</header>
+   <header>form_layers.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>TimelineForm</class>
    <extends>QWidget</extends>
-   <header>timelineform.h</header>
+   <header>form_timeline.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>PaletteForm</class>
    <extends>QWidget</extends>
-   <header>paletteform.h</header>
+   <header>form_palette.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
-   <class>ToolForm</class>
+   <class>ToolsForm</class>
    <extends>QWidget</extends>
-   <header>toolform.h</header>
+   <header>form_tools.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

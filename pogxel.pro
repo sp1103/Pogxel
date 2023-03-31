@@ -14,10 +14,10 @@ SOURCES += \
     form_palette.cpp \
     form_timeline.cpp \
     form_tools.cpp \
-    layerbutton.cpp \
     main.cpp \
     main_drawingcanvas.cpp \
     main_editor.cpp \
+    main_layerbutton.cpp \
     main_visibilitybox.cpp \
     main_workspace.cpp \
     model_colorselection.cpp \
@@ -30,9 +30,9 @@ HEADERS += \
     form_palette.h \
     form_timeline.h \
     form_tools.h \
-    layerbutton.h \
     main_drawingcanvas.h \
     main_editor.h \
+    main_layerbutton.h \
     main_visibilitybox.h \
     main_workspace.h \
     model_colorselection.h \

@@ -23,12 +23,8 @@ Sequence::~Sequence()
 {
     delete frameTimer;
     // afaik, a good way to scrub the list
-    QGraphicsScene* trash;
-    while (!frames.empty()) {
-        trash = frames.back();
-        frames.pop_back();
-        delete trash;
-    }
+    for (auto frame : frames)
+        delete frame;
 }
 
 //Timelineproof::Timelineproof(QObject *parent) : QObject(parent)
@@ -48,8 +44,9 @@ void Sequence::addFrame() {
 //    if (frames.size() == 20) { //Some max to be decided
 //        //Show error message
 //    }
-    qDebug() << "Frame added"; //Just for testing purposes
+    qDebug("frame added"); //Just for testing purposes
     frames.insert(++activeFrame, new QGraphicsScene(QRect(0, 0, size.width(), size.height()))); //Otherwise add new frame
+    emit activeScene(frames.at(activeFrame));
 }
 
 // add a layer to the active frame, immediately after the active layer
@@ -61,17 +58,21 @@ void Sequence::addLayer(QPixmap layer)
 
 void Sequence::deleteCurrentFrame()
 {
-    qDebug() << "Frame deleted"; //Just for testing purposes
+    qDebug("Frame deleted"); //Just for testing purposes
     if (frames.size() == 1) {
         return; //Want to prevent last frame from being deleted and causing a crash
     }
-    frames.removeAt(activeFrame);
+    // we call delete here to destroy the heap object
+    delete frames.value(activeFrame);
+    frames.removeAt(activeFrame--);
+    emit activeScene(frames.at(activeFrame));
 }
 
 // the active frame has been set by selecting it from the UI -- it will emit a
 // signal that we receive with this slot and set the frame active that was clicked
 void Sequence::setActiveFrame(unsigned int index) {
     activeFrame = index;
+    emit activeScene(frames.at(activeFrame));
 }
 
 // we set the duration of the frame timer from here
@@ -83,7 +84,7 @@ void Sequence::setFrameRate(unsigned int framesPerSecond) {
     // we convert to miliseconds per frame here, for the timer
     // not concerned about integer division precision -- frame rates
     // will be much lower than 1000
-    frameDuration = 1000 / (framesPerSecond+1);
+    frameDuration = 1000 / (framesPerSecond);
 }
 
 // this renders the stack of layers in the current frame to an image to be sent
@@ -95,7 +96,7 @@ void Sequence::playSequence() {
     activeFrame++;
     if (activeFrame >= frames.size())
         activeFrame = 0;
-    emit activeScene(frames.value(activeFrame));
+    emit activeScene(frames.at(activeFrame));
     frameTimer->start(frameDuration);
 
     // by using a while loop here we freeze the UI -- this is blocking
@@ -113,7 +114,8 @@ void Sequence::stopSequence() {
     frameTimer->stop();
 }
 
+// send first frame upon initialization
 void Sequence::sendFirstFrame()
 {
-    emit activeScene(frames.value(0));
+    emit activeScene(frames.at(0));
 }

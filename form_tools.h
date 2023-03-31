@@ -4,16 +4,16 @@
 #include <QWidget>
 
 namespace Ui {
-class ToolForm;
+class ToolsForm;
 }
 
-class ToolForm : public QWidget
+class ToolsForm : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit ToolForm(QWidget *parent = nullptr);
-    ~ToolForm();
+    explicit ToolsForm(QWidget *parent = nullptr);
+    ~ToolsForm();
 
 public slots:
 
@@ -25,7 +25,7 @@ signals:
     void toolSelected(int);
 
 private:
-    Ui::ToolForm *ui;
+    Ui::ToolsForm *ui;
 };
 
 #endif // FORM_TOOLS_H

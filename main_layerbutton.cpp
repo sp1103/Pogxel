@@ -1,4 +1,4 @@
-#include "layerbutton.h"
+#include "main_layerbutton.h"
 
 LayerButton::LayerButton(QWidget *parent) : QPushButton(parent)
 {

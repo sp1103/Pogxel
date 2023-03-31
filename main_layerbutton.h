@@ -1,5 +1,5 @@
-#ifndef LAYERBUTTON_H
-#define LAYERBUTTON_H
+#ifndef MAIN_LAYERBUTTON_H
+#define MAIN_LAYERBUTTON_H
 
 #include <QPushButton>
 
@@ -23,4 +23,4 @@ signals:
     void buttonClicked(int);
 };
 
-#endif // LAYERBUTTON_H
+#endif // MAIN_LAYERBUTTON_H

@@ -1,5 +1,5 @@
 #include "main_editor.h"
-#include "ui_editor.h"
+#include "ui_main_editor.h"
 #include "form_timeline.h"
 #include "form_palette.h"
 
@@ -44,7 +44,7 @@ void Editor::initIsaac(MainWorkspace& model)
     connect(ui->td_widget, &TimelineForm::activeScene, &model, &MainWorkspace::openScene);
     connect(&model, &MainWorkspace::sendLayers, ui->layers_widget, &LayersForm::displayLayers);
 
-    connect(ui->tooldoc_widget, &ToolForm::toolSelected, &model, &MainWorkspace::setTool);
+    connect(ui->tooldoc_widget, &ToolsForm::toolSelected, &model, &MainWorkspace::setTool);
 
     //Emit to substitute for the creation of the canvas.
     emit created(64,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));

@@ -1,5 +1,5 @@
 #include "form_palette.h"
-#include "ui_paletteform.h"
+#include "ui_form_palette.h"
 #include "model_palettepushbutton.h"
 
 PaletteForm::PaletteForm(QWidget* parent) :

@@ -1,7 +1,7 @@
 #include "form_layers.h"
-#include "ui_layersform.h"
+#include "ui_form_layers.h"
 #include "main_visibilitybox.h"
-#include "layerbutton.h"
+#include "main_layerbutton.h"
 #include <QDebug>
 
 LayersForm::LayersForm(QWidget *parent) :
