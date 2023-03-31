@@ -53,6 +53,8 @@ TimelineForm::TimelineForm(QWidget *parent) :
     connect(ui->add_button, &QPushButton::clicked, sequence, &Sequence::addFrame);
     connect(ui->delete_button, &QPushButton::clicked, sequence, &Sequence::deleteCurrentFrame);
     connect(ui->frame_rate_box, &QComboBox::activated, sequence, &Sequence::setFrameRate);
+    connect(ui->customFrameRate, &QLineEdit::editingFinished, this, &TimelineForm::activateCustomFrameRate);
+    connect(this, &TimelineForm::sendCustomFrameRate, sequence, &Sequence::setFrameRate);
 }
 
 TimelineForm::~TimelineForm()
@@ -65,4 +67,10 @@ TimelineForm::~TimelineForm()
 void TimelineForm::onActiveScene(QGraphicsScene* scene)
 {
     emit activeScene(scene);
+}
+
+void TimelineForm::activateCustomFrameRate() {
+    QString rate = ui->customFrameRate->text();
+    int frameRate = rate.toInt();
+    emit sendCustomFrameRate(frameRate);
 }

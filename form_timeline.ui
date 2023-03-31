@@ -36,6 +36,25 @@
         <widget class="QComboBox" name="frame_rate_box"/>
        </item>
        <item>
+        <widget class="QLineEdit" name="customFrameRate">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>55</width>
+           <height>16777215</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QPushButton" name="add_button">
          <property name="text">
           <string>Add Frame</string>

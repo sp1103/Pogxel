@@ -83,6 +83,10 @@ void Sequence::setFrameRate(unsigned int framesPerSecond) {
     // we convert to miliseconds per frame here, for the timer
     // not concerned about integer division precision -- frame rates
     // will be much lower than 1000
+    if (framesPerSecond == 0) {
+        stopSequence(); //Should fix the crash
+        return;
+    }
     frameDuration = 1000 / framesPerSecond;
 }
 
@@ -92,9 +96,6 @@ void Sequence::setFrameRate(unsigned int framesPerSecond) {
 // frame duration) until playback stops.
 // the sequence can be started from a button click, or continued by the timer.
 void Sequence::playSequence() {
-    if (frameDuration == 0) {
-        stopSequence(); //Should fix the crash
-    }
     activeFrame++;
     if (activeFrame >= frames.size())
         activeFrame = 0;

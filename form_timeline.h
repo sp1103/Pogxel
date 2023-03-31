@@ -22,9 +22,11 @@ private:
 
 signals:
     void activeScene(QGraphicsScene* scene);
+    void sendCustomFrameRate(int frameRate);
 
 public slots:
     void onActiveScene(QGraphicsScene* scene);
+    void activateCustomFrameRate();
 };
 
 #endif // FORM_TIMELINE_H
