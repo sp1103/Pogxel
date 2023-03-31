@@ -1,4 +1,4 @@
-#include "editor.h"
+#include "main_editor.h"
 #include "ui_editor.h"
 #include "form_timeline.h"
 #include "form_palette.h"

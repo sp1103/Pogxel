@@ -1,5 +1,5 @@
-#ifndef DRAWINGCANVAS_H
-#define DRAWINGCANVAS_H
+#ifndef MAIN_DRAWINGCANVAS_H
+#define MAIN_DRAWINGCANVAS_H
 
 #include <QGraphicsView>
 #include <QMouseEvent>
@@ -20,4 +20,4 @@ signals:
     void mousePressed(QPoint);
 };
 
-#endif // DRAWINGCANVAS_H
+#endif // MAIN_DRAWINGCANVAS_H

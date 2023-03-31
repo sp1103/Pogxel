@@ -1,7 +1,8 @@
-#include "mainworkspace.h"
+#include "main_workspace.h"
 
 MainWorkspace::MainWorkspace()
 {
+    // use an enum here
     currentTool = 1;
 }
 

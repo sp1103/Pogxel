@@ -1,5 +1,5 @@
-#ifndef EDITOR_H
-#define EDITOR_H
+#ifndef MAIN_EDITOR_H
+#define MAIN_EDITOR_H
 
 #include <QMainWindow>
 #include <QKeyEvent>
@@ -7,7 +7,7 @@
 #include <QPushButton>
 #include <QCheckBox>
 #include "model_sequence.h"
-#include "mainworkspace.h"
+#include "main_workspace.h"
 #include "model_colorselection.h"
 
 QT_BEGIN_NAMESPACE
@@ -54,4 +54,4 @@ signals:
     void changeColor(QColor);
 
 };
-#endif // EDITOR_H
+#endif // MAIN_EDITOR_H

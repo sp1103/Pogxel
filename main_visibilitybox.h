@@ -1,5 +1,5 @@
-#ifndef VISIBILITYBOX_H
-#define VISIBILITYBOX_H
+#ifndef MAIN_VISIBILITYBOX_H
+#define MAIN_VISIBILITYBOX_H
 
 #include <QCheckBox>
 
@@ -23,4 +23,4 @@ signals:
     void checkClicked(int, bool);
 };
 
-#endif // VISIBILITYBOX_H
+#endif // MAIN_VISIBILITYBOX_H

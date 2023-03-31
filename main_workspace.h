@@ -1,5 +1,5 @@
-#ifndef MAINWORKSPACE_H
-#define MAINWORKSPACE_H
+#ifndef MAIN_WORKSPACE_H
+#define MAIN_WORKSPACE_H
 
 #include "qgraphicsscene.h"
 #include <QObject>
@@ -41,4 +41,4 @@ signals:
     void sendLayers(int);
 };
 
-#endif // MAINWORKSPACE_H
+#endif // MAIN_WORKSPACE_H

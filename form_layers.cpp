@@ -1,6 +1,6 @@
 #include "form_layers.h"
 #include "ui_layersform.h"
-#include "visibilitybox.h"
+#include "main_visibilitybox.h"
 #include "layerbutton.h"
 #include <QDebug>
 

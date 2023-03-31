@@ -1,5 +1,5 @@
-#ifndef PALETTEPUSHBUTTON_H
-#define PALETTEPUSHBUTTON_H
+#ifndef MODEL_PALETTEPUSHBUTTON_H
+#define MODEL_PALETTEPUSHBUTTON_H
 
 #include <QPushButton>
 #include <QObject>
@@ -21,4 +21,4 @@ signals:
 
 };
 
-#endif // PALETTEPUSHBUTTON_H
+#endif // MODEL_PALETTEPUSHBUTTON_H
