@@ -9,6 +9,7 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    form_colormenu.cpp \
     form_colorselection.cpp \
     form_layers.cpp \
     form_palette.cpp \
@@ -25,6 +26,7 @@ SOURCES += \
     model_sequence.cpp
 
 HEADERS += \
+    form_colormenu.h \
     form_colorselection.h \
     form_layers.h \
     form_palette.h \
@@ -40,6 +42,7 @@ HEADERS += \
     model_sequence.h
 
 FORMS += \
+    form_colormenu.ui \
     form_colorselection.ui \
     form_layers.ui \
     form_palette.ui \
