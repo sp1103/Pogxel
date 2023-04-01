@@ -2,16 +2,19 @@
 #define FORM_TIMELINE_H
 
 #include <QWidget>
+#include <QRadioButton>
+#include <QButtonGroup>
 #include "model_sequence.h"
 
 namespace Ui {
 class TimelineForm;
 }
 
+// note with a class like this that has pointers, even though they are intended to be singletons,
+// we should consider applying rule of three.
 class TimelineForm : public QWidget
 {
     Q_OBJECT
-    Sequence* sequence;
 
 public:
     explicit TimelineForm(QWidget *parent = nullptr);
@@ -19,14 +22,21 @@ public:
 
 private:
     Ui::TimelineForm *ui;
+    Sequence* sequence;
+    QButtonGroup* frameSelectors;
+
+    void addFrameSelector();
+    void removeFrameSelector();
 
 signals:
     void activeScene(QGraphicsScene* scene);
-    void sendCustomFrameRate(int frameRate);
+    void frameRateChanged(const QString& frameString);
 
 public slots:
+    // relays to propagate signals from Ui user interactions
     void onActiveScene(QGraphicsScene* scene);
-    void activateCustomFrameRate();
+    void onFrameSelected(int buttonID, bool checked);
+    void onLoadTestAnimation();
 };
 
 #endif // FORM_TIMELINE_H

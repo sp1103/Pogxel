@@ -13,7 +13,6 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     connect(&colorWheel, &ColorSelection::addColorToPalette, ui->pd_widget, &PaletteForm::addPaletteButton);
     connect(ui->pd_widget, &PaletteForm::setCurrentColor, &colorWheel, &ColorSelection::setCurrentColor);
     connect(ui->cd_widget, &ColorSelectionForm::addColorToPalette, &colorWheel, &ColorSelection::onColorAdded);
-    connect(ui->td_widget, &TimelineForm::activeScene, this, &Editor::setScene);
 }
 
 Editor::~Editor()
@@ -36,12 +35,12 @@ void Editor::initIsaac(MainWorkspace& model)
     connect(ui->layers_widget, &LayersForm::layerAdded, &model, &MainWorkspace::addLayer);
     connect(ui->layers_widget, &LayersForm::layerSelected, &model, &MainWorkspace::changeLayer);
     connect(ui->layers_widget, &LayersForm::layerVisibility, &model, &MainWorkspace::setVisibility);
-    connect(&model, &MainWorkspace::displayScene, this, &Editor::setScene);
+    connect(&model, &MainWorkspace::displayScene, this, &Editor::onDisplayScene);
     connect(ui->workspace_view, &DrawingCanvas::mousePressed, &model, &MainWorkspace::drawPixel);
     connect(this, &Editor::created, &model, &MainWorkspace::firstCall);
     connect(this, &Editor::setUpLayers, ui->layers_widget, &LayersForm::setUp);
 
-    connect(ui->td_widget, &TimelineForm::activeScene, &model, &MainWorkspace::openScene);
+    connect(ui->td_widget, &TimelineForm::activeScene, &model, &MainWorkspace::onActiveScene);
     connect(&model, &MainWorkspace::sendLayers, ui->layers_widget, &LayersForm::displayLayers);
 
     connect(ui->tooldoc_widget, &ToolsForm::toolSelected, &model, &MainWorkspace::setTool);
@@ -51,7 +50,8 @@ void Editor::initIsaac(MainWorkspace& model)
     emit setUpLayers();
 }
 
-void Editor::setScene(QGraphicsScene* scene)
+// receives signal for displayscene from main workspace
+void Editor::onDisplayScene(QGraphicsScene* scene)
 {
     //Set the canvas to display the scene, then scale the scene to match the canvas
     ui->workspace_view->setScene(scene);

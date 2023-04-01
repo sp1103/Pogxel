@@ -32,7 +32,7 @@ public slots:
     void changeLayer(int);
     void setVisibility(int, bool);
     void setColor(QColor);
-    void openScene(QGraphicsScene*);
+    void onActiveScene(QGraphicsScene*);
     void setTool(int);
 
 signals:

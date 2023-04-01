@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1115</width>
-    <height>246</height>
+    <height>139</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,26 +17,26 @@
    <item row="0" column="0">
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <layout class="QHBoxLayout" name="frame_layout">
+      <layout class="QHBoxLayout" name="frame_control_layout">
        <item>
-        <widget class="QPushButton" name="play_button">
+        <widget class="QPushButton" name="play_sequence_button">
          <property name="text">
           <string>Play</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="stop_button">
+        <widget class="QPushButton" name="stop_sequence_button">
          <property name="text">
           <string>Stop</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QComboBox" name="frame_rate_box"/>
+        <widget class="QComboBox" name="fps_combo_box"/>
        </item>
        <item>
-        <widget class="QLineEdit" name="customFrameRate">
+        <widget class="QLineEdit" name="fps_line_edit">
          <property name="enabled">
           <bool>true</bool>
          </property>
@@ -55,16 +55,23 @@
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="add_button">
+        <widget class="QPushButton" name="add_frame_button">
          <property name="text">
           <string>Add Frame</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="delete_button">
+        <widget class="QPushButton" name="delete_frame_button">
          <property name="text">
           <string>Delete Frame</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="load_test_anim_button">
+         <property name="text">
+          <string>Load TEST ANIMATION</string>
          </property>
         </widget>
        </item>
@@ -84,20 +91,35 @@
       </layout>
      </item>
      <item>
-      <spacer name="verticalSpacer">
-       <property name="orientation">
-        <enum>Qt::Vertical</enum>
+      <widget class="QLabel" name="label">
+       <property name="font">
+        <font>
+         <family>Fira Sans</family>
+         <pointsize>12</pointsize>
+         <bold>true</bold>
+        </font>
        </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>20</width>
-         <height>40</height>
-        </size>
+       <property name="text">
+        <string>Frame Selector:</string>
        </property>
-      </spacer>
+      </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout"/>
+      <layout class="QHBoxLayout" name="frame_display_layout" stretch="0">
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
      </item>
     </layout>
    </item>

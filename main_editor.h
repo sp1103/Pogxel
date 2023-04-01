@@ -34,7 +34,7 @@ private:
 
 public slots:
 
-    void setScene(QGraphicsScene* scene);
+    void onDisplayScene(QGraphicsScene* scene);
 
 signals:
 

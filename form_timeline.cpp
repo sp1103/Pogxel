@@ -8,32 +8,57 @@ TimelineForm::TimelineForm(QWidget *parent) :
     ui->setupUi(this);
 
     //Populate frame rate box
-    ui->frame_rate_box->addItem("1");
-    ui->frame_rate_box->addItem("2");
-    ui->frame_rate_box->addItem("3");
-    ui->frame_rate_box->addItem("4");
-    ui->frame_rate_box->addItem("5");
-    ui->frame_rate_box->addItem("6");
-    ui->frame_rate_box->addItem("7");
-    ui->frame_rate_box->addItem("8");
-    ui->frame_rate_box->addItem("9");
-    ui->frame_rate_box->addItem("10");
-    ui->frame_rate_box->addItem("11");
-    ui->frame_rate_box->addItem("12");
-    ui->frame_rate_box->addItem("13");
-    ui->frame_rate_box->addItem("14");
-    ui->frame_rate_box->addItem("15");
-    ui->frame_rate_box->addItem("16");
-    ui->frame_rate_box->addItem("17");
-    ui->frame_rate_box->addItem("18");
-    ui->frame_rate_box->addItem("19");
-    ui->frame_rate_box->addItem("20");
-    ui->frame_rate_box->addItem("21");
-    ui->frame_rate_box->addItem("22");
-    ui->frame_rate_box->addItem("23");
-    ui->frame_rate_box->addItem("24");
+    ui->fps_combo_box->addItem("6");
+    ui->fps_combo_box->addItem("8");
+    ui->fps_combo_box->addItem("10");
+    ui->fps_combo_box->addItem("12");
+    ui->fps_combo_box->addItem("18");
+    ui->fps_combo_box->addItem("24");
+    ui->fps_combo_box->setCurrentIndex(2);
 
+    // adding pre-included images from file for testing
     sequence = new Sequence(32, 32);
+
+    // forward active scene signal from timeline data for use in main workspace and preview window
+    connect(sequence, &Sequence::activeScene, this, &TimelineForm::onActiveScene);
+
+    // timeline controls
+    connect(ui->play_sequence_button, &QPushButton::clicked, sequence, &Sequence::playSequence);
+    connect(ui->stop_sequence_button, &QPushButton::clicked, sequence, &Sequence::stopSequence);
+
+    // add/remove frames, set framerate
+    connect(ui->add_frame_button, &QPushButton::clicked, sequence, &Sequence::addFrame);
+    connect(ui->delete_frame_button, &QPushButton::clicked, sequence, &Sequence::deleteFrame);
+    connect(ui->fps_combo_box, &QComboBox::textActivated, sequence, &Sequence::setFrameRate);
+    connect(ui->fps_line_edit, &QLineEdit::textChanged, sequence, &Sequence::setFrameRate);
+
+    // add the exclusive button group to the Ui, connect signals to process selections
+    frameSelectors = new QButtonGroup();
+    frameSelectors->setExclusive(true);
+    connect(frameSelectors, &QButtonGroup::idToggled, this, &TimelineForm::onFrameSelected);
+    connect(sequence, &Sequence::frameAdded, this, &TimelineForm::addFrameSelector);
+    connect(sequence, &Sequence::frameDeleted, this, &TimelineForm::removeFrameSelector);
+
+    // add a TEMP button to load a test animation
+    connect(ui->load_test_anim_button, &QPushButton::clicked, this, &TimelineForm::onLoadTestAnimation);
+
+    // we have to add the first frame selector button here, otherwise
+    // the signal emitted in creating the sequence will never be seen
+    addFrameSelector();
+    frameSelectors->button(0)->setChecked(true);
+}
+
+TimelineForm::~TimelineForm()
+{
+    delete ui;
+    delete sequence;
+    for (auto button : frameSelectors->buttons())
+        delete button;
+    delete frameSelectors;
+}
+
+void TimelineForm::onLoadTestAnimation()
+{
     sequence->addLayer(QPixmap(":/graphics/images/duck_body_1.png"));
     sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_1.png"));
     sequence->addFrame();
@@ -45,31 +70,45 @@ TimelineForm::TimelineForm(QWidget *parent) :
     sequence->addFrame();
     sequence->addLayer(QPixmap(":/graphics/images/duck_body_4.png"));
     sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_4.png"));
-
-    connect(sequence, &Sequence::activeScene, this, &TimelineForm::onActiveScene);
-    connect(ui->play_button, &QPushButton::clicked, sequence, &Sequence::playSequence);
-    connect(ui->stop_button, &QPushButton::clicked, sequence, &Sequence::stopSequence);
-    connect(ui->add_button, &QPushButton::clicked, sequence, &Sequence::addFrame);
-    connect(ui->delete_button, &QPushButton::clicked, sequence, &Sequence::deleteCurrentFrame);
-    connect(ui->frame_rate_box, &QComboBox::activated, sequence, &Sequence::setFrameRate);
-    connect(ui->customFrameRate, &QLineEdit::editingFinished, this, &TimelineForm::activateCustomFrameRate);
-    connect(this, &TimelineForm::sendCustomFrameRate, sequence, &Sequence::setFrameRate);
-}
-
-TimelineForm::~TimelineForm()
-{
-    delete ui;
-    delete sequence;
 }
 
 // slot to relay timeline active scene and play it in the preview window/editor
 void TimelineForm::onActiveScene(QGraphicsScene* scene)
 {
     emit activeScene(scene);
+    // if the active scene doesn't match the frame selector we need to update its position
+    int idx = sequence->getActiveFrame();
+    if (frameSelectors->buttons().size() > idx)
+        frameSelectors->button(idx)->setChecked(true);
 }
 
-void TimelineForm::activateCustomFrameRate() {
-    QString rate = ui->customFrameRate->text();
-    int frameRate = rate.toInt();
-    emit sendCustomFrameRate(frameRate);
+// makes a button on the heap, adds it to the button group and the UI
+void TimelineForm::addFrameSelector()
+{
+    // name the button "button n" here and give it an ID of size -- it gets passed in signal
+    int id = frameSelectors->buttons().size();
+    QRadioButton* button = new QRadioButton(QString("FRAME[ %1 ]").arg(id));
+    button->setLayoutDirection(Qt::LayoutDirection::LeftToRight);
+    frameSelectors->addButton(button, id);
+    // must be added to ui one button at a time
+    ui->frame_display_layout->addWidget(button);
 }
+
+// removes a button ref from both the UI and the button group, deletes it.
+void TimelineForm::removeFrameSelector()
+{
+    int lastID = frameSelectors->buttons().size() - 1;
+    QAbstractButton* toRemove = frameSelectors->button(lastID);
+    ui->frame_display_layout->removeWidget(toRemove);
+    frameSelectors->removeButton(toRemove);
+    delete toRemove;
+}
+
+// this goes one-way -- to tell the sequence to hard-set the scene selected from ui
+void TimelineForm::onFrameSelected(int buttonID, bool checked)
+{
+    if (!checked || sequence->isPlaying()) return;
+    sequence->setActiveFrame(buttonID);
+}
+
+

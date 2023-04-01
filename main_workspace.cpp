@@ -87,7 +87,7 @@ void MainWorkspace::setColor(QColor newColor)
     brushColor = newColor;
 }
 
-void MainWorkspace::openScene(QGraphicsScene* newScene)
+void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
 {
     scene = newScene;
 
