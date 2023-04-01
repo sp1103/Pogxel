@@ -1,7 +1,7 @@
 #include "main_editor.h"
 #include "ui_main_editor.h"
 #include "form_timeline.h"
-#include "form_palette.h"
+
 
 Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     : QMainWindow(parent)
@@ -9,14 +9,11 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
 {
     ui->setupUi(this);
 
-    connect(&colorWheel, &ColorSelection::addColorToPalette, ui->pd_widget, &PaletteForm::addPaletteButton);
-    connect(ui->pd_widget, &PaletteForm::setCurrentColor, &colorWheel, &ColorSelection::setCurrentColor);
-    connect(ui->cd_widget, &ColorSelectionForm::addColorToPalette, &colorWheel, &ColorSelection::onColorAdded);
-
-    //Connect the workspace to the color selection
-    connect(ui->pd_widget, &PaletteForm::setCurrentColor, &canvasModel, &MainWorkspace::setColor);
-
-    //Connect the workspace to the layers widget to display the layers properly.
+	// Connecting Color Menu to things that need color
+    connect(ui->c_widget, &Form_ColorMenu::colorChange, &colorWheel, &ColorSelection::setCurrentColor);
+    connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::setColor);
+ 
+      //Connect the workspace to the layers widget to display the layers properly.
     connect(ui->layers_widget, &LayersForm::layerAdded, &canvasModel, &MainWorkspace::addLayer);
     connect(ui->layers_widget, &LayersForm::layerSelected, &canvasModel, &MainWorkspace::changeLayer);
     connect(ui->layers_widget, &LayersForm::layerVisibility, &canvasModel, &MainWorkspace::setVisibility);
@@ -49,6 +46,7 @@ void Editor::keyPressEvent(QKeyEvent* event)
     if (event->key() == Qt::Key_Escape)
         QApplication::quit();
 }
+
 
 // receives signal for displayscene from main workspace
 void Editor::onDisplayScene(QGraphicsScene* scene)
