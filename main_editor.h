@@ -28,18 +28,12 @@ private:
 protected:
     void keyPressEvent(QKeyEvent* event);
 
-private:
-
-    void initIsaac(MainWorkspace& model);
-
 public slots:
 
     void onDisplayScene(QGraphicsScene* scene);
 
 signals:
 
-    void created(int, int, int, QColor);
-    void setUpLayers();
     void changeColor(QColor);
 
 };

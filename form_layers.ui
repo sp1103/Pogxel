@@ -13,35 +13,60 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
+  <layout class="QGridLayout" name="gridLayout_3">
    <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout">
-     <item>
-      <layout class="QGridLayout" name="layersGrid">
-       <item row="0" column="0">
-        <widget class="QLabel" name="layersLabel">
+    <layout class="QGridLayout" name="gridLayout_2">
+     <item row="0" column="0">
+      <widget class="QScrollArea" name="scrollArea">
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="scrollAreaWidgetContents">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>830</width>
+          <height>476</height>
+         </rect>
+        </property>
+        <layout class="QGridLayout" name="gridLayout">
+         <item row="0" column="0">
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <layout class="QVBoxLayout" name="display_layout"/>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="label_layout"/>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="visibility_layout"/>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <item>
+        <widget class="QPushButton" name="addLayerButton">
          <property name="text">
-          <string>Layer                                        </string>
+          <string>Add Layer</string>
          </property>
         </widget>
        </item>
-       <item row="0" column="1">
-        <widget class="QLabel" name="visibilityLabel">
+       <item>
+        <widget class="QPushButton" name="deleteLayerButton">
          <property name="text">
-          <string>O</string>
+          <string>Delete Layer</string>
          </property>
         </widget>
        </item>
       </layout>
      </item>
     </layout>
-   </item>
-   <item row="1" column="0">
-    <widget class="QPushButton" name="addLayerButton">
-     <property name="text">
-      <string>Add Layer</string>
-     </property>
-    </widget>
    </item>
   </layout>
  </widget>

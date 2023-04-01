@@ -17,7 +17,7 @@ MainWorkspace::~MainWorkspace()
     */
 }
 
-void MainWorkspace::firstCall(int pixel, int canvasL, int canvasH, QColor startColor)
+void MainWorkspace::setUp(int pixel, int canvasL, int canvasH, QColor startColor)
 {
     pixelRatio = pixel;
     canvasLength = canvasL;
@@ -53,8 +53,10 @@ void MainWorkspace::drawPixel(QPoint pos)
         image.setPixel(x, y, qRgba(0, 0, 0, 0));
     }
 
+    emit updatedLayer(currentLayerIndex, QPixmap::fromImage(image));
+
     //replace the pixmap of the current layer
-    layers[currentLayer]->setPixmap(QPixmap::fromImage(image));
+    layers[currentLayerIndex]->setPixmap(QPixmap::fromImage(image));
 }
 
 void MainWorkspace::addLayer()
@@ -73,8 +75,8 @@ void MainWorkspace::addLayer()
 void MainWorkspace::changeLayer(int layer)
 {
     //Set the current layer index and image to be that of the new layer
-    currentLayer = layer;
-    image = layers[currentLayer]->pixmap().toImage();
+    currentLayerIndex = layer;
+    image = layers[currentLayerIndex]->pixmap().toImage();
 }
 
 void MainWorkspace::setVisibility(int pos, bool vis)
@@ -91,21 +93,51 @@ void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
 {
     scene = newScene;
 
-    currentLayer = 0;
+    currentLayerIndex = 0;
     layers.clear();
+    QList<QPixmap> pixmaps;
 
     for(auto pixmap : scene->items())
     {
-        layers.push_back((QGraphicsPixmapItem*) pixmap);
+        layers.push_front((QGraphicsPixmapItem*) pixmap);
+        pixmaps.push_front(((QGraphicsPixmapItem*) pixmap)->pixmap());
     }
 
-    image = layers[currentLayer]->pixmap().toImage();
+    image = layers[currentLayerIndex]->pixmap().toImage();
 
-    emit sendLayers(layers.size());
+    emit sendLayers(pixmaps);
     emit displayScene(scene);
 }
 
 void MainWorkspace::setTool(int tool)
 {
     currentTool = tool;
+}
+
+void MainWorkspace::onDeleteCurrentLayer()
+{
+    //You can not delete the last layer
+    if(layers.count() == 1)
+        return;
+
+    //Remove the old layer
+    QGraphicsPixmapItem* currentLayer = layers[currentLayerIndex];
+    layers.removeAt(currentLayerIndex);
+    scene->removeItem(currentLayer);
+    delete currentLayer;
+
+    //Set a new selected layer
+    currentLayerIndex = 0;
+    image = layers[currentLayerIndex]->pixmap().toImage();
+
+    //Update the number of layers
+
+    QList<QPixmap> pixmaps;
+
+    for(auto pixmap : scene->items())
+    {
+        pixmaps.push_front(((QGraphicsPixmapItem*) pixmap)->pixmap());
+    }
+
+    emit sendLayers(pixmaps);
 }

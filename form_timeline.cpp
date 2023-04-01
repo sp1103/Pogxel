@@ -70,6 +70,9 @@ void TimelineForm::onLoadTestAnimation()
     sequence->addFrame();
     sequence->addLayer(QPixmap(":/graphics/images/duck_body_4.png"));
     sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_4.png"));
+
+    //Select the first frame
+    sequence->setActiveFrame(0);
 }
 
 // slot to relay timeline active scene and play it in the preview window/editor

@@ -1,4 +1,5 @@
 #include "form_layers.h"
+#include "qlabel.h"
 #include "ui_form_layers.h"
 #include "main_visibilitybox.h"
 #include "main_layerbutton.h"
@@ -11,6 +12,7 @@ LayersForm::LayersForm(QWidget *parent) :
     ui->setupUi(this);
 
     connect(ui->addLayerButton, &QPushButton::clicked, this, &LayersForm::addLayer);
+    connect(ui->deleteLayerButton, &QPushButton::clicked, this, &LayersForm::deleteLayer);
 }
 
 LayersForm::~LayersForm()
@@ -28,7 +30,10 @@ void LayersForm::setUp()
 
 void LayersForm::addLayer()
 {
-    addLayerToDisplay();
+    QPixmap baseLayerTransparent(32, 32);
+    baseLayerTransparent.fill(qRgba(255, 255, 255, 0));
+
+    addLayerToDisplay(baseLayerTransparent, ui->label_layout->count());
     emit layerAdded();
 }
 
@@ -47,12 +52,20 @@ void LayersForm::checkBoxClicked(int layer, bool value)
     emit layerVisibility(layer, value);
 }
 
-void LayersForm::displayLayers(int numLayers)
+void LayersForm::displayLayers(QList<QPixmap> layers)
 {
     //clear the layers
+    for(QLabel* label : layerDisplays)
+    {
+        ui->display_layout->removeWidget(label);
+        delete label;
+    }
+
+    layerDisplays.clear();
+
     for(QPushButton* button : layerButtons)
     {
-        ui->layersGrid->removeWidget(button);
+        ui->label_layout->removeWidget(button);
         delete button;
     }
 
@@ -60,39 +73,61 @@ void LayersForm::displayLayers(int numLayers)
 
     for(QCheckBox* checkMark : layerChecks)
     {
-        ui->layersGrid->removeWidget(checkMark);
+        ui->visibility_layout->removeWidget(checkMark);
         delete checkMark;
     }
 
     layerChecks.clear();
 
     //Display the new layers
-    for(int i = 0; i<numLayers; i++)
+    for(int i = 0; i < layers.count(); i++)
     {
-        addLayerToDisplay();
+        addLayerToDisplay(layers[i], i);
     }
 
     currentLayer = layerButtons[0];
     currentLayer->toggle();
 }
 
-void LayersForm::addLayerToDisplay()
+void LayersForm::onUpdatedLayer(int index, QPixmap layer)
 {
+    if(index < layerDisplays.count())
+    {
+        layerDisplays[index]->setPixmap(layer);
+    }
+}
+
+void LayersForm::addLayerToDisplay(QPixmap layer, int index)
+{
+    qDebug() << index;
+
+    //Adds a label to display the pixmap
+    QLabel* display = new QLabel();
+    display->setPixmap(layer);
+
+    ui->display_layout->addWidget(display);
+    layerDisplays.append(display);
+
     //Create a new push button and add a connection to the layerClicked method
-    LayerButton* newLayer = new LayerButton(ui->layersGrid->count()/2 - 1, "Layer_" + QString::number(ui->layersGrid->count()/2 - 1));
+    LayerButton* newLayer = new LayerButton(index, "Layer_" + QString::number(ui->label_layout->count()));
     newLayer->connect(newLayer, &LayerButton::buttonClicked, this, &LayersForm::layerClicked);
     newLayer->setCheckable(true);
 
     //Add the new push button to the vector and ui, then tell the model a layer has been added
     layerButtons.append(newLayer);
-    ui->layersGrid->addWidget(newLayer);
+    ui->label_layout->addWidget(newLayer);
 
     //Create a new check box and add a connection to the checkBoxClicked method
-    VisibilityBox* newCheckBox = new VisibilityBox((ui->layersGrid->count()-1)/2 - 1);
+    VisibilityBox* newCheckBox = new VisibilityBox(index);
     newCheckBox->connect(newCheckBox, &VisibilityBox::checkClicked, this, &LayersForm::checkBoxClicked);
     newCheckBox->toggle();
 
     //Add the checkbox to the ui and the vector. (Checkbox Vector is temporary for testing)
     layerChecks.append(newCheckBox);
-    ui->layersGrid->addWidget(newCheckBox);
+    ui->visibility_layout->addWidget(newCheckBox);
+}
+
+void LayersForm::deleteLayer()
+{
+    emit deleteCurrentLayer();
 }
