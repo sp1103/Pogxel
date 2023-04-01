@@ -45,6 +45,9 @@ void Form_ColorMenu::onPaletteButtonClick(QColor color)
     qDebug("Color %d %d %d", color.red(), color.green(), color.blue());
     QString style = QString("background-color:rgb(%1, %2, %3)").arg(QString::number(color.red()), QString::number(color.green()), QString::number(color.blue()));
     ui->pick_color_button->setStyleSheet(style);
+
+    currentColor = color;
+    emit colorChange(color);
 }
 
 void Form_ColorMenu::onAddPaletteButton()
@@ -79,5 +82,6 @@ void Form_ColorMenu::setColor()
                 .arg(QString::number(color.red()), QString::number(color.green()), QString::number(color.blue()));
 
         ui->pick_color_button->setStyleSheet(style);
+        emit colorChange(color);
     }
 }

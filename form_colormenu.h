@@ -39,6 +39,10 @@ private slots:
 
     void setColor();
 
+signals:
+
+    void colorChange(QColor color);
+
 };
 
 #endif // FORM_COLORMENU_H

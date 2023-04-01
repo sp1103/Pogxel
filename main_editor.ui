@@ -88,36 +88,6 @@
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
   </widget>
-  <widget class="QDockWidget" name="color_selection_dock">
-   <property name="windowTitle">
-    <string>Color Selection</string>
-   </property>
-   <attribute name="dockWidgetArea">
-    <number>1</number>
-   </attribute>
-   <widget class="QWidget" name="cd_contents">
-    <layout class="QGridLayout" name="gridLayout">
-     <item row="0" column="0">
-      <widget class="ColorSelectionForm" name="cd_widget" native="true"/>
-     </item>
-    </layout>
-   </widget>
-  </widget>
-  <widget class="QDockWidget" name="palette_dock">
-   <property name="windowTitle">
-    <string>Palette</string>
-   </property>
-   <attribute name="dockWidgetArea">
-    <number>1</number>
-   </attribute>
-   <widget class="QWidget" name="pd_contents">
-    <layout class="QGridLayout" name="gridLayout_3">
-     <item row="0" column="0">
-      <widget class="PaletteForm" name="pd_widget" native="true"/>
-     </item>
-    </layout>
-   </widget>
-  </widget>
   <widget class="QDockWidget" name="timeline_dock">
    <property name="windowTitle">
     <string>Timeline</string>
@@ -163,7 +133,7 @@
     </layout>
    </widget>
   </widget>
-  <widget class="QDockWidget" name="dockWidget">
+  <widget class="QDockWidget" name="color_dock">
    <property name="windowTitle">
     <string>Color</string>
    </property>
@@ -196,12 +166,6 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>ColorSelectionForm</class>
-   <extends>QWidget</extends>
-   <header>form_colorselection.h</header>
-   <container>1</container>
-  </customwidget>
-  <customwidget>
    <class>DrawingCanvas</class>
    <extends>QGraphicsView</extends>
    <header>main_drawingcanvas.h</header>
@@ -216,12 +180,6 @@
    <class>TimelineForm</class>
    <extends>QWidget</extends>
    <header>form_timeline.h</header>
-   <container>1</container>
-  </customwidget>
-  <customwidget>
-   <class>PaletteForm</class>
-   <extends>QWidget</extends>
-   <header>form_palette.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
