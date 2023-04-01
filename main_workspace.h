@@ -42,7 +42,7 @@ public slots:
     void setVisibility(int, bool);
 
     //Sets the current drawing color
-    void setColor(QColor);
+    void setColor(const QColor&);
 
     //Sets the current active scene
     void onActiveScene(QGraphicsScene*);

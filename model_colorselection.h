@@ -17,7 +17,7 @@ signals:
 
 public slots:
     void onColorAdded();
-    void setCurrentColor(QColor newColor);
+    void setCurrentColor(const QColor& newColor);
 
 };
 

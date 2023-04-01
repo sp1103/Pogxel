@@ -14,7 +14,7 @@ void ColorSelection::onColorAdded()
     qDebug("color added triggered in color selection");
 }
 
-void ColorSelection::setCurrentColor(QColor newColor)
+void ColorSelection::setCurrentColor(const QColor& newColor)
 {
     currentColor = newColor;
 }
