@@ -24,6 +24,8 @@ public:
     MainWorkspace();
     ~MainWorkspace();
 
+    static QPixmap grid;
+
 public slots:
 
     //Call to setup the canvas
