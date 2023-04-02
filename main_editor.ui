@@ -69,14 +69,14 @@
      <x>0</x>
      <y>0</y>
      <width>1253</width>
-     <height>17</height>
+     <height>21</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
     <property name="title">
      <string>File</string>
     </property>
-    <addaction name="actionEdit"/>
+    <addaction name="actionSave"/>
     <addaction name="actionLoad"/>
     <addaction name="actionExport"/>
    </widget>
@@ -148,7 +148,7 @@
     </layout>
    </widget>
   </widget>
-  <action name="actionEdit">
+  <action name="actionSave">
    <property name="text">
     <string>Save</string>
    </property>

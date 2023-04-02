@@ -14,3 +14,11 @@
 * merge animation POC (Sam) with composite frame (Charles) -- use image layers as frame display
 * incorporate working layer (Isaac) with Editor class
 * basically copy joren's UI code into the UI in its own section of the layout
+
+#### Issues/Nuances
+
+* files in project are prefixed with [category]_[classname] for programmer sanity with organization due to time constraints on making actual directories work with qmake
+* having zero frames in the timeline is not allowed (prevented in code)
+* having zero layers in a frame is not allowed (prevented in code)
+* save/load should have support for auto-generating a project from sprite sheet given dimensions, loading .ssp (sprite sheet project [JSON]), .pog (full pogxel project with layer support [more extensive save [JSON]]), and exporting/importing .pngs as a project or to a layer -- this will make or break the usefulness of the app
+

@@ -114,4 +114,15 @@ void TimelineForm::onFrameSelected(int buttonID, bool checked)
     sequence->setActiveFrame(buttonID);
 }
 
+// TESTING SAVE -- receive signal directly from editor UI
+void TimelineForm::onSaveFile()
+{
+    sequence->saveSequence();
+}
+
+void TimelineForm::onLoadFile()
+{
+    sequence->loadSequence();
+}
+
 
