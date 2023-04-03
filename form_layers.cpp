@@ -11,8 +11,8 @@ LayersForm::LayersForm(QWidget *parent) :
 {
     ui->setupUi(this);
 
-    connect(ui->addLayerButton, &QPushButton::clicked, this, &LayersForm::addLayer);
-    connect(ui->deleteLayerButton, &QPushButton::clicked, this, &LayersForm::deleteLayer);
+    connect(ui->add_layer_button, &QPushButton::clicked, this, &LayersForm::onAddLayerButton);
+    connect(ui->delete_layer_button, &QPushButton::clicked, this, &LayersForm::onDeleteLayerButton);
 }
 
 LayersForm::~LayersForm()
@@ -21,25 +21,29 @@ LayersForm::~LayersForm()
     delete currentLayer;
 }
 
-void LayersForm::setUp()
+void LayersForm::onSetUp()
 {
-    addLayer();
-    currentLayer = layerButtons[0];
-    layerClicked(0);
+    onAddLayerButton();
 }
 
-void LayersForm::addLayer()
+void LayersForm::onAddLayerButton()
 {
     QPixmap baseLayerTransparent(32, 32);
     baseLayerTransparent.fill(qRgba(255, 255, 255, 0));
 
-    addLayerToDisplay(baseLayerTransparent, ui->label_layout->count());
+    addLayerToDisplay(baseLayerTransparent, ui->label_layout->count());    
     emit layerAdded();
+
+    //If this is the only layer select it
+    if(layerButtons.count() == 1)
+    {
+        currentLayer = layerButtons[0];
+        onLayerClickedButton(0);
+    }
 }
 
-void LayersForm::layerClicked(int layer)
+void LayersForm::onLayerClickedButton(int layer)
 {
-
     //Turn off the previous layer
     currentLayer->toggle();
     currentLayer = layerButtons[layer];
@@ -47,12 +51,12 @@ void LayersForm::layerClicked(int layer)
     emit layerSelected(layer);
 }
 
-void LayersForm::checkBoxClicked(int layer, bool value)
+void LayersForm::onCheckBoxClicked(int layer, bool value)
 {
     emit layerVisibility(layer, value);
 }
 
-void LayersForm::displayLayers(QList<QPixmap> layers)
+void LayersForm::onDisplayLayers(QList<QPixmap> layers)
 {
     //clear the layers
     for(QLabel* label : layerDisplays)
@@ -85,8 +89,12 @@ void LayersForm::displayLayers(QList<QPixmap> layers)
         addLayerToDisplay(layers[i], i);
     }
 
-    currentLayer = layerButtons[0];
-    currentLayer->toggle();
+    //Make sure there are layers
+    if(layerButtons.count() > 0)
+    {
+        currentLayer = layerButtons[0];
+        currentLayer->toggle();
+    }
 }
 
 void LayersForm::onUpdatedLayer(int index, QPixmap layer)
@@ -103,29 +111,29 @@ void LayersForm::addLayerToDisplay(QPixmap layer, int index)
     QLabel* display = new QLabel();
     display->setPixmap(layer);
 
-    ui->display_layout->addWidget(display);
+    ui->display_layout->insertWidget(0, display);
     layerDisplays.append(display);
 
     //Create a new push button and add a connection to the layerClicked method
     LayerButton* newLayer = new LayerButton(index, "Layer_" + QString::number(ui->label_layout->count()));
-    newLayer->connect(newLayer, &LayerButton::buttonClicked, this, &LayersForm::layerClicked);
+    newLayer->connect(newLayer, &LayerButton::buttonClicked, this, &LayersForm::onLayerClickedButton);
     newLayer->setCheckable(true);
 
     //Add the new push button to the vector and ui, then tell the model a layer has been added
     layerButtons.append(newLayer);
-    ui->label_layout->addWidget(newLayer);
+    ui->label_layout->insertWidget(0, newLayer);
 
     //Create a new check box and add a connection to the checkBoxClicked method
     VisibilityBox* newCheckBox = new VisibilityBox(index);
-    newCheckBox->connect(newCheckBox, &VisibilityBox::checkClicked, this, &LayersForm::checkBoxClicked);
+    newCheckBox->connect(newCheckBox, &VisibilityBox::checkClicked, this, &LayersForm::onCheckBoxClicked);
     newCheckBox->toggle();
 
     //Add the checkbox to the ui and the vector. (Checkbox Vector is temporary for testing)
     layerChecks.append(newCheckBox);
-    ui->visibility_layout->addWidget(newCheckBox);
+    ui->visibility_layout->insertWidget(0, newCheckBox);
 }
 
-void LayersForm::deleteLayer()
+void LayersForm::onDeleteLayerButton()
 {
     emit deleteCurrentLayer();
 }

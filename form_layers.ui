@@ -15,7 +15,7 @@
   </property>
   <layout class="QGridLayout" name="gridLayout_3">
    <item row="0" column="0">
-    <layout class="QGridLayout" name="gridLayout_2">
+    <layout class="QGridLayout" name="grid_layout">
      <item row="0" column="0">
       <widget class="QScrollArea" name="scrollArea">
        <property name="widgetResizable">
@@ -49,16 +49,16 @@
       </widget>
      </item>
      <item row="1" column="0">
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <layout class="QHBoxLayout" name="horizontal_layout">
        <item>
-        <widget class="QPushButton" name="addLayerButton">
+        <widget class="QPushButton" name="add_layer_button">
          <property name="text">
           <string>Add Layer</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="deleteLayerButton">
+        <widget class="QPushButton" name="delete_layer_button">
          <property name="text">
           <string>Delete Layer</string>
          </property>
