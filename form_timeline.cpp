@@ -120,13 +120,13 @@ void TimelineForm::onFrameSelected(int buttonID, bool checked)
 // TESTING SAVE -- receive signal directly from editor UI
 void TimelineForm::onSaveFile()
 {
-    QString file = QFileDialog::getSaveFileName(this, "Select File to Save", QDir::homePath());
+    QString file = QFileDialog::getSaveFileName(this, "Select File to Save", QDir::homePath(), tr("*.ssp"));
     sequence->saveSequence(file);
 }
 
 void TimelineForm::onLoadFile()
 {
-    QString file = QFileDialog::getOpenFileName(this, "Select File to Save", QDir::homePath());
+    QString file = QFileDialog::getOpenFileName(this, "Select File to Open", QDir::homePath(), tr("*.ssp"));
     sequence->loadSequence(file);
 }
 
