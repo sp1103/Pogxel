@@ -1,3 +1,11 @@
+/*!
+ * This form handles concerns of adding, deleting and switching layers
+ * It provides a display to that effect.
+ *
+ * \authors Isaac Glover
+ * \date 4/1/2023
+*/
+
 #ifndef FORM_LAYERS_H
 #define FORM_LAYERS_H
 
@@ -10,17 +18,36 @@ namespace Ui {
 class LayersForm;
 }
 
+/*!
+ * \brief The LayersForm class
+ */
 class LayersForm : public QWidget
 {
     Q_OBJECT
 
+    // Whatever layer is currently being edited
     QPushButton* currentLayer;
+
+    // Layer selection buttons
     QList<QPushButton*> layerButtons;
+
+    // Visibility controls
     QList<QCheckBox*> layerChecks;
+
+    // Layer previews
     QList<QLabel*> layerDisplays;
 
 public:
+
+    /*!
+     * \brief LayersForm Procedure for initializing the layer form to default
+     * \param parent The parent of this form
+     */
     explicit LayersForm(QWidget *parent = nullptr);
+
+    /*!
+     * \brief The procedure for handling any allocated resources upon destruction
+    */
     ~LayersForm();
 
 public slots:
@@ -31,40 +58,70 @@ public slots:
     //Adds a layer to the display. Requires a QPixmap which displays the pixels on the added layer.
     void addLayer();
 
-    //Called when the layer is clicked. Requires an int representing the index of the layer.
+    /*!
+     * \brief layerClicked Called when the layer is clicked. Requires an int representing the index of the layer.
+     * \param int Index of layer clicked
+     */
     void layerClicked(int);
 
-    //Called when the visibility checkbox is clicked. Requires an int representing the index of the layer.
+    /*!
+     * \brief checkBoxClicked Called when the visibility checkbox is clicked. Requires an int representing the index of the layer.
+     * \param int Layer index
+     * \param bool True -> Visible, False -> Hidden
+     */
     void checkBoxClicked(int, bool);
 
-    //Displays the given number of layers. Requires a list of pixmaps representing the layers to be set.
+    /*!
+     * \brief displayLayers Displays the given number of layers. Requires a list of pixmaps representing the layers to be set.
+     * \param QList<QPixmap> A list of layers to display
+     */
     void displayLayers(QList<QPixmap>);
 
-    //Update the pixmap
+    /*!
+     * \brief onUpdatedLayer Update the pixmap
+     * \param Layer Index of updated layer
+     * \param QPixmap A map representign the new layer
+     */
     void onUpdatedLayer(int, QPixmap);
 
-    //Tells the workspace to delete the current layer
+    /*!
+     * \brief deleteLayer Tells the workspace to delete the current layer
+     */
     void deleteLayer();
 
 signals:
 
-    //Called when a layer has been added to the list of layers.
+    /*!
+     * \brief layerAdded Called when a layer has been added to the list of layers.
+     */
     void layerAdded();
 
-    //Called when a layer has been selected.
+    /*!
+     * \brief layerSelected Called when a layer has been selected.
+     */
     void layerSelected(int);
 
-    //Called when a layers visibility has been changed. Gives the index of the layer.
+    /*!
+     * \brief layerVisibility Called when a layers visibility has been changed. Gives the index of the layer.
+     * \param int Layer index
+     * \param bool True -> Visible, False -> Hidden
+     */
     void layerVisibility(int, bool);
 
-    //Called to tell the main workspace to delete the current layer
-
+    /*!
+     * \brief deleteCurrentLayer Called to tell the main workspace to delete the current layer
+     */
     void deleteCurrentLayer();
 
 private:
+    /*!
+     * \brief ui Member for organizing the visual appearance of the layers form
+     */
     Ui::LayersForm *ui;
 
-    //Helper used to add widgets to the form.
+    /*!
+     * \brief addLayerToDisplay Helper used to add widgets to the form.
+     */
     void addLayerToDisplay(QPixmap, int);
 };
 
