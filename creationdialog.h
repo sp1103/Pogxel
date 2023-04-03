@@ -1,3 +1,10 @@
+/*!
+ * The Creation Dialog is used for setting up canvas parameters like height and width
+ *
+ * \authors Isaac Glover, Joren Larm
+ * \date 4/3/2023
+*/
+
 #ifndef CREATIONDIALOG_H
 #define CREATIONDIALOG_H
 
@@ -7,6 +14,9 @@ namespace Ui {
 class CreationDialog;
 }
 
+/*!
+ * \brief The CreationDialog class Responsible for setting up a new canvas
+ */
 class CreationDialog : public QDialog
 {
     Q_OBJECT
@@ -14,7 +24,15 @@ class CreationDialog : public QDialog
     int pixelCount;
 
 public:
+    /*!
+     * \brief CreationDialog Initializes the dialog to default
+     * \param parent Parent of the creation dialog
+     */
     explicit CreationDialog(QWidget *parent = nullptr);
+
+    /*!
+     * Procedure for handling allocated resources upon destruction
+    */
     ~CreationDialog();
 
 private slots:

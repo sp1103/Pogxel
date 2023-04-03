@@ -2,7 +2,7 @@
  * This form handles concerns of adding, deleting and switching layers
  * It provides a display to that effect.
  *
- * \authors Isaac Glover
+ * \authors Isaac Glover, Joren Larm
  * \date 4/1/2023
 */
 
@@ -73,9 +73,9 @@ public slots:
 
     /*!
      * \brief displayLayers Displays the given number of layers. Requires a list of pixmaps representing the layers to be set.
-     * \param QList<QPixmap> A list of layers to display
+     * \param layers A list of layers to display
      */
-    void onDisplayLayers(QList<QPixmap>);
+    void onDisplayLayers(const QList<QPixmap>& layers);
 
     /*!
      * \brief onUpdatedLayer Update the pixmap

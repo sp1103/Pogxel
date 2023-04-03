@@ -8,13 +8,6 @@ MainWorkspace::MainWorkspace()
 
 MainWorkspace::~MainWorkspace()
 {
-    /*
-    for(QGraphicsPixmapItem* pixmap : layers)
-    {
-        delete pixmap;
-    }
-    layers.clear();
-    */
 }
 
 void MainWorkspace::onSetUp(int canvasL, int canvasH, QColor startColor)
@@ -45,7 +38,7 @@ void MainWorkspace::onDrawPixel(QPoint pos)
     int y = pos.y() * scene->height() /canvasHeight;
 
     //Check that the coordinates provided are on the canvas. and that the current frame is valid
-    if(((x >= 0 && x < pixelRatio) || (y >= 0 && y < pixelRatio)) && (currentLayerIndex < (layers.count())))
+    if(((x >= 0 && x < pixelRatio) && (y >= 0 && y < pixelRatio)) && (currentLayerIndex < (layers.count())))
     {
         //Check which tool is being used
         if(currentTool == ToolsEnum::pencilTool) //Pen tool

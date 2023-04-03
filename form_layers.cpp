@@ -56,7 +56,7 @@ void LayersForm::onCheckBoxClicked(int layer, bool value)
     emit layerVisibility(layer, value);
 }
 
-void LayersForm::onDisplayLayers(QList<QPixmap> layers)
+void LayersForm::onDisplayLayers(const QList<QPixmap>& layers)
 {
     //clear the layers
     for(QLabel* label : layerDisplays)
