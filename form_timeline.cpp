@@ -80,9 +80,11 @@ void TimelineForm::onActiveScene(QGraphicsScene* scene)
 {
     emit activeScene(scene);
     // if the active scene doesn't match the frame selector we need to update its position
-    int idx = sequence->getActiveFrame();
-    if (frameSelectors->buttons().size() < idx)
+    // however, it's possible buttons haven't finished adding when frame is selected
+    if (frameSelectors->buttons().size() == sequence->getFrameCount()) {
+        int idx = sequence->getActiveFrame();
         frameSelectors->button(idx)->setChecked(true);
+    }
 }
 
 // makes a button on the heap, adds it to the button group and the UI

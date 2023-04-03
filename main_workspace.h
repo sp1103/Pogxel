@@ -28,7 +28,7 @@ public:
 
 public slots:
 
-    //Call to setup the canvas
+    //Call to setup a new canvas
     void setUp(int, int, int, QColor);
 
     //Draws a pixel at the given point

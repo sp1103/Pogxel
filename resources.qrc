@@ -8,5 +8,6 @@
         <file>images/duck_body_2.png</file>
         <file>images/duck_body_3.png</file>
         <file>images/duck_body_4.png</file>
+        <file>images/grid.png</file>
     </qresource>
 </RCC>
