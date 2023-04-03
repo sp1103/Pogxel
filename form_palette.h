@@ -1,3 +1,5 @@
+/// TODO Deprecated
+
 #ifndef FORM_PALETTE_H
 #define FORM_PALETTE_H
 

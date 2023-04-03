@@ -1,3 +1,5 @@
+/// TODO Deprecated
+
 #ifndef FORM_COLORSELECTION_H
 #define FORM_COLORSELECTION_H
 

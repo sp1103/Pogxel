@@ -32,6 +32,9 @@ Form_ColorMenu::Form_ColorMenu(QWidget *parent) :
 
     connect(ui->pick_color_button, &QAbstractButton::clicked, this, &Form_ColorMenu::setColor);
 
+    // Slider For Opacity
+
+    connect(ui->opacity_slider, &QAbstractSlider::valueChanged, this, &Form_ColorMenu::onOpacitySliderValueChanged);
 }
 
 Form_ColorMenu::~Form_ColorMenu()
@@ -40,14 +43,25 @@ Form_ColorMenu::~Form_ColorMenu()
     delete colorDialogOptionsWidget;
 }
 
+void Form_ColorMenu::updateColorDisplay(const QColor& color)
+{
+    QString style = QString("background-color:rgb(%1, %2, %3)")
+            .arg(QString::number(color.red()), QString::number(color.green()), QString::number(color.blue()));
+    ui->pick_color_button->setStyleSheet(style);
+}
+
 void Form_ColorMenu::onPaletteButtonClick(QColor color)
 {
     qDebug("Color %d %d %d", color.red(), color.green(), color.blue());
-    QString style = QString("background-color:rgb(%1, %2, %3)").arg(QString::number(color.red()), QString::number(color.green()), QString::number(color.blue()));
-    ui->pick_color_button->setStyleSheet(style);
+
+    updateColorDisplay(color);
 
     currentColor = color;
-    emit colorChange(color);
+    currentColor.setAlpha(opacity);
+
+    qDebug("Set Color: %d %d %d %d", currentColor.red(), currentColor.green(), currentColor.blue(), currentColor.alpha());
+
+    emit colorChange(currentColor);
 }
 
 void Form_ColorMenu::onAddPaletteButton()
@@ -76,12 +90,29 @@ void Form_ColorMenu::setColor()
         qDebug("color is valid");
         qDebug("Color: %d %d %d", color.red(), color.green(), color.blue());
 
+        updateColorDisplay(color);
+
         currentColor = color;
+        currentColor.setAlpha(opacity);
 
-        QString style = QString("background-color:rgb(%1, %2, %3)")
-                .arg(QString::number(color.red()), QString::number(color.green()), QString::number(color.blue()));
+        qDebug("Set Color: %d %d %d %d", currentColor.red(), currentColor.green(), currentColor.blue(), currentColor.alpha());
 
-        ui->pick_color_button->setStyleSheet(style);
-        emit colorChange(color);
+        emit colorChange(currentColor);
     }
 }
+
+void Form_ColorMenu::onOpacitySliderValueChanged(int value)
+{
+    qDebug("Slider Value %d", value);
+
+    opacity =  (255 * (value / 100.0));
+
+    qDebug("Opacity %d", opacity);
+
+    currentColor.setAlpha(255 * (value + 1) * (1.0 / 100.0));
+
+    qDebug("Set alpha Color: %d %d %d %d", currentColor.red(), currentColor.green(), currentColor.blue(), currentColor.alpha());
+
+    emit colorChange(currentColor);
+}
+
