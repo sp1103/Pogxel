@@ -81,7 +81,7 @@ void TimelineForm::onActiveScene(QGraphicsScene* scene)
     emit activeScene(scene);
     // if the active scene doesn't match the frame selector we need to update its position
     int idx = sequence->getActiveFrame();
-    if (frameSelectors->buttons().size() > idx)
+    if (frameSelectors->buttons().size() < idx)
         frameSelectors->button(idx)->setChecked(true);
 }
 

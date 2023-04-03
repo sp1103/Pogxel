@@ -53,6 +53,7 @@ void Sequence::addFrame() {
 
     frames.insert(frameIndex, newScene); //Otherwise add new frame
     emit activeScene(frames.at(frameIndex));
+    // frame added is for the timeline to update its button selection index
     emit frameAdded();
 }
 
@@ -121,8 +122,7 @@ void Sequence::setFrameRate(const QString& frameString) {
     frameDuration = 1000 / (frames);
 }
 
-// this renders the stack of layers in the current frame to an image to be sent
-// through the render signal. it continues setting the timer that triggers it,
+// Sets active frame, scene signaled. it continues setting the timer that triggers it,
 // rotating through all the frames at the specified framerate (determined by
 // frame duration) until playback stops.
 // the sequence can be started from a button click, or continued by the timer.
@@ -197,12 +197,15 @@ void Sequence::read(const QJsonObject& json)
                     frameImage.setPixelColor(col, row, QColor::fromRgba(qRgba(red, green, blue, alpha)));
                 }
             }
+            frames.value(frameIndex)->clear();
             addLayer(QPixmap::fromImage(frameImage));
             // don't want to add an extra frame at the end
             if (i < frameCount - 1)
                 addFrame();
         }
     }
+    frameIndex = 0;
+    emit activeScene(frames.at(frameIndex));
 }
 
 /*!
@@ -269,14 +272,13 @@ QImage Sequence::flattenFrame(QGraphicsScene* scene)
     return image;
 }
 
-// this function can be moved out of here, think it would be better in timeline form
 bool Sequence::saveSequence()
 {
     QFile saveFile(QStringLiteral("duck_test.json"));
 
     if(!saveFile.open(QIODevice::WriteOnly)) {
         qDebug("error saving");
-        return false;
+        return false; // TimelineForm responds to errors
     }
 
     QJsonObject sequenceObject;
