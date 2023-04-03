@@ -84,6 +84,11 @@ signals:
      */
     void frameRateChanged(const QString& frameString);
 
+    /**
+     * @brief toggleOnionSkin Tells the workspace to toggle onion skin
+     */
+    void toggleOnionSkin(QList<QPixmap>);
+
 public slots:
     // relays to propagate signals from Ui user interactions
 

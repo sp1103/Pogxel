@@ -59,6 +59,10 @@ void TimelineForm::initSequence()
     connect(sequence, &Sequence::frameAdded, this, &TimelineForm::addFrameSelector);
     connect(sequence, &Sequence::frameDeleted, this, &TimelineForm::removeFrameSelector);
 
+    //Connections for onion skin
+    connect(ui->onion_skin_button, &QPushButton::clicked, sequence, &Sequence::onOnionSkinClicked);
+    connect(sequence, &Sequence::toggleOnionSkin, this, &TimelineForm::toggleOnionSkin);
+
     // all necessary signals will propagate from this when not called with constructor
     sequence->addFrame();
 
@@ -120,6 +124,9 @@ void TimelineForm::removeFrameSelector()
 // this goes one-way -- to tell the sequence to hard-set the scene selected from ui
 void TimelineForm::onFrameSelected(int buttonID, bool checked)
 {
+    //Turn off the onion skin button
+    ui->onion_skin_button->setChecked(false);
+
     if (!checked || sequence->isPlaying()) return;
     sequence->setActiveFrame(buttonID);
 }

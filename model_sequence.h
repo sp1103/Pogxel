@@ -102,6 +102,8 @@ signals:
     void frameAdded();
     void frameDeleted();
 
+    void toggleOnionSkin(QList<QPixmap>);
+
 public slots:
     // signals received from Ui
 
@@ -119,6 +121,11 @@ public slots:
     void addFrame();
     // delete frame button pressed
     void deleteFrame();
+
+    /**
+     * @brief onOnionSkinClicked Tells the workspace to toggle onion skin
+     */
+    void onOnionSkinClicked(bool isClicked);
 
 };
 

@@ -92,6 +92,11 @@ void MainWorkspace::onSetColor(const QColor& newColor)
 
 void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
 {
+    //Remove any previous onion skin
+    QList<QPixmap> empty;
+    onToggleOnionSkin(empty);
+
+    //Set up the scene
     pixelRatio = newScene->width();
     scene = newScene;
     scene->setBackgroundBrush(GRID_PIXMAP);
@@ -102,8 +107,11 @@ void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
 
     for(auto pixmap : scene->items())
     {
-        layers.push_front((QGraphicsPixmapItem*) pixmap);
-        pixmaps.push_front(((QGraphicsPixmapItem*) pixmap)->pixmap());
+        if(((QGraphicsPixmapItem*) pixmap)->zValue() != -1)
+        {
+            layers.push_front((QGraphicsPixmapItem*) pixmap);
+            pixmaps.push_front(((QGraphicsPixmapItem*) pixmap)->pixmap());
+        }
     }
 
     image = layers[currentLayerIndex]->pixmap().toImage();
@@ -142,8 +150,38 @@ void MainWorkspace::onDeleteCurrentLayer()
 
     for(auto pixmap : scene->items())
     {
-        pixmaps.push_front(((QGraphicsPixmapItem*) pixmap)->pixmap());
+        if(((QGraphicsPixmapItem*) pixmap)->zValue() != -1)
+        {
+            pixmaps.push_front(((QGraphicsPixmapItem*) pixmap)->pixmap());
+        }
     }
 
     emit sendLayers(pixmaps);
+}
+
+void MainWorkspace::onToggleOnionSkin(QList<QPixmap> previousFrames)
+{
+    //Delete the previously displayed frames
+    for(auto pixmap : onionSkinFrames)
+    {
+        scene->removeItem(pixmap);
+        delete pixmap;
+    }
+
+    onionSkinFrames.clear();
+
+    //Add the new frames
+
+    float opacity = .6;
+
+    for(QPixmap frame : previousFrames)
+    {
+        //Convert the frame to a QGraphicsPixmapItem
+        QGraphicsPixmapItem* onionFrame = new QGraphicsPixmapItem(frame);
+        onionFrame->setZValue(-1);
+        onionFrame->setOpacity(opacity);
+        scene->addItem(onionFrame);
+        onionSkinFrames.push_back(onionFrame);
+        opacity -= .2;
+    }
 }

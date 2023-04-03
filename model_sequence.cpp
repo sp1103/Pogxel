@@ -271,3 +271,22 @@ QImage Sequence::flattenFrame(QGraphicsScene* scene)
     return image;
 }
 
+void Sequence::onOnionSkinClicked(bool isClicked)
+{
+    QList<QPixmap> previousFrames;
+
+    if(isClicked)
+    {
+        //Add the last three frames to the list
+        for(int i = frameIndex-1; i >= frameIndex-3; i--)
+        {
+            previousFrames.push_back(QPixmap::fromImage(flattenFrame(frames[i])));
+
+            if(i == 0)
+                break;
+        }
+    }
+
+    emit toggleOnionSkin(previousFrames);
+}
+

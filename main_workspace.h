@@ -12,6 +12,7 @@ class MainWorkspace : public QObject
 
     QGraphicsScene *scene;
     QList<QGraphicsPixmapItem*> layers;
+    QList<QGraphicsPixmapItem*> onionSkinFrames;
 
     QImage image;
     int currentLayerIndex;
@@ -75,6 +76,11 @@ public slots:
      * \brief onDeleteCurrentLayer Deletes the current layer
      */
     void onDeleteCurrentLayer();
+
+    /**
+     * @brief onToggleOnionSkin Toggles the onion skin
+     */
+    void onToggleOnionSkin(QList<QPixmap> previousFrames);
 
 signals:
 

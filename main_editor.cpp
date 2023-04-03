@@ -46,6 +46,9 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     connect(ui->actionNew, &QAction::triggered, &creationDialog, &CreationDialog::exec);
     connect(&creationDialog, &CreationDialog::createCanvas, ui->td_widget, &TimelineForm::onNewProject);
 
+    //Connect the onion skin to the workspace
+    connect(ui->td_widget, &TimelineForm::toggleOnionSkin, &canvasModel, &MainWorkspace::onToggleOnionSkin);
+
     creationDialog.exec();
 }
 
