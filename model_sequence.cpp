@@ -271,32 +271,3 @@ QImage Sequence::flattenFrame(QGraphicsScene* scene)
     return image;
 }
 
-bool Sequence::saveSequence(QString filename)
-{
-    QFile saveFile(filename);
-
-    if(!saveFile.open(QIODevice::WriteOnly)) {
-        qDebug("error saving");
-        return false; // TimelineForm responds to errors
-    }
-
-    QJsonObject sequenceObject;
-    write(sequenceObject);
-
-    saveFile.write(QJsonDocument(sequenceObject).toJson());
-    return true;
-}
-
-bool Sequence::loadSequence(QString filename)
-{
-    QFile loadFile(filename);
-    if (!loadFile.open(QIODevice::ReadOnly)){
-        qDebug("error reading file");
-        return false;
-    }
-
-    QByteArray saveData = loadFile.readAll();
-    QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
-    read(loadDoc.object());
-    return true;
-}

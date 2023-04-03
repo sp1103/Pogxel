@@ -105,16 +105,20 @@ public slots:
      */
     void onSaveFile();
 
+    bool saveSequenceToFile(const QString& path);
+
     /*!
      * \brief onLoadFile Handles the event that the user wants to load a file
      */
     void onLoadFile();
 
+    bool loadSequenceFromFile(const QString& path);
+
     /*!
      * \brief onNewProject reinitializes to starting state when user clicks "new"
      * \param size
      */
-    void onNewProject();
+    void onNewProject(int size);
 
     /*!
      * \brief initSequence initializes a new sequence and buttons and connects all signals

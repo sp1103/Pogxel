@@ -40,10 +40,11 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
 
     ui->layers_widget->onSetUp();
 
-    // map the save button in the menu
+    // map the menu and new proj dialogue
     connect(ui->actionSave, &QAction::triggered, ui->td_widget, &TimelineForm::onSaveFile);
     connect(ui->actionLoad, &QAction::triggered, ui->td_widget, &TimelineForm::onLoadFile);
     connect(ui->actionNew, &QAction::triggered, &creationDialog, &CreationDialog::exec);
+    connect(&creationDialog, &CreationDialog::createCanvas, ui->td_widget, &TimelineForm::onNewProject);
 
     creationDialog.exec();
 }

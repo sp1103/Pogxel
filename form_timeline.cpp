@@ -1,6 +1,8 @@
 #include "form_timeline.h"
 #include "ui_form_timeline.h"
-#include "QFileDialog"
+#include <QFileDialog>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 TimelineForm::TimelineForm(QWidget *parent) :
     QWidget(parent),
@@ -68,10 +70,10 @@ void TimelineForm::initSequence()
  *
  * \param scene
  */
-void TimelineForm::onNewProject()
+void TimelineForm::onNewProject(int size)
 {
     delete sequence;
-    sequence = new Sequence(32, 32, this);
+    sequence = new Sequence(size, size, this);
     for (auto button : frameSelectors->buttons()) {
         frameSelectors->removeButton(button);
         delete button;
@@ -126,14 +128,54 @@ void TimelineForm::onFrameSelected(int buttonID, bool checked)
 void TimelineForm::onSaveFile()
 {
     QString file = QFileDialog::getSaveFileName(this, "Select File to Save", QDir::homePath(), tr("*.ssp"));
-    sequence->saveSequence(file);
+    if (!saveSequenceToFile(file))
+        qDebug("error saving file");
 }
 
 void TimelineForm::onLoadFile()
 {
-    onNewProject();
     QString file = QFileDialog::getOpenFileName(this, "Select File to Open", QDir::homePath(), tr("*.ssp"));
-    sequence->loadSequence(file);
+    if (!loadSequenceFromFile(file))
+        qDebug("error loading file");
+}
+
+bool TimelineForm::saveSequenceToFile(const QString& filename)
+{
+    QFile saveFile(filename);
+
+    if(!saveFile.open(QIODevice::WriteOnly)) {
+        qDebug("error saving");
+        return false; // TimelineForm responds to errors
+    }
+
+    QJsonObject sequenceObject;
+    sequence->write(sequenceObject);
+
+    saveFile.write(QJsonDocument(sequenceObject).toJson());
+    return true;
+}
+
+bool TimelineForm::loadSequenceFromFile(const QString& filename)
+{
+    QFile loadFile(filename);
+    if (!loadFile.open(QIODevice::ReadOnly)){
+        qDebug("error reading file");
+        return false;
+    }
+
+    QByteArray saveData = loadFile.readAll();
+    QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
+
+    QJsonObject json = loadDoc.object();
+
+    int width = 0;
+    if (json.contains("width") && json["width"].isDouble())
+        width = json["width"].toInt();
+    if (!width) return false;
+
+    onNewProject(width);
+    sequence->read(loadDoc.object());
+    return true;
 }
 
 

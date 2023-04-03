@@ -57,16 +57,13 @@ private:
     // QJsonValues contain the type enum of Bool, Null, Double, String, Array... etc, double can be cast "toInteger()"
     // for a 64 bit int
 
-    // deals only with json objects, by ref so can mutate or read only from
-    void read(const QJsonObject& json);
-    void write(QJsonObject& json);
     // flatten scene, return a QImage for serialization
     QImage flattenFrame(QGraphicsScene* scene);
 
 public:
-    // save creates a json object to serialize to and writes the string as bytes to a specified path
-    bool saveSequence(QString filename = "duck_test.json");
-    bool loadSequence(QString filename = "duck_test.json");
+    // deals only with json objects, by ref so can mutate or read only from
+    void read(const QJsonObject& json);
+    void write(QJsonObject& json);
 
 
 
