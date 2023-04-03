@@ -3,23 +3,15 @@
 MainWorkspace::MainWorkspace()
 {
     // use an enum here
-    currentTool = 1;
+    currentTool = ToolsEnum::pencilTool;
 }
 
 MainWorkspace::~MainWorkspace()
 {
-    /*
-    for(QGraphicsPixmapItem* pixmap : layers)
-    {
-        delete pixmap;
-    }
-    layers.clear();
-    */
 }
 
-void MainWorkspace::onSetUp(int pixel, int canvasL, int canvasH, QColor startColor)
+void MainWorkspace::onSetUp(int canvasL, int canvasH, QColor startColor)
 {
-    pixelRatio = pixel;
     canvasLength = canvasL;
     canvasHeight = canvasH;
 
@@ -46,15 +38,15 @@ void MainWorkspace::onDrawPixel(QPoint pos)
     int y = pos.y() * scene->height() /canvasHeight;
 
     //Check that the coordinates provided are on the canvas. and that the current frame is valid
-    if(((x >= 0 && x < pixelRatio) || (y >= 0 && y < pixelRatio)) && (currentLayerIndex < (layers.count())))
+    if(((x >= 0 && x < pixelRatio) && (y >= 0 && y < pixelRatio)) && (currentLayerIndex < (layers.count())))
     {
         //Check which tool is being used
-        if(currentTool == 1) //Pen tool
+        if(currentTool == ToolsEnum::pencilTool) //Pen tool
         {
             //Set the clicked on pixel to the current brush color
             image.setPixelColor(QPoint(x, y), brushColor);
         }
-        else if(currentTool == 0) //Eraser tool
+        else if(currentTool == ToolsEnum::eraserTool) //Eraser tool
         {
             //Set the clicked on pixel to a blank pixel
             image.setPixel(x, y, qRgba(0, 0, 0, 0));
@@ -100,6 +92,7 @@ void MainWorkspace::onSetColor(const QColor& newColor)
 
 void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
 {
+    pixelRatio = newScene->width();
     scene = newScene;
     scene->setBackgroundBrush(GRID_PIXMAP);
 
@@ -119,9 +112,9 @@ void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
     emit displayScene(scene);
 }
 
-void MainWorkspace::onSetTool(int tool)
+void MainWorkspace::onSetTool(ToolsEnum::Tools toolType)
 {
-    currentTool = tool;
+    currentTool = toolType;
 }
 
 void MainWorkspace::onDeleteCurrentLayer()

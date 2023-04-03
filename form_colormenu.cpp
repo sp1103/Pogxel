@@ -11,6 +11,7 @@ Form_ColorMenu::Form_ColorMenu(QWidget *parent) :
 
     currentPaletteColumn = 0;
     currentPaletteRow = 0;
+    opacity = 255;
 
     currentColor = QColor(0, 0, 0);
     onAddPaletteButton();

@@ -20,12 +20,12 @@ void ToolsForm::onPenToolClicked()
 {
     ui->eraser_button->setChecked(false);
     ui->pencil_button->setChecked(true);
-    emit toolSelected(1);
+    emit toolSelected(ToolsEnum::pencilTool);
 }
 
 void ToolsForm::onEraserToolClicked()
 {
     ui->eraser_button->setChecked(true);
     ui->pencil_button->setChecked(false);
-    emit toolSelected(0);
+    emit toolSelected(ToolsEnum::eraserTool);
 }

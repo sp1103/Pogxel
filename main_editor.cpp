@@ -11,7 +11,10 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     ui->setupUi(this);
 
 	// Connecting Color Menu to things that need color
-    connect(ui->c_widget, &Form_ColorMenu::colorChange, &colorWheel, &ColorSelection::setCurrentColor);
+
+    // Deprecated
+    //connect(ui->c_widget, &Form_ColorMenu::colorChange, &colorWheel, &ColorSelection::setCurrentColor);
+
     connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::onSetColor);
  
       //Connect the workspace to the layers widget to display the layers properly.
@@ -33,15 +36,16 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     connect(ui->tooldoc_widget, &ToolsForm::toolSelected, &canvasModel, &MainWorkspace::onSetTool);
 
     //Create the initial scene
-    canvasModel.onSetUp(32,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
+    canvasModel.onSetUp(ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
 
     ui->layers_widget->onSetUp();
 
     // map the save button in the menu
     connect(ui->actionSave, &QAction::triggered, ui->td_widget, &TimelineForm::onSaveFile);
     connect(ui->actionLoad, &QAction::triggered, ui->td_widget, &TimelineForm::onLoadFile);
-    connect(ui->actionNew, &QAction::triggered, ui->td_widget, &TimelineForm::onNewProject);
+    connect(ui->actionNew, &QAction::triggered, &creationDialog, &CreationDialog::exec);
 
+    creationDialog.exec();
 }
 
 Editor::~Editor()

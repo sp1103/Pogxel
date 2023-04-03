@@ -4,6 +4,7 @@
 #include "qgraphicsscene.h"
 #include <QObject>
 #include <QGraphicsPixmapItem>
+#include <ToolsEnum.h>
 
 class MainWorkspace : public QObject
 {
@@ -18,7 +19,7 @@ class MainWorkspace : public QObject
     int pixelRatio;
     int canvasLength;
     int canvasHeight;
-    int currentTool;
+    ToolsEnum::Tools currentTool;
 
 public:
     MainWorkspace();
@@ -28,43 +29,73 @@ public:
 
 public slots:
 
-    //Call to setup a new canvas
-    void onSetUp(int, int, int, QColor);
+    /*!
+     * \brief onSetUp Call to setup a new canvas
+     */
+    void onSetUp(int, int, QColor);
 
-    //Draws a pixel at the given point
+    /*!
+     * \brief onDrawPixel Draws a pixel at the given point
+     */
     void onDrawPixel(QPoint);
 
-    //Adds a layer to the scene
+
+    /*!
+     * \brief onAddLayer Adds a layer to the scene
+     */
     void onAddLayer();
 
-    //Changes the current editing layer
+    /*!
+     * \brief Changes the current editing layer
+    */
     void onChangeLayer(int);
 
-    //Sets the visibility of the layer matching the given index
+    /*!
+     * \brief onSetVisibility Sets the visibility of the layer matching the given index
+     */
     void onSetVisibility(int, bool);
 
-    //Sets the current drawing color
+    /*!
+     * \brief onSetColor Sets the current drawing color
+     */
     void onSetColor(const QColor&);
 
-    //Sets the current active scene
+    /*!
+     * \brief onActiveScene Sets the current active scene
+     */
     void onActiveScene(QGraphicsScene*);
 
-    //Sets the current drawing tool
-    void onSetTool(int);
+    /*!
+     * \brief onSetTool Sets the current drawing tool
+     * \param toolType The tool being set
+     */
+    void onSetTool(ToolsEnum::Tools toolType);
 
-    //Deletes the current layer
+    /*!
+     * \brief onDeleteCurrentLayer Deletes the current layer
+     */
     void onDeleteCurrentLayer();
 
 signals:
 
-    //Signals that the layer has been updated
-    void updatedLayer(int, QPixmap);
+    /*!
+     * \brief updatedLayer Signals that the layer has been updated
+     * \param index The index of the updated layer
+     * \param LayerInfo a pixmap representing the values of the updated layer
+     */
+    void updatedLayer(int index, QPixmap layerInfo);
 
-    //Sends the current scene being drawn
+    /*!
+     * \brief displayScene Sends the current scene being drawn
+     * \param scene The scene to display
+     */
     void displayScene(QGraphicsScene* scene);
 
-    //Sends the layers of the current scene to be displayed.
-    void sendLayers(QList<QPixmap>);
+    /*!
+     * \brief sendLayers Sends the layers of the current scene to be displayed.
+     * \param layers The layers being sent
+     */
+    void sendLayers(const QList<QPixmap>& layers);
 };
 
 #endif // MAIN_WORKSPACE_H
