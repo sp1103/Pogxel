@@ -18,7 +18,7 @@ public:
     Sequence(unsigned int sizeX, unsigned int sizeY, QWidget* parent = nullptr);
     ~Sequence();
 
-    void addLayer(QPixmap layer);
+    void addLayer(const QPixmap& layer);
     void deleteCurrentLayer();
 
     void sendFirstFrame();
@@ -27,6 +27,51 @@ public:
     int getFrameCount();
     unsigned int getActiveFrame();
     bool isPlaying();
+
+
+
+
+
+
+
+    // ------------------ SERIALIZATION ------------------
+
+
+    // Sequence class contains all state necessary for saving.
+private:
+    // read and write to/from json objects
+    // non-destructive -- will need to go through deletion process before
+    // loading into a current project -- spit the json back out to timeline form
+    // and then call delete on this timeline, create a new timeline and then load
+    // -- this is easy way to clean up timeline as long as we delete everything here
+    // that we should
+
+    // consider adding a new() or init() or clear() function in Editor that re-initializes everything
+    // so that there are no dangling pointers to destroyed objects on the heap (workspace
+    // will have a pointer to the scene for example)
+
+    // in timeline form, make new sequence pointer, load from file, call delete on old pointer, set to this
+
+    // if is playing, should stop before loading, saving
+
+    // QJsonValues contain the type enum of Bool, Null, Double, String, Array... etc, double can be cast "toInteger()"
+    // for a 64 bit int
+
+    // deals only with json objects, by ref so can mutate or read only from
+    void read(const QJsonObject& json);
+    void write(QJsonObject& json);
+    // flatten scene, return a QImage for serialization
+    QImage flattenFrame(QGraphicsScene* scene);
+
+public:
+    // save creates a json object to serialize to and writes the string as bytes to a specified path
+    bool saveSequence();
+    bool loadSequence();
+
+
+
+
+
 
 private:
     // holds scenes as frames, there IS a memory leak associated with this, we need

@@ -1,4 +1,12 @@
 #include "model_sequence.h"
+#include <QPainter>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QJsonValue>
+#include <QJsonDocument>
+#include <QFile>
+#include <QStringLiteral>
+#include <QGraphicsItem>
 
 // floating widget for now
 Sequence::Sequence(unsigned int sizeX, unsigned int sizeY, QWidget *parent)
@@ -36,7 +44,7 @@ void Sequence::addFrame() {
     qDebug("frame added"); //Just for testing purposes
     QGraphicsScene* newScene = new QGraphicsScene(QRect(0, 0, size.width(), size.height()));
     QPixmap baseLayerTransparent(size);
-    baseLayerTransparent.fill(qRgba(255, 255, 255, 255));
+    baseLayerTransparent.fill(Qt::transparent);
     newScene->addPixmap(baseLayerTransparent);
 
     // if frames is empty, we don't want to increment the indexer
@@ -45,11 +53,12 @@ void Sequence::addFrame() {
 
     frames.insert(frameIndex, newScene); //Otherwise add new frame
     emit activeScene(frames.at(frameIndex));
+    // frame added is for the timeline to update its button selection index
     emit frameAdded();
 }
 
 // add a layer to the active frame, immediately after the active layer
-void Sequence::addLayer(QPixmap layer)
+void Sequence::addLayer(const QPixmap& layer)
 {
     // currently cannot figure out how to insert item in graphics scene at a select layer
     frames.value(frameIndex)->addPixmap(layer);
@@ -113,8 +122,7 @@ void Sequence::setFrameRate(const QString& frameString) {
     frameDuration = 1000 / (frames);
 }
 
-// this renders the stack of layers in the current frame to an image to be sent
-// through the render signal. it continues setting the timer that triggers it,
+// Sets active frame, scene signaled. it continues setting the timer that triggers it,
 // rotating through all the frames at the specified framerate (determined by
 // frame duration) until playback stops.
 // the sequence can be started from a button click, or continued by the timer.
@@ -148,4 +156,148 @@ int Sequence::getFrameCount()
 bool Sequence::isPlaying()
 {
     return m_isPlaying;
+}
+
+// --------------------- SERIALIZATION --------------------
+
+void Sequence::read(const QJsonObject& json)
+{
+    int width = 0, height = 0, frameCount = 0;
+    if (json.contains("width") && json["width"].isDouble())
+        width = json["width"].toInt();
+    if (json.contains("height") && json["height"].isDouble())
+        height = json["height"].toInt();
+
+    this->size.setWidth(width);
+    this->size.setHeight(height);
+
+    if (json.contains("numberOfFrames") && json["numberOfFrames"].isDouble())
+        frameCount = json["numberOfFrames"].toInt();
+
+    // did a little error checking up here but not worth it for every pixel
+
+    if (json.contains("frames") && json["frames"].isObject()) {
+        QJsonObject allFrames = json["frames"].toObject();
+        for (int i = 0; i < frameCount; ++i) {
+            QString frameID = QString("frame%1").arg(i);
+            if (!allFrames.contains(frameID))
+                break;
+            QJsonArray allRows = allFrames[frameID].toArray();
+            QImage frameImage(this->size, QImage::Format_ARGB32);
+            frameImage.fill(Qt::transparent);
+            for (int row = 0; row < height; ++row) {
+                QJsonArray singleRow = allRows.at(row).toArray();
+                for (int col = 0; col < width; ++col) {
+                    QJsonArray pixel = singleRow.at(col).toArray();
+                    // error colors default to opaque red
+                    int red = pixel.at(0).toInt();
+                    int green = pixel.at(1).toInt();
+                    int blue = pixel.at(2).toInt();
+                    int alpha = pixel.at(3).toInt();
+                    frameImage.setPixelColor(col, row, QColor::fromRgba(qRgba(red, green, blue, alpha)));
+                }
+            }
+            frames.value(frameIndex)->clear();
+            addLayer(QPixmap::fromImage(frameImage));
+            // don't want to add an extra frame at the end
+            if (i < frameCount - 1)
+                addFrame();
+        }
+    }
+    frameIndex = 0;
+    emit activeScene(frames.at(frameIndex));
+}
+
+/*!
+ * \brief Sequence::write writes all the data in this sequence to a json object
+ * \param json object to be written to
+ */
+void Sequence::write(QJsonObject& json)
+{
+    // add field by field to the object
+    // a json array is just an array of arrays however deep you want
+    json["width"] = size.width();
+    json["height"] = size.height();
+    json["numberOfFrames"] = frames.size();
+
+    // we begin by building, rows of columns of pixels here taking care to format
+    // without indentations the rows and pixels
+
+    // the example in class of .ssp shows frames as an object with object fields inside,
+    // only then do the arrays start, despite misleading assignment instructions of
+    // "frames with an array of frames" -- it is an object with fields, not an array
+    QJsonObject allFrames;
+    for (int frame = 0; frame < frames.size(); ++frame){
+        // single frame holds array of rows
+        // since each frame needs to be named "frame[n]",
+        // each frame will be an individual object
+        QJsonArray singleFrame;
+
+        // does this automatically give value copy?
+        QImage image = flattenFrame(this->frames.value(frame));
+
+        for (int row = 0; row < size.height(); ++row) {
+            QJsonArray singleRow;
+            for (int col = 0; col < size.width(); col++) {
+                QJsonArray pixel;
+                // should be explicit about value type and casting -- guaranteed by docs
+                pixel.append(QJsonValue((int)(image.pixelColor(col, row).red())));
+                pixel.append(QJsonValue((int)(image.pixelColor(col, row).green())));
+                pixel.append(QJsonValue((int)(image.pixelColor(col, row).blue())));
+                pixel.append(QJsonValue((int)(image.pixelColor(col, row).alpha())));
+                singleRow.append(pixel);
+            }
+            singleFrame.append(singleRow);
+        }
+        QString frameID = QString("frame%1").arg(frame);
+        allFrames[frameID] = singleFrame;
+    }
+    json["frames"] = allFrames;
+}
+
+/*!
+ * \brief Sequence::flattenFrame renders all the layers in a scene to a single image
+ * \param scene a scene from the sequence
+ * \return image containing all scene layers
+ */
+QImage Sequence::flattenFrame(QGraphicsScene* scene)
+{
+    scene->clearSelection();
+    scene->setSceneRect(scene->itemsBoundingRect());
+
+    QImage image(scene->sceneRect().size().toSize(), QImage::Format_ARGB32);
+    image.fill(Qt::transparent);
+    QPainter painter(&image);
+    scene->render(&painter);
+    return image;
+}
+
+bool Sequence::saveSequence()
+{
+    QFile saveFile(QStringLiteral("duck_test.json"));
+
+    if(!saveFile.open(QIODevice::WriteOnly)) {
+        qDebug("error saving");
+        return false; // TimelineForm responds to errors
+    }
+
+    QJsonObject sequenceObject;
+    write(sequenceObject);
+
+    saveFile.write(QJsonDocument(sequenceObject).toJson());
+    return true;
+}
+
+bool Sequence::loadSequence()
+{
+    QFile loadFile(QStringLiteral("duck_test.json"));
+    if (!loadFile.open(QIODevice::ReadOnly)){
+        qDebug("error reading file");
+        return false;
+    }
+
+    QByteArray saveData = loadFile.readAll();
+    QJsonDocument loadDoc(QJsonDocument::fromJson(saveData));
+    read(loadDoc.object());
+    return true;
 }

@@ -8,6 +8,8 @@ class DrawingCanvas : public QGraphicsView
 {
     Q_OBJECT
 
+    QPoint lastPosition;
+
 public:
 
     explicit DrawingCanvas(QWidget* parent = 0);

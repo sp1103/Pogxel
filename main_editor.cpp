@@ -34,6 +34,10 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     //Create the initial scene
     canvasModel.setUp(64,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
     ui->layers_widget->setUp();
+
+    // map the save button in the menu
+    connect(ui->actionSave, &QAction::triggered, ui->td_widget, &TimelineForm::onSaveFile);
+    connect(ui->actionLoad, &QAction::triggered, ui->td_widget, &TimelineForm::onLoadFile);
 }
 
 Editor::~Editor()

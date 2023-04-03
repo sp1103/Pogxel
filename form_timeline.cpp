@@ -81,7 +81,7 @@ void TimelineForm::onActiveScene(QGraphicsScene* scene)
     emit activeScene(scene);
     // if the active scene doesn't match the frame selector we need to update its position
     int idx = sequence->getActiveFrame();
-    if (frameSelectors->buttons().size() > idx)
+    if (frameSelectors->buttons().size() < idx)
         frameSelectors->button(idx)->setChecked(true);
 }
 
@@ -112,6 +112,17 @@ void TimelineForm::onFrameSelected(int buttonID, bool checked)
 {
     if (!checked || sequence->isPlaying()) return;
     sequence->setActiveFrame(buttonID);
+}
+
+// TESTING SAVE -- receive signal directly from editor UI
+void TimelineForm::onSaveFile()
+{
+    sequence->saveSequence();
+}
+
+void TimelineForm::onLoadFile()
+{
+    sequence->loadSequence();
 }
 
 

@@ -37,6 +37,8 @@ public slots:
     void onActiveScene(QGraphicsScene* scene);
     void onFrameSelected(int buttonID, bool checked);
     void onLoadTestAnimation();
+    void onSaveFile();
+    void onLoadFile();
 };
 
 #endif // FORM_TIMELINE_H
