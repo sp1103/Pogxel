@@ -54,14 +54,26 @@ private:
     ColorSelection colorWheel;
 
 protected:
+
+    /*!
+     * \brief keyPressEvent
+     * \param event
+     */
     void keyPressEvent(QKeyEvent* event);
 
 public slots:
 
+    /*!
+     * \brief onDisplayScene
+     * \param scene
+     */
     void onDisplayScene(QGraphicsScene* scene);
 
 signals:
 
+    /*!
+     * \brief changeColor
+     */
     void changeColor(QColor);
 
 };
