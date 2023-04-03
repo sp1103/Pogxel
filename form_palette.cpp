@@ -1,3 +1,5 @@
+/// TODO Deprecated
+
 #include "form_palette.h"
 #include "ui_form_palette.h"
 #include "model_palettepushbutton.h"

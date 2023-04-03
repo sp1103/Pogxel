@@ -29,7 +29,14 @@
        </rect>
       </property>
       <layout class="QGridLayout" name="gridLayout_3">
-       <item row="1" column="0">
+       <item row="3" column="0">
+        <layout class="QGridLayout" name="palette_grid">
+         <property name="sizeConstraint">
+          <enum>QLayout::SetMinAndMaxSize</enum>
+         </property>
+        </layout>
+       </item>
+       <item row="2" column="0">
         <widget class="QPushButton" name="add_color_button">
          <property name="text">
           <string>Add to Palette</string>
@@ -73,12 +80,21 @@
          </item>
         </layout>
        </item>
-       <item row="2" column="0">
-        <layout class="QGridLayout" name="palette_grid">
-         <property name="sizeConstraint">
-          <enum>QLayout::SetMinAndMaxSize</enum>
+       <item row="1" column="0">
+        <widget class="QSlider" name="opacity_slider">
+         <property name="maximum">
+          <number>100</number>
          </property>
-        </layout>
+         <property name="value">
+          <number>99</number>
+         </property>
+         <property name="sliderPosition">
+          <number>99</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
        </item>
       </layout>
      </widget>

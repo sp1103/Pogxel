@@ -48,6 +48,8 @@ private:
      */
     QColor currentColor;
 
+    int opacity;
+
     /*!
      * \brief colorDialogOptionsWidget
      */
@@ -63,6 +65,12 @@ private:
      */
     size_t currentPaletteRow;
 
+    /*!
+     * \brief Updates the visual appearance of the color pick button
+     * \param color The color the menu should be updated to display
+    */
+    void updateColorDisplay(const QColor& color);
+
 private slots:
 
     void onPaletteButtonClick(QColor color);
@@ -76,6 +84,12 @@ private slots:
      * \brief setColor Procedure for activating and changing the color based on the color dialog
      */
     void setColor();
+
+    /*!
+     * \brief onOpacitySliderMoved Procedure for matching the opacity of the color according to the user
+     * \param position The position of the slider from 0, 99
+     */
+    void onOpacitySliderValueChanged(int value);
 
 signals:
 

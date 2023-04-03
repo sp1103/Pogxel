@@ -1,3 +1,5 @@
+/// TODO Deprecated
+
 #include "form_colorselection.h"
 #include "ui_form_colorselection.h"
 
