@@ -14,6 +14,7 @@
 #include <QGraphicsScene>
 #include <QPushButton>
 #include <QCheckBox>
+#include "creationdialog.h"
 #include "main_workspace.h"
 #include "model_colorselection.h"
 
@@ -47,6 +48,9 @@ private:
      * \brief ui The member for organizing all ui elements in the main window
      */
     Ui::Editor *ui;
+
+
+    CreationDialog creationDialog;
 
     /*!
      * \brief colorWheel

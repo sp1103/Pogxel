@@ -30,7 +30,7 @@ public:
 public slots:
 
     //Call to setup a new canvas
-    void onSetUp(int, int, int, QColor);
+    void onSetUp(int, int, QColor);
 
     //Draws a pixel at the given point
     void onDrawPixel(QPoint);

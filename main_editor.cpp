@@ -36,14 +36,16 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     connect(ui->tooldoc_widget, &ToolsForm::toolSelected, &canvasModel, &MainWorkspace::onSetTool);
 
     //Create the initial scene
-    canvasModel.onSetUp(32,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
+    canvasModel.onSetUp(ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
 
     ui->layers_widget->onSetUp();
 
     // map the save button in the menu
     connect(ui->actionSave, &QAction::triggered, ui->td_widget, &TimelineForm::onSaveFile);
     connect(ui->actionLoad, &QAction::triggered, ui->td_widget, &TimelineForm::onLoadFile);
+    connect(ui->actionNew, &QAction::triggered, &creationDialog, &CreationDialog::exec);
 
+    creationDialog.exec();
 }
 
 Editor::~Editor()

@@ -17,9 +17,8 @@ MainWorkspace::~MainWorkspace()
     */
 }
 
-void MainWorkspace::onSetUp(int pixel, int canvasL, int canvasH, QColor startColor)
+void MainWorkspace::onSetUp(int canvasL, int canvasH, QColor startColor)
 {
-    pixelRatio = pixel;
     canvasLength = canvasL;
     canvasHeight = canvasH;
 
@@ -100,6 +99,7 @@ void MainWorkspace::onSetColor(const QColor& newColor)
 
 void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
 {
+    pixelRatio = newScene->width();
     scene = newScene;
     scene->setBackgroundBrush(GRID_PIXMAP);
 
