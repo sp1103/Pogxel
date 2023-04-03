@@ -29,28 +29,28 @@ public:
 public slots:
 
     //Call to setup a new canvas
-    void setUp(int, int, int, QColor);
+    void onSetUp(int, int, int, QColor);
 
     //Draws a pixel at the given point
-    void drawPixel(QPoint);
+    void onDrawPixel(QPoint);
 
     //Adds a layer to the scene
-    void addLayer();
+    void onAddLayer();
 
     //Changes the current editing layer
-    void changeLayer(int);
+    void onChangeLayer(int);
 
     //Sets the visibility of the layer matching the given index
-    void setVisibility(int, bool);
+    void onSetVisibility(int, bool);
 
     //Sets the current drawing color
-    void setColor(const QColor&);
+    void onSetColor(const QColor&);
 
     //Sets the current active scene
     void onActiveScene(QGraphicsScene*);
 
     //Sets the current drawing tool
-    void setTool(int);
+    void onSetTool(int);
 
     //Deletes the current layer
     void onDeleteCurrentLayer();

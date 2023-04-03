@@ -17,7 +17,7 @@ MainWorkspace::~MainWorkspace()
     */
 }
 
-void MainWorkspace::setUp(int pixel, int canvasL, int canvasH, QColor startColor)
+void MainWorkspace::onSetUp(int pixel, int canvasL, int canvasH, QColor startColor)
 {
     pixelRatio = pixel;
     canvasLength = canvasL;
@@ -39,7 +39,7 @@ void MainWorkspace::setUp(int pixel, int canvasL, int canvasH, QColor startColor
     emit displayScene(scene);
 }
 
-void MainWorkspace::drawPixel(QPoint pos)
+void MainWorkspace::onDrawPixel(QPoint pos)
 {
     //Find the x and y coordinates converted from canvas to pixels
     int x = (pos.x() - (canvasLength-canvasHeight)/2) * scene->width() / canvasHeight;
@@ -67,7 +67,7 @@ void MainWorkspace::drawPixel(QPoint pos)
     }
 }
 
-void MainWorkspace::addLayer()
+void MainWorkspace::onAddLayer()
 {
     //Create a blank image of size given by pixel ratio
     QImage newImage(pixelRatio, pixelRatio, QImage::Format_ARGB32);
@@ -80,19 +80,19 @@ void MainWorkspace::addLayer()
     scene->addItem(layers[layers.count()-1]);
 }
 
-void MainWorkspace::changeLayer(int layer)
+void MainWorkspace::onChangeLayer(int layer)
 {
     //Set the current layer index and image to be that of the new layer
     currentLayerIndex = layer;
     image = layers[currentLayerIndex]->pixmap().toImage();
 }
 
-void MainWorkspace::setVisibility(int pos, bool vis)
+void MainWorkspace::onSetVisibility(int pos, bool vis)
 {
     layers[pos]->setVisible(vis);
 }
 
-void MainWorkspace::setColor(const QColor& newColor)
+void MainWorkspace::onSetColor(const QColor& newColor)
 {
     qDebug("Brush Color: %d %d %d %d", newColor.red(), newColor.green(), newColor.blue(), newColor.alpha());
     brushColor = newColor;
@@ -119,7 +119,7 @@ void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
     emit displayScene(scene);
 }
 
-void MainWorkspace::setTool(int tool)
+void MainWorkspace::onSetTool(int tool)
 {
     currentTool = tool;
 }

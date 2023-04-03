@@ -53,29 +53,29 @@ public:
 public slots:
 
     //Sets the layers up with a default of one layer
-    void setUp();
+    void onSetUp();
 
     //Adds a layer to the display. Requires a QPixmap which displays the pixels on the added layer.
-    void addLayer();
+    void onAddLayerButton();
 
     /*!
      * \brief layerClicked Called when the layer is clicked. Requires an int representing the index of the layer.
      * \param int Index of layer clicked
      */
-    void layerClicked(int);
+    void onLayerClickedButton(int);
 
     /*!
      * \brief checkBoxClicked Called when the visibility checkbox is clicked. Requires an int representing the index of the layer.
      * \param int Layer index
      * \param bool True -> Visible, False -> Hidden
      */
-    void checkBoxClicked(int, bool);
+    void onCheckBoxClicked(int, bool);
 
     /*!
      * \brief displayLayers Displays the given number of layers. Requires a list of pixmaps representing the layers to be set.
      * \param QList<QPixmap> A list of layers to display
      */
-    void displayLayers(QList<QPixmap>);
+    void onDisplayLayers(QList<QPixmap>);
 
     /*!
      * \brief onUpdatedLayer Update the pixmap
@@ -87,7 +87,7 @@ public slots:
     /*!
      * \brief deleteLayer Tells the workspace to delete the current layer
      */
-    void deleteLayer();
+    void onDeleteLayerButton();
 
 signals:
 

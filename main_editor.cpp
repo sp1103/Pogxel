@@ -12,30 +12,30 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
 
 	// Connecting Color Menu to things that need color
     connect(ui->c_widget, &Form_ColorMenu::colorChange, &colorWheel, &ColorSelection::setCurrentColor);
-    connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::setColor);
+    connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::onSetColor);
  
       //Connect the workspace to the layers widget to display the layers properly.
-    connect(ui->layers_widget, &LayersForm::layerAdded, &canvasModel, &MainWorkspace::addLayer);
-    connect(ui->layers_widget, &LayersForm::layerSelected, &canvasModel, &MainWorkspace::changeLayer);
-    connect(ui->layers_widget, &LayersForm::layerVisibility, &canvasModel, &MainWorkspace::setVisibility);
+    connect(ui->layers_widget, &LayersForm::layerAdded, &canvasModel, &MainWorkspace::onAddLayer);
+    connect(ui->layers_widget, &LayersForm::layerSelected, &canvasModel, &MainWorkspace::onChangeLayer);
+    connect(ui->layers_widget, &LayersForm::layerVisibility, &canvasModel, &MainWorkspace::onSetVisibility);
     connect(ui->layers_widget, &LayersForm::deleteCurrentLayer, &canvasModel, &MainWorkspace::onDeleteCurrentLayer);
-    connect(&canvasModel, &MainWorkspace::sendLayers, ui->layers_widget, &LayersForm::displayLayers);
+    connect(&canvasModel, &MainWorkspace::sendLayers, ui->layers_widget, &LayersForm::onDisplayLayers);
     connect(&canvasModel, &MainWorkspace::updatedLayer, ui->layers_widget, &LayersForm::onUpdatedLayer);
 
     //Connect the workspace with the editor to display and edit the canvas
     connect(&canvasModel, &MainWorkspace::displayScene, this, &Editor::onDisplayScene);
-    connect(ui->workspace_view, &DrawingCanvas::mousePressed, &canvasModel, &MainWorkspace::drawPixel);
+    connect(ui->workspace_view, &DrawingCanvas::mousePressed, &canvasModel, &MainWorkspace::onDrawPixel);
 
     //Connect the workspace to the timeline
     connect(ui->td_widget, &TimelineForm::activeScene, &canvasModel, &MainWorkspace::onActiveScene);
 
     //Connect the workspace to the tools bar
-    connect(ui->tooldoc_widget, &ToolsForm::toolSelected, &canvasModel, &MainWorkspace::setTool);
+    connect(ui->tooldoc_widget, &ToolsForm::toolSelected, &canvasModel, &MainWorkspace::onSetTool);
 
     //Create the initial scene
-    canvasModel.setUp(32,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
+    canvasModel.onSetUp(32,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
 
-    ui->layers_widget->setUp();
+    ui->layers_widget->onSetUp();
 
     // map the save button in the menu
     connect(ui->actionSave, &QAction::triggered, ui->td_widget, &TimelineForm::onSaveFile);
