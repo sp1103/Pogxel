@@ -1,3 +1,12 @@
+/*!
+ * This form handles concerns of adding, deleting and switching frames of an animation.
+ * It also handles the playing and stopping of an animation
+ * It provides a display to that effect.
+ *
+ * \authors TODO
+ * \date 4/3/2023
+*/
+
 #ifndef FORM_TIMELINE_H
 #define FORM_TIMELINE_H
 
@@ -12,32 +21,103 @@ class TimelineForm;
 
 // note with a class like this that has pointers, even though they are intended to be singletons,
 // we should consider applying rule of three.
+
+/*!
+ * brief The TimelineForm class is the widget of the dock titled "Timeline" It manages tasks to that effect.
+*/
 class TimelineForm : public QWidget
 {
     Q_OBJECT
 
 public:
+    /*!
+     * \brief TimelineForm Initializes the timeline to default settings
+     * \param parent The parent of this form
+     */
     explicit TimelineForm(QWidget *parent = nullptr);
+
+    /*!
+     * \brief Procedure responsible for disposing the timeline's allocated resources
+    */
     ~TimelineForm();
 
 private:
+
+    /*!
+     * \brief ui Member for organizing the visual elements of a timeline
+     */
     Ui::TimelineForm *ui;
+
+    /*!
+     * \brief sequence Pointer to TODO
+     */
     Sequence* sequence;
+
+    /*!
+     * \brief frameSelectors Buttons for selecting individual frames of a sequence
+     */
     QButtonGroup* frameSelectors;
 
+    /*!
+     * \brief addFrameSelector Adds a button to select a frame of a sequence
+     */
     void addFrameSelector();
+
+    /*!
+     * \brief removeFrameSelector Removes a button for selecting a frame of a sequence
+     */
     void removeFrameSelector();
 
 signals:
+
+    /*!
+     * \brief activeScene
+     * \param scene
+     */
     void activeScene(QGraphicsScene* scene);
+
+
+    /*!
+     * \brief frameRateChanged
+     * \param frameString
+     */
     void frameRateChanged(const QString& frameString);
 
 public slots:
     // relays to propagate signals from Ui user interactions
+
+    /*!
+     * \brief onActiveScene
+     * \param scene
+     */
     void onActiveScene(QGraphicsScene* scene);
+
+    /*!
+     * \brief onFrameSelected
+     * \param buttonID
+     * \param checked
+     */
+
+    /*!
+     * \brief onFrameSelected
+     * \param buttonID
+     * \param checked
+     */
     void onFrameSelected(int buttonID, bool checked);
+
+    /*!
+     * \brief onLoadTestAnimation
+     */
     void onLoadTestAnimation();
+
+    /*!
+     * \brief onSaveFile Handles the event that the user wants to save a file
+     */
     void onSaveFile();
+
+    /*!
+     * \brief onLoadFile Handles the event that the user wants to load a file
+     */
     void onLoadFile();
 };
 
