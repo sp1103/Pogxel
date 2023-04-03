@@ -49,7 +49,7 @@ private:
     Ui::TimelineForm *ui;
 
     /*!
-     * \brief sequence Pointer to TODO
+     * \brief sequence Pointer for the sequence model the timeline form owns
      */
     Sequence* sequence;
 
@@ -57,6 +57,7 @@ private:
      * \brief frameSelectors Buttons for selecting individual frames of a sequence
      */
     QButtonGroup* frameSelectors;
+
 
     /*!
      * \brief addFrameSelector Adds a button to select a frame of a sequence
@@ -97,18 +98,7 @@ public slots:
      * \param buttonID
      * \param checked
      */
-
-    /*!
-     * \brief onFrameSelected
-     * \param buttonID
-     * \param checked
-     */
     void onFrameSelected(int buttonID, bool checked);
-
-    /*!
-     * \brief onLoadTestAnimation
-     */
-    void onLoadTestAnimation();
 
     /*!
      * \brief onSaveFile Handles the event that the user wants to save a file
@@ -119,6 +109,17 @@ public slots:
      * \brief onLoadFile Handles the event that the user wants to load a file
      */
     void onLoadFile();
+
+    /*!
+     * \brief onNewProject reinitializes to starting state when user clicks "new"
+     * \param size
+     */
+    void onNewProject();
+
+    /*!
+     * \brief initSequence initializes a new sequence and buttons and connects all signals
+     */
+    void initSequence();
 };
 
 #endif // FORM_TIMELINE_H

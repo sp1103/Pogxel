@@ -17,9 +17,29 @@ TimelineForm::TimelineForm(QWidget *parent) :
     ui->fps_combo_box->addItem("24");
     ui->fps_combo_box->setCurrentIndex(2);
 
-    // adding pre-included images from file for testing
     sequence = new Sequence(32, 32);
 
+    // add the exclusive button group to the Ui, connect signals to process selections
+    frameSelectors = new QButtonGroup();
+    frameSelectors->setExclusive(true);
+    connect(frameSelectors, &QButtonGroup::idToggled, this, &TimelineForm::onFrameSelected);
+
+    initSequence();
+}
+
+TimelineForm::~TimelineForm()
+{
+    delete ui;
+    delete sequence;
+    for (auto button : frameSelectors->buttons())
+        delete button;
+    delete frameSelectors;
+}
+
+// separate function for connecting signals/slots to sequence can be run when sequence delete/new
+// and reinitializing all buttons that signal it
+void TimelineForm::initSequence()
+{
     // forward active scene signal from timeline data for use in main workspace and preview window
     connect(sequence, &Sequence::activeScene, this, &TimelineForm::onActiveScene);
 
@@ -33,47 +53,30 @@ TimelineForm::TimelineForm(QWidget *parent) :
     connect(ui->fps_combo_box, &QComboBox::textActivated, sequence, &Sequence::setFrameRate);
     connect(ui->fps_line_edit, &QLineEdit::textChanged, sequence, &Sequence::setFrameRate);
 
-    // add the exclusive button group to the Ui, connect signals to process selections
-    frameSelectors = new QButtonGroup();
-    frameSelectors->setExclusive(true);
-    connect(frameSelectors, &QButtonGroup::idToggled, this, &TimelineForm::onFrameSelected);
+    //
     connect(sequence, &Sequence::frameAdded, this, &TimelineForm::addFrameSelector);
     connect(sequence, &Sequence::frameDeleted, this, &TimelineForm::removeFrameSelector);
 
-    // add a TEMP button to load a test animation
-    connect(ui->load_test_anim_button, &QPushButton::clicked, this, &TimelineForm::onLoadTestAnimation);
+    // all necessary signals will propagate from this when not called with constructor
+    sequence->addFrame();
 
-    // we have to add the first frame selector button here, otherwise
-    // the signal emitted in creating the sequence will never be seen
-    addFrameSelector();
-    frameSelectors->button(0)->setChecked(true);
 }
 
-TimelineForm::~TimelineForm()
+/*!
+ * \brief TimelineForm::onNewProject provides a means of initializing to a select size when the
+ * 			user clicks "new" button
+ *
+ * \param scene
+ */
+void TimelineForm::onNewProject()
 {
-    delete ui;
     delete sequence;
-    for (auto button : frameSelectors->buttons())
+    sequence = new Sequence(32, 32, this);
+    for (auto button : frameSelectors->buttons()) {
+        frameSelectors->removeButton(button);
         delete button;
-    delete frameSelectors;
-}
-
-void TimelineForm::onLoadTestAnimation()
-{
-    sequence->addLayer(QPixmap(":/graphics/images/duck_body_1.png"));
-    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_1.png"));
-    sequence->addFrame();
-    sequence->addLayer(QPixmap(":/graphics/images/duck_body_2.png"));
-    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_2.png"));
-    sequence->addFrame();
-    sequence->addLayer(QPixmap(":/graphics/images/duck_body_3.png"));
-    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_3.png"));
-    sequence->addFrame();
-    sequence->addLayer(QPixmap(":/graphics/images/duck_body_4.png"));
-    sequence->addLayer(QPixmap(":/graphics/images/duck_appendages_4.png"));
-
-    //Select the first frame
-    sequence->setActiveFrame(0);
+    }
+    initSequence();
 }
 
 // slot to relay timeline active scene and play it in the preview window/editor
@@ -93,11 +96,13 @@ void TimelineForm::addFrameSelector()
 {
     // name the button "button n" here and give it an ID of size -- it gets passed in signal
     int id = frameSelectors->buttons().size();
-    QRadioButton* button = new QRadioButton(QString("FRAME[ %1 ]").arg(id));
+    QRadioButton* button = new QRadioButton(QString("FRAME[ %1 ]").arg(id), this);
     button->setLayoutDirection(Qt::LayoutDirection::LeftToRight);
     frameSelectors->addButton(button, id);
     // must be added to ui one button at a time
     ui->frame_display_layout->addWidget(button);
+    int idx = sequence->getActiveFrame();
+    frameSelectors->button(idx)->setChecked(true);
 }
 
 // removes a button ref from both the UI and the button group, deletes it.
@@ -126,6 +131,7 @@ void TimelineForm::onSaveFile()
 
 void TimelineForm::onLoadFile()
 {
+    onNewProject();
     QString file = QFileDialog::getOpenFileName(this, "Select File to Open", QDir::homePath(), tr("*.ssp"));
     sequence->loadSequence(file);
 }

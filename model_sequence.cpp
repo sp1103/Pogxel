@@ -22,8 +22,7 @@ Sequence::Sequence(unsigned int sizeX, unsigned int sizeY, QWidget *parent)
     frameTimer->setSingleShot(true);
     connect(frameTimer, &QTimer::timeout, this, &Sequence::playSequence);
 
-    // frame and layer 0 should be initialized
-    addFrame();
+    // frame and layer 0 should be initialized from main workspace when new project clicked
 }
 
 Sequence::~Sequence()

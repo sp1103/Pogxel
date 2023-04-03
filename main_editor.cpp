@@ -40,6 +40,7 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     // map the save button in the menu
     connect(ui->actionSave, &QAction::triggered, ui->td_widget, &TimelineForm::onSaveFile);
     connect(ui->actionLoad, &QAction::triggered, ui->td_widget, &TimelineForm::onLoadFile);
+    connect(ui->actionNew, &QAction::triggered, ui->td_widget, &TimelineForm::onNewProject);
 
 }
 
