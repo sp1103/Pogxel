@@ -33,7 +33,7 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     connect(ui->tooldoc_widget, &ToolsForm::toolSelected, &canvasModel, &MainWorkspace::setTool);
 
     //Create the initial scene
-    canvasModel.setUp(64,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
+    canvasModel.setUp(32,ui->workspace_view->width() , ui->workspace_view->height(), qRgba(0, 0, 0, 255));
 
     ui->layers_widget->setUp();
 

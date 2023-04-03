@@ -33,13 +33,19 @@ void LayersForm::addLayer()
     QPixmap baseLayerTransparent(32, 32);
     baseLayerTransparent.fill(qRgba(255, 255, 255, 0));
 
-    addLayerToDisplay(baseLayerTransparent, ui->label_layout->count());
+    addLayerToDisplay(baseLayerTransparent, ui->label_layout->count());    
     emit layerAdded();
+
+    //If this is the only layer select it
+    if(layerButtons.count() == 1)
+    {
+        currentLayer = layerButtons[0];
+        layerClicked(0);
+    }
 }
 
 void LayersForm::layerClicked(int layer)
 {
-
     //Turn off the previous layer
     currentLayer->toggle();
     currentLayer = layerButtons[layer];
@@ -85,8 +91,12 @@ void LayersForm::displayLayers(QList<QPixmap> layers)
         addLayerToDisplay(layers[i], i);
     }
 
-    currentLayer = layerButtons[0];
-    currentLayer->toggle();
+    //Make sure there are layers
+    if(layerButtons.count() > 0)
+    {
+        currentLayer = layerButtons[0];
+        currentLayer->toggle();
+    }
 }
 
 void LayersForm::onUpdatedLayer(int index, QPixmap layer)
@@ -103,7 +113,7 @@ void LayersForm::addLayerToDisplay(QPixmap layer, int index)
     QLabel* display = new QLabel();
     display->setPixmap(layer);
 
-    ui->display_layout->addWidget(display);
+    ui->display_layout->insertWidget(0, display);
     layerDisplays.append(display);
 
     //Create a new push button and add a connection to the layerClicked method
@@ -113,7 +123,7 @@ void LayersForm::addLayerToDisplay(QPixmap layer, int index)
 
     //Add the new push button to the vector and ui, then tell the model a layer has been added
     layerButtons.append(newLayer);
-    ui->label_layout->addWidget(newLayer);
+    ui->label_layout->insertWidget(0, newLayer);
 
     //Create a new check box and add a connection to the checkBoxClicked method
     VisibilityBox* newCheckBox = new VisibilityBox(index);
@@ -122,7 +132,7 @@ void LayersForm::addLayerToDisplay(QPixmap layer, int index)
 
     //Add the checkbox to the ui and the vector. (Checkbox Vector is temporary for testing)
     layerChecks.append(newCheckBox);
-    ui->visibility_layout->addWidget(newCheckBox);
+    ui->visibility_layout->insertWidget(0, newCheckBox);
 }
 
 void LayersForm::deleteLayer()

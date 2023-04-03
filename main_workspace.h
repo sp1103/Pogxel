@@ -24,7 +24,7 @@ public:
     MainWorkspace();
     ~MainWorkspace();
 
-    static QPixmap grid;
+    const QPixmap GRID_PIXMAP = QPixmap(":/graphics/images/grid.png");
 
 public slots:
 
