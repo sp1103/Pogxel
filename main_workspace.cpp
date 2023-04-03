@@ -3,7 +3,7 @@
 MainWorkspace::MainWorkspace()
 {
     // use an enum here
-    currentTool = 1;
+    currentTool = ToolsEnum::pencilTool;
 }
 
 MainWorkspace::~MainWorkspace()

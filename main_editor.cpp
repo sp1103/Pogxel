@@ -11,7 +11,10 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     ui->setupUi(this);
 
 	// Connecting Color Menu to things that need color
-    connect(ui->c_widget, &Form_ColorMenu::colorChange, &colorWheel, &ColorSelection::setCurrentColor);
+
+    // Deprecated
+    //connect(ui->c_widget, &Form_ColorMenu::colorChange, &colorWheel, &ColorSelection::setCurrentColor);
+
     connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::onSetColor);
  
       //Connect the workspace to the layers widget to display the layers properly.
