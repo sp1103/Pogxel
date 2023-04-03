@@ -272,9 +272,9 @@ QImage Sequence::flattenFrame(QGraphicsScene* scene)
     return image;
 }
 
-bool Sequence::saveSequence()
+bool Sequence::saveSequence(QString filename)
 {
-    QFile saveFile(QStringLiteral("duck_test.json"));
+    QFile saveFile(filename);
 
     if(!saveFile.open(QIODevice::WriteOnly)) {
         qDebug("error saving");
@@ -288,9 +288,9 @@ bool Sequence::saveSequence()
     return true;
 }
 
-bool Sequence::loadSequence()
+bool Sequence::loadSequence(QString filename)
 {
-    QFile loadFile(QStringLiteral("duck_test.json"));
+    QFile loadFile(filename);
     if (!loadFile.open(QIODevice::ReadOnly)){
         qDebug("error reading file");
         return false;

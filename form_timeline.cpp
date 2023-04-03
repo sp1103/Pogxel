@@ -1,5 +1,6 @@
 #include "form_timeline.h"
 #include "ui_form_timeline.h"
+#include "QFileDialog"
 
 TimelineForm::TimelineForm(QWidget *parent) :
     QWidget(parent),
@@ -119,12 +120,14 @@ void TimelineForm::onFrameSelected(int buttonID, bool checked)
 // TESTING SAVE -- receive signal directly from editor UI
 void TimelineForm::onSaveFile()
 {
-    sequence->saveSequence();
+    QString file = QFileDialog::getSaveFileName(this, "Select File to Save", QDir::homePath());
+    sequence->saveSequence(file);
 }
 
 void TimelineForm::onLoadFile()
 {
-    sequence->loadSequence();
+    QString file = QFileDialog::getOpenFileName(this, "Select File to Save", QDir::homePath());
+    sequence->loadSequence(file);
 }
 
 

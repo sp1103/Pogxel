@@ -65,8 +65,8 @@ private:
 
 public:
     // save creates a json object to serialize to and writes the string as bytes to a specified path
-    bool saveSequence();
-    bool loadSequence();
+    bool saveSequence(QString filename = "duck_test.json");
+    bool loadSequence(QString filename = "duck_test.json");
 
 
 
