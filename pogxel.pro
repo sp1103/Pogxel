@@ -26,6 +26,7 @@ SOURCES += \
     model_sequence.cpp
 
 HEADERS += \
+    ToolsEnum.h \
     form_colormenu.h \
     form_colorselection.h \
     form_layers.h \

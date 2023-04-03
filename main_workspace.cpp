@@ -49,12 +49,12 @@ void MainWorkspace::onDrawPixel(QPoint pos)
     if(((x >= 0 && x < pixelRatio) || (y >= 0 && y < pixelRatio)) && (currentLayerIndex < (layers.count())))
     {
         //Check which tool is being used
-        if(currentTool == 1) //Pen tool
+        if(currentTool == ToolsEnum::pencilTool) //Pen tool
         {
             //Set the clicked on pixel to the current brush color
             image.setPixelColor(QPoint(x, y), brushColor);
         }
-        else if(currentTool == 0) //Eraser tool
+        else if(currentTool == ToolsEnum::eraserTool) //Eraser tool
         {
             //Set the clicked on pixel to a blank pixel
             image.setPixel(x, y, qRgba(0, 0, 0, 0));
@@ -119,9 +119,9 @@ void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
     emit displayScene(scene);
 }
 
-void MainWorkspace::onSetTool(int tool)
+void MainWorkspace::onSetTool(ToolsEnum::Tools toolType)
 {
-    currentTool = tool;
+    currentTool = toolType;
 }
 
 void MainWorkspace::onDeleteCurrentLayer()

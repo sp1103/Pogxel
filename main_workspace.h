@@ -4,6 +4,7 @@
 #include "qgraphicsscene.h"
 #include <QObject>
 #include <QGraphicsPixmapItem>
+#include <ToolsEnum.h>
 
 class MainWorkspace : public QObject
 {
@@ -18,7 +19,7 @@ class MainWorkspace : public QObject
     int pixelRatio;
     int canvasLength;
     int canvasHeight;
-    int currentTool;
+    ToolsEnum::Tools currentTool;
 
 public:
     MainWorkspace();
@@ -50,7 +51,7 @@ public slots:
     void onActiveScene(QGraphicsScene*);
 
     //Sets the current drawing tool
-    void onSetTool(int);
+    void onSetTool(ToolsEnum::Tools toolType);
 
     //Deletes the current layer
     void onDeleteCurrentLayer();
