@@ -45,9 +45,6 @@ void MainWorkspace::drawPixel(QPoint pos)
     if(currentTool == 1) //Pen tool
     {
         //Set the clicked on pixel to the current brush color
-
-        qDebug("Set Color: %d", brushColor.rgba());
-
         image.setPixelColor(QPoint(x, y), brushColor);
     }
     else if(currentTool == 0) //Eraser tool

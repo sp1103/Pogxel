@@ -105,11 +105,11 @@ void Form_ColorMenu::onOpacitySliderValueChanged(int value)
 {
     qDebug("Slider Value %d", value);
 
-    opacity =  (255 * (value / 100.0));
+    opacity = value;
 
     qDebug("Opacity %d", opacity);
 
-    currentColor.setAlpha(255 * (value + 1) * (1.0 / 100.0));
+    currentColor.setAlpha(opacity);
 
     qDebug("Set alpha Color: %d %d %d %d", currentColor.red(), currentColor.green(), currentColor.blue(), currentColor.alpha());
 

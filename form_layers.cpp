@@ -99,8 +99,6 @@ void LayersForm::onUpdatedLayer(int index, QPixmap layer)
 
 void LayersForm::addLayerToDisplay(QPixmap layer, int index)
 {
-    qDebug() << index;
-
     //Adds a label to display the pixmap
     QLabel* display = new QLabel();
     display->setPixmap(layer);

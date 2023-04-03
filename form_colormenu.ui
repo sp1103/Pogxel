@@ -24,8 +24,8 @@
        <rect>
         <x>0</x>
         <y>0</y>
-        <width>129</width>
-        <height>219</height>
+        <width>123</width>
+        <height>213</height>
        </rect>
       </property>
       <layout class="QGridLayout" name="gridLayout_3">
@@ -83,13 +83,13 @@
        <item row="1" column="0">
         <widget class="QSlider" name="opacity_slider">
          <property name="maximum">
-          <number>100</number>
+          <number>255</number>
          </property>
          <property name="value">
-          <number>99</number>
+          <number>255</number>
          </property>
          <property name="sliderPosition">
-          <number>99</number>
+          <number>255</number>
          </property>
          <property name="orientation">
           <enum>Qt::Horizontal</enum>
