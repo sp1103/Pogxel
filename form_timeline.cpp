@@ -46,6 +46,12 @@ TimelineForm::~TimelineForm()
 // and reinitializing all buttons that signal it
 void TimelineForm::initSequence()
 {
+    // set error label text color to red
+    ui->error_message_label->setStyleSheet("color: red");
+
+    connect(sequence, &Sequence::errorGiven, ui->error_message_label, &QLabel::setText);
+    connect(sequence, &Sequence::removeErrorMessage, ui->error_message_label, &QLabel::clear);
+
     // forward active scene signal from timeline data for use in main workspace and preview window
     connect(sequence, &Sequence::activeScene, this, &TimelineForm::onActiveScene);
 

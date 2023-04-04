@@ -79,6 +79,7 @@ private:
 
     // can house a persistent frame timer dedicated to this
     QTimer* frameTimer;
+    QTimer* errorTimer;
     // will tell the frame timer how long to go for
     unsigned int frameDuration;
 
@@ -105,6 +106,10 @@ signals:
 
     void toggleOnionSkin(QList<QPixmap>);
 
+    void errorGiven(const QString& errorMessage);
+
+    void removeErrorMessage();
+
 public slots:
     // signals received from Ui
 
@@ -127,6 +132,8 @@ public slots:
      * @brief onOnionSkinClicked Tells the workspace to toggle onion skin
      */
     void onOnionSkinClicked(bool isClicked);
+
+    void clearErrorMessage();
 
 };
 
