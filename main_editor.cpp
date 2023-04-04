@@ -12,9 +12,6 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
 
 	// Connecting Color Menu to things that need color
 
-    // Deprecated
-    //connect(ui->c_widget, &Form_ColorMenu::colorChange, &colorWheel, &ColorSelection::setCurrentColor);
-
     connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::onSetColor);
  
       //Connect the workspace to the layers widget to display the layers properly.
@@ -52,6 +49,7 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     //Connect the keyboard inputs
     connect(this, &Editor::onionShortcutPressed, ui->td_widget, &TimelineForm::onOnionShortcutPressed);
 
+    // Ensures reliable behavior cross platform
     int result = 0;
     while(!result)
         result = creationDialog.exec();

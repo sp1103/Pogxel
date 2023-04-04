@@ -1,5 +1,5 @@
 /*!
- * A simple header file for unifying references to the current tool
+ * A simple header file for unifying classification of the current tool being used in the editor
  *
  * \author Joren Larm
  * \date 4/3/2023

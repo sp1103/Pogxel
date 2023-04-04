@@ -16,14 +16,13 @@
 #include <QCheckBox>
 #include "creationdialog.h"
 #include "main_workspace.h"
-#include "model_colorselection.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Editor; }
 QT_END_NAMESPACE
 
 /*!
- * \brief The Editor class
+ * \brief The Editor class Handles all editor concerns, delegating various sections of this task to dock widgets
  */
 class Editor : public QMainWindow
 {
@@ -32,9 +31,9 @@ class Editor : public QMainWindow
 public:
 
     /*!
-     * \brief Editor
-     * \param canvasModel
-     * \param parent
+     * \brief Editor Initializes the editor to default
+     * \param canvasModel The data model for the drawing canvas
+     * \param parent The parent of the editor window
      */
     Editor(MainWorkspace& canvasModel, QWidget *parent = nullptr);
 
@@ -51,11 +50,6 @@ private:
 
 
     CreationDialog creationDialog;
-
-    /*!
-     * \brief colorWheel
-     */
-    ColorSelection colorWheel;
 
 protected:
 
@@ -76,12 +70,13 @@ public slots:
 signals:
 
     /*!
-     * \brief changeColor
+     * \brief changeColor Signal for informing other forms of the current color
+     * \param newColor The newly selected color
      */
-    void changeColor(QColor);
+    void changeColor(QColor newColor);
 
     /**
-     * @brief onionShortcutPressed emitted when the onion skin should be toggled.
+     * \brief onionShortcutPressed emitted when the onion skin should be toggled.
      */
     void onionShortcutPressed();
 

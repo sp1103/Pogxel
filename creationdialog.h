@@ -1,7 +1,7 @@
 /*!
  * The Creation Dialog is used for setting up canvas parameters like height and width
  *
- * \authors Isaac Glover, Joren Larm
+ * \authors Isaac Glover, Joren Larm (Merge Reconstruction)
  * \date 4/3/2023
 */
 

@@ -1,3 +1,10 @@
+/*!
+ * The main workspace organizes the functioning of the undocked features of the editor
+ * Canvas Drawing, preview, etc.
+ *
+ * \authors Isaac Glover, Joren Larm
+*/
+
 #ifndef MAIN_WORKSPACE_H
 #define MAIN_WORKSPACE_H
 
@@ -10,22 +17,71 @@ class MainWorkspace : public QObject
 {
     Q_OBJECT
 
+    /*!
+     * \brief scene A means of drawing/display
+     */
     QGraphicsScene *scene;
+
+    /*!
+     * \brief layers A collection of layers displayed in the workspace
+     */
     QList<QGraphicsPixmapItem*> layers;
+
+    /*!
+     * \brief onionSkinFrames Hold the low opacity previous frames when onion skinning is active
+     */
     QList<QGraphicsPixmapItem*> onionSkinFrames;
 
+    /*!
+     * \brief image Member for the pixels the user is currently editing
+     */
     QImage image;
+
+    /*!
+     * \brief currentLayerIndex Tracks the layer being edited
+     */
     int currentLayerIndex;
+
+    /*!
+     * \brief brushColor Tracks the color the pencil tool is to be drawing with
+     */
     QColor brushColor;
+
+    /*!
+     * \brief pixelRatio
+     */
     int pixelRatio;
+
+    /*!
+     * \brief canvasLength
+     */
     int canvasLength;
+
+    /*!
+     * \brief canvasHeight
+     */
     int canvasHeight;
+
+    /*!
+     * \brief currentTool
+     */
     ToolsEnum::Tools currentTool;
 
 public:
+
+    /*!
+     * \brief MainWorkspace Initializes the workspace to default
+     */
     MainWorkspace();
+
+    /*!
+     * Procedure for managing any allocated resources
+    */
     ~MainWorkspace();
 
+    /*!
+     * \brief GRID_PIXMAP The displayed grid that is always in preview and in the drawing canvas
+     */
     const QPixmap GRID_PIXMAP = QPixmap(":/graphics/images/grid.png");
 
 public slots:

@@ -1,3 +1,11 @@
+/*!
+ * Data model for the playback of frames
+ * Also handles serialization/deserialization tasks for the editor
+ *
+ * \author Charles Knudson
+ * \date 4/4/2023
+*/
+
 #ifndef MODEL_SEQUENCE_H
 #define MODEL_SEQUENCE_H
 

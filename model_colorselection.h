@@ -1,9 +1,21 @@
+// TODO Deprecated
+
+/*!
+ * The data model for interchange of color information in the editor
+ *
+ * \authors Charles Knudson, Joren Larm
+ * \date 4/4/2023
+*/
+
 #ifndef MODEL_COLORSELECTION_H
 #define MODEL_COLORSELECTION_H
 
 #include <QObject>
 #include <QColor>
 
+/*!
+ * \brief The ColorSelection class Manages the transfer of data from the color menu and all color users
+ */
 class ColorSelection : public QObject
 {
     Q_OBJECT
