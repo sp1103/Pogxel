@@ -129,7 +129,8 @@ void MainWorkspace::onSetTool(ToolsEnum::Tools toolType)
 void MainWorkspace::onDeleteCurrentLayer()
 {
     //You can not delete the grid layer
-    if(layers.count() == 0)
+    //The program will crash if you delete the last non-grid layer and then cycle the frame selection
+    if(layers.count() == 1)
         return;
 
     //Remove the old layer
