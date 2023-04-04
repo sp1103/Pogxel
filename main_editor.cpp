@@ -49,10 +49,12 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     //Connect the onion skin to the workspace
     connect(ui->td_widget, &TimelineForm::toggleOnionSkin, &canvasModel, &MainWorkspace::onToggleOnionSkin);
 
-    creationDialog.exec();
-
     //Connect the keyboard inputs
     connect(this, &Editor::onionShortcutPressed, ui->td_widget, &TimelineForm::onOnionShortcutPressed);
+
+    int result = 0;
+    while(!result)
+        result = creationDialog.exec();
 }
 
 Editor::~Editor()

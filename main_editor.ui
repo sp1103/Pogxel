@@ -90,6 +90,9 @@
    <addaction name="menuEdit"/>
   </widget>
   <widget class="QDockWidget" name="timeline_dock">
+   <property name="features">
+    <set>QDockWidget::DockWidgetFloatable|QDockWidget::DockWidgetMovable</set>
+   </property>
    <property name="windowTitle">
     <string>Timeline</string>
    </property>
@@ -105,6 +108,9 @@
    </widget>
   </widget>
   <widget class="QDockWidget" name="toolbar_dock">
+   <property name="features">
+    <set>QDockWidget::DockWidgetFloatable|QDockWidget::DockWidgetMovable</set>
+   </property>
    <property name="windowTitle">
     <string>Toolbar</string>
    </property>
@@ -120,6 +126,9 @@
    </widget>
   </widget>
   <widget class="QDockWidget" name="layers_dock">
+   <property name="features">
+    <set>QDockWidget::DockWidgetFloatable|QDockWidget::DockWidgetMovable</set>
+   </property>
    <property name="windowTitle">
     <string>Layers</string>
    </property>
@@ -135,6 +144,9 @@
    </widget>
   </widget>
   <widget class="QDockWidget" name="color_dock">
+   <property name="features">
+    <set>QDockWidget::DockWidgetFloatable|QDockWidget::DockWidgetMovable</set>
+   </property>
    <property name="windowTitle">
     <string>Color</string>
    </property>
