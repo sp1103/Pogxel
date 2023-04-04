@@ -277,13 +277,17 @@ void Sequence::onOnionSkinClicked(bool isClicked)
 
     if(isClicked)
     {
+        //Find the index of the third to last frame
+        int startIndex = frameIndex-3;
+        if(startIndex < 0)
+        {
+            startIndex = 0;
+        }
+
         //Add the last three frames to the list
-        for(int i = frameIndex-1; i >= frameIndex-3; i--)
+        for(unsigned int i = startIndex; i < frameIndex; i++)
         {
             previousFrames.push_back(QPixmap::fromImage(flattenFrame(frames[i])));
-
-            if(i == 0)
-                break;
         }
     }
 
