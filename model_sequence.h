@@ -86,9 +86,6 @@ private:
     unsigned int frameIndex;
     unsigned int layerIndex;
 
-    QErrorMessage ivalidFrameRate;
-    QErrorMessage deletingLastFrame;
-
     // strictly so the UI doesn't try to tell us to select frames with selector during animation play
     // use m_ notation to not conflict with getter, should use m_ notation with all members though
     bool m_isPlaying;

@@ -66,7 +66,6 @@ void Sequence::addLayer(const QPixmap& layer)
 void Sequence::deleteFrame()
 {
     if (frames.size() == 1) {
-        deletingLastFrame.showMessage("Can Not Delete Last Frame");
         return; //Want to prevent last frame from being deleted and causing a crash
     }
 
@@ -116,7 +115,6 @@ void Sequence::setFrameRate(const QString& frameString) {
     unsigned int frames = frameString.toUInt(&parseSuccess);
     if (!parseSuccess || frames < 1 || frames > 24){
         qDebug("invalid frame rate requested -- must be range [1, 24]");
-        ivalidFrameRate.showMessage("Invalid Frame Rate Requested -- Must Be Range [1, 24]");
         return;
     }
     frameDuration = 1000 / (frames);
