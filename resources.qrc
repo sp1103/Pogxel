@@ -9,5 +9,8 @@
         <file>images/duck_body_3.png</file>
         <file>images/duck_body_4.png</file>
         <file>images/grid.png</file>
+        <file>images/onion_icon.png</file>
+        <file>images/pen_icon.png</file>
+        <file>images/eraser_icon.png</file>
     </qresource>
 </RCC>
