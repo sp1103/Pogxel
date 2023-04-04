@@ -49,7 +49,7 @@ void MainWorkspace::onDrawPixel(QPoint pos)
         else if(currentTool == ToolsEnum::eraserTool) //Eraser tool
         {
             //Set the clicked on pixel to a blank pixel
-            image.setPixel(x, y, qRgba(0, 0, 0, 0));
+            image.setPixelColor(x, y, Qt::transparent);
         }
 
         emit updatedLayer(currentLayerIndex, QPixmap::fromImage(image));
@@ -111,6 +111,7 @@ void MainWorkspace::onActiveScene(QGraphicsScene* newScene)
         {
             layers.push_front((QGraphicsPixmapItem*) pixmap);
             pixmaps.push_front(((QGraphicsPixmapItem*) pixmap)->pixmap());
+            pixmap->setVisible(true);
         }
     }
 

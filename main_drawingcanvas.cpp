@@ -20,7 +20,7 @@ void DrawingCanvas::mouseMoveEvent(QMouseEvent *e)
     if(drawPath.length() >= 3)
     {
         //find 1/10 the length of the line
-        float length = drawPath.length()/10;
+        float length = drawPath.length() / 10;
 
         for(int i = 0; i < 10; i++)
         {
