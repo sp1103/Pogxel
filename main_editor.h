@@ -80,5 +80,10 @@ signals:
      */
     void changeColor(QColor);
 
+    /**
+     * @brief onionShortcutPressed emitted when the onion skin should be toggled.
+     */
+    void onionShortcutPressed();
+
 };
 #endif // MAIN_EDITOR_H

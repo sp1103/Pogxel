@@ -185,4 +185,9 @@ bool TimelineForm::loadSequenceFromFile(const QString& filename)
     return true;
 }
 
+void TimelineForm::onOnionShortcutPressed()
+{
+    ui->onion_skin_button->click();
+}
+
 

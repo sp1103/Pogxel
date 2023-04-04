@@ -129,6 +129,11 @@ public slots:
      * \brief initSequence initializes a new sequence and buttons and connects all signals
      */
     void initSequence();
+
+    /**
+     * @brief onOnionShortcutPressed toggles the onion skin button.
+     */
+    void onOnionShortcutPressed();
 };
 
 #endif // FORM_TIMELINE_H

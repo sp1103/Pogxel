@@ -50,6 +50,9 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     connect(ui->td_widget, &TimelineForm::toggleOnionSkin, &canvasModel, &MainWorkspace::onToggleOnionSkin);
 
     creationDialog.exec();
+
+    //Connect the keyboard inputs
+    connect(this, &Editor::onionShortcutPressed, ui->td_widget, &TimelineForm::onOnionShortcutPressed);
 }
 
 Editor::~Editor()
@@ -61,6 +64,15 @@ void Editor::keyPressEvent(QKeyEvent* event)
 {
     if (event->key() == Qt::Key_Escape)
         QApplication::quit();
+
+    if (event->key() == Qt::Key_B) //B key pressed
+        ui->tooldoc_widget->onPenToolClicked();
+
+    if (event->key() == Qt::Key_E) //E key pressed
+        ui->tooldoc_widget->onEraserToolClicked();
+
+    if (event->key() == Qt::Key_O) //O key pressed
+        emit onionShortcutPressed();
 }
 
 
