@@ -11,9 +11,7 @@ CONFIG += c++17
 SOURCES += \
     creationdialog.cpp \
     form_colormenu.cpp \
-    form_colorselection.cpp \
     form_layers.cpp \
-    form_palette.cpp \
     form_timeline.cpp \
     form_tools.cpp \
     main.cpp \
@@ -22,7 +20,6 @@ SOURCES += \
     main_layerbutton.cpp \
     main_visibilitybox.cpp \
     main_workspace.cpp \
-    model_colorselection.cpp \
     model_palettepushbutton.cpp \
     model_sequence.cpp
 
@@ -30,9 +27,7 @@ HEADERS += \
     ToolsEnum.h \
     creationdialog.h \
     form_colormenu.h \
-    form_colorselection.h \
     form_layers.h \
-    form_palette.h \
     form_timeline.h \
     form_tools.h \
     main_drawingcanvas.h \
@@ -40,16 +35,13 @@ HEADERS += \
     main_layerbutton.h \
     main_visibilitybox.h \
     main_workspace.h \
-    model_colorselection.h \
     model_palettepushbutton.h \
     model_sequence.h
 
 FORMS += \
     creationdialog.ui \
     form_colormenu.ui \
-    form_colorselection.ui \
     form_layers.ui \
-    form_palette.ui \
     form_timeline.ui \
     form_tools.ui \
     main_editor.ui
