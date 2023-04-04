@@ -11,8 +11,10 @@
 #### Info
 
 * serialization info: https://doc.qt.io/qt-6/qtcore-serialization-savegame-example.html
-* stylesheet info: https://github.com/ColinDuquesnoy/QDarkStyleSheet (to be implemented)
+* stylesheet info: https://github.com/Alexhuszagh/BreezeStyleSheets
 * all sprites imported, exported, loaded or saved MUST use square dimensions in powers of two, up to 256.
+* import spritesheet option in File menu will place a selected png on the current layer
+* exporting a spritesheet will deliver a horizontal png grid of all frames (flattened to images)
 
 #### Alpha Meeting Notes
 
