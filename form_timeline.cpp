@@ -10,6 +10,10 @@ TimelineForm::TimelineForm(QWidget *parent) :
 {
     ui->setupUi(this);
 
+    //Add the onion skin icon
+    QIcon onionSkinIcon(":/graphics/images/onion_icon");
+    ui->onion_skin_button->setIcon(onionSkinIcon);
+
     //Populate frame rate box
     ui->fps_combo_box->addItem("6");
     ui->fps_combo_box->addItem("8");

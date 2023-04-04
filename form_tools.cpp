@@ -7,6 +7,14 @@ ToolsForm::ToolsForm(QWidget *parent) :
 {
     ui->setupUi(this);
 
+    QIcon pencilIcon(":/graphics/images/pen_icon");
+    ui->pencil_button->setIcon(pencilIcon);
+    ui->pencil_button->setIconSize(QSize(32, 32));
+
+    QIcon eraserIcon(":/graphics/images/eraser_icon");
+    ui->eraser_button->setIcon(eraserIcon);
+    ui->eraser_button->setIconSize(QSize(32, 32));
+
     connect(ui->pencil_button, &QPushButton::clicked, this, &ToolsForm::onPenToolClicked);
     connect(ui->eraser_button, &QPushButton::clicked, this, &ToolsForm::onEraserToolClicked);
 }

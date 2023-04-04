@@ -19,7 +19,7 @@
      <item>
       <widget class="QPushButton" name="pencil_button">
        <property name="text">
-        <string>Pencil</string>
+        <string/>
        </property>
        <property name="checkable">
         <bool>true</bool>
@@ -32,7 +32,7 @@
      <item>
       <widget class="QPushButton" name="eraser_button">
        <property name="text">
-        <string>Eraser</string>
+        <string/>
        </property>
        <property name="checkable">
         <bool>true</bool>
