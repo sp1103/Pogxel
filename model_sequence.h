@@ -5,6 +5,7 @@
 #include <QTimer>
 #include <QPixmap>
 #include <QGraphicsScene>
+#include <QErrorMessage>
 
 /*!
  * \brief The Sequence class represents a series of images as part of an animation.
@@ -84,6 +85,9 @@ private:
     // indices for active
     unsigned int frameIndex;
     unsigned int layerIndex;
+
+    QErrorMessage ivalidFrameRate;
+    QErrorMessage deletingLastFrame;
 
     // strictly so the UI doesn't try to tell us to select frames with selector during animation play
     // use m_ notation to not conflict with getter, should use m_ notation with all members though
