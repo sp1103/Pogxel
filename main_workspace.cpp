@@ -166,8 +166,11 @@ void MainWorkspace::onToggleOnionSkin(QList<QPixmap> previousFrames)
     //Delete the previously displayed frames
     for(auto pixmap : onionSkinFrames)
     {
-        scene->removeItem(pixmap);
-        delete pixmap;
+        if(pixmap == nullptr)
+        {
+            scene->removeItem(pixmap);
+            delete pixmap;
+        }
     }
 
     onionSkinFrames.clear();
