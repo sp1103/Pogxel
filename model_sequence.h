@@ -5,6 +5,7 @@
 #include <QTimer>
 #include <QPixmap>
 #include <QGraphicsScene>
+#include <QErrorMessage>
 
 /*!
  * \brief The Sequence class represents a series of images as part of an animation.

@@ -117,7 +117,6 @@ void Sequence::setFrameRate(const QString& frameString) {
         qDebug("invalid frame rate requested -- must be range [1, 24]");
         return;
     }
-        // error message for user here
     frameDuration = 1000 / (frames);
 }
 
