@@ -2,12 +2,20 @@
 
 #include <QApplication>
 #include <QFile>
+#include <QTextStream>
 
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
+    QApplication app(argc, argv);
+
+    // set stylesheet
+    QFile file(":/dark/stylesheet.qss");
+    file.open(QFile::ReadOnly | QFile::Text);
+    QTextStream stream(&file);
+    app.setStyleSheet(stream.readAll());
+
     MainWorkspace canvas;
     Editor w(canvas);
     w.show();
-    return a.exec();
+    return app.exec();
 }
