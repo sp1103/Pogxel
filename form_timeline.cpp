@@ -1,5 +1,5 @@
 /*!
- * \authors Charles Knudson, Isaac Glover
+ * \authors Charles Knudson
  * \date 4/4/23
  */
 
@@ -11,7 +11,8 @@
 
 TimelineForm::TimelineForm(QWidget *parent) :
     QWidget(parent),
-    ui(new Ui::TimelineForm)
+    ui(new Ui::TimelineForm),
+    lastFilePath("")
 {
     ui->setupUi(this);
 
@@ -28,7 +29,7 @@ TimelineForm::TimelineForm(QWidget *parent) :
     ui->fps_combo_box->addItem("24");
     ui->fps_combo_box->setCurrentIndex(2);
 
-    sequence = new Sequence(32, 32);
+    sequence = new Sequence(32);
 
     // add the exclusive button group to the Ui, connect signals to process selections
     frameSelectors = new QButtonGroup();
@@ -91,7 +92,7 @@ void TimelineForm::onNewProject(int size)
 {
     qDebug("init new sequence size: %d", size);
     delete sequence;
-    sequence = new Sequence(size, size, this);
+    sequence = new Sequence(size, this);
     for (auto button : frameSelectors->buttons()) {
         frameSelectors->removeButton(button);
         delete button;
@@ -149,21 +150,25 @@ void TimelineForm::onFrameSelected(int buttonID, bool checked)
 // TESTING SAVE -- receive signal directly from editor UI
 void TimelineForm::onSaveFile()
 {
-    QString file = QFileDialog::getSaveFileName(this, "Select File to Save", QDir::homePath(), tr("*.ssp"));
+    QString path = getPath();
+    QString file = QFileDialog::getSaveFileName(this, "Select File to Save", path, tr("*.ssp"));
     if (!saveSequenceToFile(file))
         emit sendError("Error: Could not save file");
+    else lastFilePath = file;
 }
 
 void TimelineForm::onLoadFile()
 {
-    QString file = QFileDialog::getOpenFileName(this, "Select File to Open", QDir::homePath(), tr("*.ssp"));
+    QString path = getPath();
+    QString file = QFileDialog::getOpenFileName(this, "Select File to Open", path, tr("*.ssp"));
     if (!loadSequenceFromFile(file))
         emit sendError("Error: Could not load file");
 }
 
 void TimelineForm::onImportPng()
 {
-    QString file = QFileDialog::getOpenFileName(this, "Select File to Import", QDir::homePath(), tr("*.png"));
+    QString path = getPath();
+    QString file = QFileDialog::getOpenFileName(this, "Select File to Import", path, tr("*.png"));
     QImage image(file);
     unsigned int width = image.width();
     qDebug("import width: %d", width);
@@ -176,8 +181,8 @@ void TimelineForm::onImportPng()
         // add a sprite sheet on a series of frames on their own layer, creating new frames if need
         int ssFrameCount = width / height;
         for (int i = 0; i < ssFrameCount; ++i) {
-            QImage layer(width, height, QImage::Format_ARGB32);
-            // fill in pixels top to bottom here
+            QImage layer(height, height, QImage::Format_ARGB32);
+            // fill in pixels a column at a time
             for (unsigned int col = i * height; col < height * (i + 1); ++col) {
                 for (unsigned int row = 0; row < height; ++row) {
                     layer.setPixelColor(col % height, row, image.pixelColor(col, row));
@@ -195,7 +200,7 @@ void TimelineForm::onImportPng()
 
         }
     }
-    else qDebug("Imported images/spritesheets must be square (width mod height == 0) and match current project size.");
+    else emit sendError("Error: Sprite (or sprite sheet) must match project size");
     sequence->setActiveFrame(sequence->getActiveFrame());
 }
 
@@ -204,7 +209,8 @@ void TimelineForm::onImportPng()
  */
 void TimelineForm::onExportSpritesheet()
 {
-    const QString file = QFileDialog::getSaveFileName(this, "Select File to Export", QDir::homePath(), tr("*.png"));
+    QString path = getPath();
+    const QString file = QFileDialog::getSaveFileName(this, "Select File to Export", path, tr("*.png"));
     int width = sequence->getWidth() * sequence->getFrameCount();
     int height = sequence->getHeight();
     QImage toSave(width, height, QImage::Format_ARGB32);
@@ -226,7 +232,6 @@ bool TimelineForm::saveSequenceToFile(const QString& filename)
     QFile saveFile(filename);
 
     if(!saveFile.open(QIODevice::WriteOnly)) {
-        qDebug("error saving");
         return false; // TimelineForm responds to errors
     }
 
@@ -235,7 +240,6 @@ bool TimelineForm::saveSequenceToFile(const QString& filename)
 
     // write returns -1 if an error occurred, otherwise number of bytes written
     if(saveFile.write(QJsonDocument(sequenceObject).toJson()) == -1) {
-        qDebug("error saving");
         return false;
     }
 
@@ -273,6 +277,14 @@ void TimelineForm::onOnionShortcutPressed()
 void TimelineForm::onSendError(const QString& message)
 {
     emit sendError(message);
+}
+
+/*!
+ * \brief TimelineForm::setPath sets last used path if exists, home path otherwise
+ */
+QString TimelineForm::getPath()
+{
+    return lastFilePath.size() > 0 ? lastFilePath : QDir::homePath();
 }
 
 

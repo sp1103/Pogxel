@@ -3,7 +3,7 @@
  * It also handles the playing and stopping of an animation
  * It provides a display to that effect.
  *
- * \authors Charles Knudson, Isaac Glover
+ * \authors Charles Knudson
  * \date 4/3/2023
 */
 
@@ -13,14 +13,12 @@
 #include <QWidget>
 #include <QRadioButton>
 #include <QButtonGroup>
+#include <QDir>
 #include "model_sequence.h"
 
 namespace Ui {
 class TimelineForm;
 }
-
-// note with a class like this that has pointers, even though they are intended to be singletons,
-// we should consider applying rule of three.
 
 /*!
  * brief The TimelineForm class is the widget of the dock titled "Timeline" It manages tasks to that effect.
@@ -57,6 +55,16 @@ private:
      * \brief frameSelectors Buttons for selecting individual frames of a sequence
      */
     QButtonGroup* frameSelectors;
+
+    /*!
+     * \brief lastFilePath Convenience item for storing directories if one has been used
+     */
+    QString lastFilePath;
+
+    /*!
+     * \brief setPath grabs the last used path if it exists
+     */
+    QString getPath();
 
 
     /*!

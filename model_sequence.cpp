@@ -14,13 +14,13 @@
 #include <QGraphicsItem>
 
 // floating widget for now
-Sequence::Sequence(unsigned int sizeX, unsigned int sizeY, QWidget *parent)
+Sequence::Sequence(unsigned int squareSize, QWidget *parent)
     : QWidget(parent)
     , frameDuration(100)
     , frameIndex(0)
     , layerIndex(0)
     , m_isPlaying(false)
-    , size(sizeX, sizeY)
+    , size(squareSize, squareSize)
 {
     // went for the single shot option -- gets retriggered by playSequence() itself
     frameTimer = new QTimer(this);
@@ -282,6 +282,10 @@ void Sequence::write(QJsonObject& json)
  */
 QImage Sequence::flattenFrame(QGraphicsScene* scene)
 {
+    // do not render the background grid
+    QBrush grid(scene->backgroundBrush());
+    scene->setBackgroundBrush(Qt::NoBrush);
+
     scene->clearSelection();
     scene->setSceneRect(scene->itemsBoundingRect());
 
@@ -289,6 +293,8 @@ QImage Sequence::flattenFrame(QGraphicsScene* scene)
     image.fill(Qt::transparent);
     QPainter painter(&image);
     scene->render(&painter);
+
+    scene->setBackgroundBrush(grid);
     return image;
 }
 

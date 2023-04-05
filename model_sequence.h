@@ -23,7 +23,7 @@ class Sequence : public QWidget
     Q_OBJECT
 
 public:
-    Sequence(unsigned int sizeX, unsigned int sizeY, QWidget* parent = nullptr);
+    Sequence(unsigned int squareSize, QWidget* parent = nullptr);
     ~Sequence();
 
     void addLayer(const QPixmap& layer);
