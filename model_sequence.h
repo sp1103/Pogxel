@@ -117,8 +117,16 @@ signals:
     void frameAdded();
     void frameDeleted();
 
-    void toggleOnionSkin(QList<QPixmap>);
+    /*!
+     * \brief toggleOnionSkin Tells the mainworkspace to display the given layers
+     * \param previousLayers The previous layers to display.
+     */
+    void toggleOnionSkin(QList<QPixmap> previousLayers);
 
+    /*!
+     * \brief sendError Sends an error message to be reported to the user.
+     * \param errorMessage The message to be displayed.
+     */
     void sendError(const QString& errorMessage);
 
 public slots:

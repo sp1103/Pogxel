@@ -70,7 +70,15 @@ public slots:
      */
     void onDisplayScene(QGraphicsScene* scene);
 
+    /*!
+     * \brief sendError Receives an error message to be reported to the user.
+     * \param errorMessage The message to be displayed.
+     */
     void onSendError(const QString& error);
+
+    /*!
+     * \brief onErrorTimeout Stops displaying any error messages currently being display
+     */
     void onErrorTimeout();
 
 signals:

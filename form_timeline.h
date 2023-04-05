@@ -89,6 +89,10 @@ signals:
      */
     void toggleOnionSkin(QList<QPixmap>);
 
+    /*!
+     * \brief sendError Sends an error message to be reported to the user.
+     * \param errorMessage The message to be displayed.
+     */
     void sendError(const QString& message);
 
 public slots:
@@ -112,6 +116,11 @@ public slots:
      */
     void onSaveFile();
 
+    /**
+     * @brief saveSequenceToFile Saves the current sequence to a new file.
+     * @param path The filepath to save at.
+     * @return
+     */
     bool saveSequenceToFile(const QString& path);
 
     /*!
@@ -119,16 +128,27 @@ public slots:
      */
     void onLoadFile();
 
+    /**
+     * @brief loadSequenceFromFile Loads a sequence from the file and opens it.
+     * @param path The filepath of the sequence.
+     * @return
+     */
     bool loadSequenceFromFile(const QString& path);
 
     /*!
      * \brief onNewProject reinitializes to starting state when user clicks "new"
-     * \param size
+     * \param size The seize of the new project
      */
     void onNewProject(int size);
 
+    /**
+     * @brief onImportPng Called when importPng has been clicked. Imports a given png to a layer.
+     */
     void onImportPng();
 
+    /**
+     * @brief onExportSpritesheet Called when export spritesheet has been clicked. This exports the current file to a spritesheet.
+     */
     void onExportSpritesheet();
 
     /*!
@@ -141,6 +161,10 @@ public slots:
      */
     void onOnionShortcutPressed();
 
+    /**
+     * @brief onSendError Passes an error message from the sequence to the editor.
+     * @param message The error message to be sent.
+     */
     void onSendError(const QString& message);
 };
 
