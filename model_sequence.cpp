@@ -1,3 +1,8 @@
+/*!
+ * \authors Charles Knudson, Samuel Powell
+ * \date 4/4/23
+ */
+
 #include "model_sequence.h"
 #include <QPainter>
 #include <QJsonObject>
@@ -107,6 +112,18 @@ unsigned int Sequence::getActiveFrame()
     return frameIndex;
 }
 
+/*!
+ * \brief Sequence::getFlattenedFrames compounds each frame's layers into a single image and
+ * 			returns it in a list.
+ * \return list of images of all flattened frames
+ */
+QList<QImage> Sequence::getFlattenedFrames() {
+    QList<QImage> flattenedFrames;
+    for (QGraphicsScene* scene : frames)
+        flattenedFrames.push_back(flattenFrame(scene));
+    return flattenedFrames;
+}
+
 // we set the duration of the frame timer from here
 // assume frame rate in frames per second
 // frames will be set through signals, locked at only valid input
@@ -155,7 +172,7 @@ void Sequence::sendFirstFrame()
     emit activeScene(frames.at(0));
 }
 
-int Sequence::getFrameCount()
+unsigned int Sequence::getFrameCount()
 {
     return frames.size();
 }

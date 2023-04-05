@@ -42,6 +42,8 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     connect(ui->actionLoad, &QAction::triggered, ui->td_widget, &TimelineForm::onLoadFile);
     connect(ui->actionNew, &QAction::triggered, &creationDialog, &CreationDialog::exec);
     connect(&creationDialog, &CreationDialog::createCanvas, ui->td_widget, &TimelineForm::onNewProject);
+    connect(ui->actionImport, &QAction::triggered, ui->td_widget, &TimelineForm::onImportPng);
+    connect(ui->actionExport, &QAction::triggered, ui->td_widget, &TimelineForm::onExportSpritesheet);
 
     //Connect the onion skin to the workspace
     connect(ui->td_widget, &TimelineForm::toggleOnionSkin, &canvasModel, &MainWorkspace::onToggleOnionSkin);

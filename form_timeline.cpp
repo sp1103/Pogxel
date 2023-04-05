@@ -1,3 +1,8 @@
+/*!
+ * \authors Charles Knudson, Isaac Glover
+ * \date 4/4/23
+ */
+
 #include "form_timeline.h"
 #include "ui_form_timeline.h"
 #include <QFileDialog>
@@ -49,6 +54,7 @@ void TimelineForm::initSequence()
     // set error label text color to red
     ui->error_message_label->setStyleSheet("color: red");
 
+    // error messages for user, red text underneath drawing canvas
     connect(sequence, &Sequence::errorGiven, ui->error_message_label, &QLabel::setText);
     connect(sequence, &Sequence::removeErrorMessage, ui->error_message_label, &QLabel::clear);
 
@@ -65,7 +71,7 @@ void TimelineForm::initSequence()
     connect(ui->fps_combo_box, &QComboBox::textActivated, sequence, &Sequence::setFrameRate);
     connect(ui->fps_line_edit, &QLineEdit::textChanged, sequence, &Sequence::setFrameRate);
 
-    //
+    // signals to maintain button index sync with number of frames
     connect(sequence, &Sequence::frameAdded, this, &TimelineForm::addFrameSelector);
     connect(sequence, &Sequence::frameDeleted, this, &TimelineForm::removeFrameSelector);
 
@@ -101,6 +107,8 @@ void TimelineForm::onActiveScene(QGraphicsScene* scene)
     emit activeScene(scene);
     // if the active scene doesn't match the frame selector we need to update its position
     // however, it's possible buttons haven't finished adding when frame is selected
+    // this is particularly used to cycle the buttons during animation and guarantee that
+    // when the animation is stopped, the button and the active frame match
     if (frameSelectors->buttons().size() == sequence->getFrameCount()) {
         int idx = sequence->getActiveFrame();
         frameSelectors->button(idx)->setChecked(true);
@@ -115,7 +123,7 @@ void TimelineForm::addFrameSelector()
     QRadioButton* button = new QRadioButton(QString("FRAME[ %1 ]").arg(id), this);
     button->setLayoutDirection(Qt::LayoutDirection::LeftToRight);
     frameSelectors->addButton(button, id);
-    // must be added to ui one button at a time
+    // must be added to ui one button at a time -- button group cannot be added to UI
     ui->frame_display_layout->addWidget(button);
     int idx = sequence->getActiveFrame();
     frameSelectors->button(idx)->setChecked(true);
@@ -156,6 +164,62 @@ void TimelineForm::onLoadFile()
         qDebug("error loading file");
 }
 
+void TimelineForm::onImportPng()
+{
+    QString file = QFileDialog::getOpenFileName(this, "Select File to Import", QDir::homePath(), tr("*.png"));
+    QImage image(file);
+    int width = image.width();
+    int height = image.height();
+    if (width == height && width == sequence->width())
+        sequence->addLayer(QPixmap::fromImage(image));
+    else if (height == sequence->height() && width % height == 0) {
+        // add a sprite sheet on a series of frames on their own layer, creating new frames if need
+        int ssFrameCount = width / height;
+        for (int i = 0; i < ssFrameCount; ++i) {
+            QImage layer(width, height, QImage::Format_ARGB32);
+            // fill in pixels top to bottom here
+            for (int col = i * height; col < height * (i + 1); ++col) {
+                for (int row = 0; row < height; ++row) {
+                    layer.setPixelColor(col % height, row, image.pixelColor(col, row));
+                }
+            }
+            sequence->addLayer(QPixmap::fromImage(layer));
+            // if not the last image in sheet and at max frames, new frame needs to be added
+            if (i < ssFrameCount - 1) {
+                if (sequence->getActiveFrame() == (sequence->getFrameCount() - 1)) {
+                    sequence->addFrame();
+                } else {
+                    sequence->setActiveFrame(sequence->getActiveFrame() + 1);
+                }
+            }
+
+        }
+    }
+    else qDebug("Imported images/spritesheets must be square (width mod height == 0) and match current project size.");
+}
+
+/*!
+ * \brief TimelineForm::onExportSpritesheet saves a png the height of the project and width = size * frame count
+ */
+void TimelineForm::onExportSpritesheet()
+{
+    const QString file = QFileDialog::getSaveFileName(this, "Select File to Export", QDir::homePath(), tr("*.png"));
+    int width = sequence->width() * sequence->getFrameCount();
+    int height = sequence->height();
+    QImage toSave(width, height, QImage::Format_ARGB32);
+    int frameIdx = 0;
+    for (const QImage& frame : sequence->getFlattenedFrames()) {
+        for (int col = frameIdx * height; col < height * (frameIdx + 1); ++col) {
+            for (int row = 0; row < height; ++row) {
+                toSave.setPixelColor(col, row, frame.pixelColor(col % height, row));
+            }
+        }
+        frameIdx++;
+    }
+    if (!toSave.save(file))
+        qDebug("error exporting sprite sheet");
+}
+
 bool TimelineForm::saveSequenceToFile(const QString& filename)
 {
     QFile saveFile(filename);
@@ -168,7 +232,12 @@ bool TimelineForm::saveSequenceToFile(const QString& filename)
     QJsonObject sequenceObject;
     sequence->write(sequenceObject);
 
-    saveFile.write(QJsonDocument(sequenceObject).toJson());
+    // write returns -1 if an error occurred, otherwise number of bytes written
+    if(saveFile.write(QJsonDocument(sequenceObject).toJson()) == -1) {
+        qDebug("error saving");
+        return false;
+    }
+
     return true;
 }
 

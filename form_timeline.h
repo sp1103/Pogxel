@@ -3,7 +3,7 @@
  * It also handles the playing and stopping of an animation
  * It provides a display to that effect.
  *
- * \authors TODO
+ * \authors Charles Knudson, Isaac Glover
  * \date 4/3/2023
 */
 
@@ -124,6 +124,10 @@ public slots:
      * \param size
      */
     void onNewProject(int size);
+
+    void onImportPng();
+
+    void onExportSpritesheet();
 
     /*!
      * \brief initSequence initializes a new sequence and buttons and connects all signals

@@ -2,7 +2,7 @@
  * Data model for the playback of frames
  * Also handles serialization/deserialization tasks for the editor
  *
- * \author Charles Knudson
+ * \author Charles Knudson, Samuel Powell
  * \date 4/4/2023
 */
 
@@ -33,9 +33,12 @@ public:
     void sendFirstFrame();
 
     // allows buttons to be made for the frame selector
-    int getFrameCount();
+    unsigned int getFrameCount();
     unsigned int getActiveFrame();
     bool isPlaying();
+
+    // allows iteration of frames in this QList frames with a pointer
+    QList<QImage> getFlattenedFrames();
 
 
 
@@ -47,7 +50,6 @@ public:
 
 
     // Sequence class contains all state necessary for saving.
-private:
     // read and write to/from json objects
     // non-destructive -- will need to go through deletion process before
     // loading into a current project -- spit the json back out to timeline form
@@ -67,9 +69,10 @@ private:
     // for a 64 bit int
 
     // flatten scene, return a QImage for serialization
-    QImage flattenFrame(QGraphicsScene* scene);
 
 public:
+    // flatten scene, return a QImage for serialization
+    QImage flattenFrame(QGraphicsScene* scene);
     // deals only with json objects, by ref so can mutate or read only from
     void read(const QJsonObject& json);
     void write(QJsonObject& json);

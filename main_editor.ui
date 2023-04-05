@@ -69,7 +69,7 @@
      <x>0</x>
      <y>0</y>
      <width>1253</width>
-     <height>17</height>
+     <height>21</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -78,8 +78,11 @@
     </property>
     <addaction name="actionSave"/>
     <addaction name="actionLoad"/>
-    <addaction name="actionExport"/>
     <addaction name="actionNew"/>
+    <addaction name="separator"/>
+    <addaction name="separator"/>
+    <addaction name="actionExport"/>
+    <addaction name="actionImport"/>
    </widget>
    <widget class="QMenu" name="menuEdit">
     <property name="title">
@@ -173,12 +176,17 @@
   </action>
   <action name="actionExport">
    <property name="text">
-    <string>Export</string>
+    <string>Export Spritesheet</string>
    </property>
   </action>
   <action name="actionNew">
    <property name="text">
     <string>New</string>
+   </property>
+  </action>
+  <action name="actionImport">
+   <property name="text">
+    <string>Import PNG to Layer</string>
    </property>
   </action>
  </widget>
