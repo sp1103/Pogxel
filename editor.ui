@@ -65,8 +65,8 @@
       <widget class="QLabel" name="error_label">
        <property name="geometry">
         <rect>
-         <x>50</x>
-         <y>610</y>
+         <x>40</x>
+         <y>550</y>
          <width>891</width>
          <height>16</height>
         </rect>
@@ -109,13 +109,7 @@
     <addaction name="actionExport"/>
     <addaction name="actionImport"/>
    </widget>
-   <widget class="QMenu" name="menuEdit">
-    <property name="title">
-     <string>Edit</string>
-    </property>
-   </widget>
    <addaction name="menuFile"/>
-   <addaction name="menuEdit"/>
   </widget>
   <widget class="QDockWidget" name="timeline_dock">
    <property name="features">

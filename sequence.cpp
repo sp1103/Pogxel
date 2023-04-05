@@ -1,4 +1,7 @@
 /*!
+ * Data model for the playback of frames
+ * Also handles serialization/deserialization tasks for the editor
+ *
  * \authors Charles Knudson, Samuel Powell, Reviewed by: Joren Larm
  * \date 4/4/23
  */
@@ -13,86 +16,62 @@
 #include <QStringLiteral>
 #include <QGraphicsItem>
 
-// floating widget for now
+/*!
+ * \brief Sequence::Sequence initializes to a square size, sets up a timer on this
+ * \param squareSize height = squareSize, width = squareSize
+ * \param parent intentionally parented to the TimelineForm class
+ */
 Sequence::Sequence(unsigned int squareSize, QWidget *parent)
     : QWidget(parent)
     , frameDuration(100)
     , frameIndex(0)
-    , layerIndex(0)
     , m_isPlaying(false)
     , size(squareSize, squareSize)
 {
-    // went for the single shot option -- gets retriggered by playSequence() itself
     frameTimer = new QTimer(this);
     frameTimer->setSingleShot(true);
-    connect(frameTimer, &QTimer::timeout, this, &Sequence::playSequence);
-
-    // frame and layer 0 should be initialized from main workspace when new project clicked
+    connect(frameTimer, &QTimer::timeout, this, &Sequence::onPlaySequence);
 }
 
-Sequence::~Sequence()
-{
-    delete frameTimer;
-    // afaik, a good way to scrub the list
-    for (auto frame : frames) {
-        delete frame;
-    }
-}
+/*!
+ * \brief Sequence::~Sequence all of this members are created with this parent -- destructors
+ * 			for them are called automatically when this gets deleted. We only explicitly
+ * 			delete this' children when performing regular functions like removing frames.
+ */
+Sequence::~Sequence(){};
 
-// insert a new frame immediately after the active frame in the sequence
-// fix this to have an optional pixmap passed in
-void Sequence::addFrame()
-{
-    qDebug("frame added"); //Just for testing purposes
-    QGraphicsScene* newScene = new QGraphicsScene(QRect(0, 0, size.width(), size.height()));
-    QPixmap baseLayerTransparent(size);
-    baseLayerTransparent.fill(Qt::transparent);
-    newScene->addPixmap(baseLayerTransparent);
-
-    // if frames is empty, we don't want to increment the indexer
-    if (frames.size() > 0)
-        frameIndex++;
-
-    frames.insert(frameIndex, newScene); //Otherwise add new frame
-    emit activeScene(frames.at(frameIndex));
-    // frame added is for the timeline to update its button selection index
-    emit frameAdded();
-}
-
-// add a layer to the active frame, immediately after the active layer
+/*!
+ * \brief Sequence::addLayer grabs the active frame and adds a layer to it
+ * \param layer a pixmap to be added to the frame
+ */
 void Sequence::addLayer(const QPixmap& layer)
 {
-    // currently cannot figure out how to insert item in graphics scene at a select layer
     frames.value(frameIndex)->addPixmap(layer);
 }
 
-void Sequence::deleteFrame()
+/*!
+ * \brief Sequence::getFrameCount
+ * \return the size of the list holding the frame pointers
+ */
+unsigned int Sequence::getFrameCount()
 {
-    if (frames.size() == 1) {
-        const QString error = "Error: Last Frame Can Not Be Deleted";
-        emit sendError(error);
-        return; //Want to prevent last frame from being deleted and causing a crash
-    }
-
-    qDebug("deleting index %d, frame count is %lld", frameIndex, frames.size());
-
-    onOnionSkinClicked(false);
-
-    // logic for where in the list we are
-    // trying to find valid order to delete scene in once ref is changed
-    delete frames.value(frameIndex);
-    frames.removeAt(frameIndex);
-
-    // if it was the last frame, move the index back one, otherwise stays where it is
-    if (frameIndex == frames.size()){
-        frameIndex--;
-    }
-    emit activeScene(frames.at(frameIndex));
-    emit frameDeleted();
+    return frames.size();
 }
 
-// the active frame has been set by selecting it from the UI -- it will emit a
-// signal that we receive with this slot and set the frame active that was clicked
+/*!
+ * \brief Sequence::getActiveFrame gets index of currently active frame
+ * \return this->frameIndex
+ */
+unsigned int Sequence::getActiveFrame()
+{
+    return frameIndex;
+}
+
+/*!
+ * \brief Sequence::setActiveFrame is triggered from TimelineForm in code or with the
+ * 			frame selection radio buttons.
+ * \param index in frames to be set active
+ */
 void Sequence::setActiveFrame(unsigned int index) {
     if (frameIndex >= frames.size()){
         qDebug("frame selector button malfunction -- returning...");
@@ -102,9 +81,14 @@ void Sequence::setActiveFrame(unsigned int index) {
     emit activeScene(frames.at(frameIndex));
 }
 
-unsigned int Sequence::getActiveFrame()
+/*!
+ * \brief Sequence::isPlaying provides logic with whenther to activate frame selection
+ * 			buttons when auto-checked during animation playing.
+ * \return true if playing animation
+ */
+bool Sequence::isPlaying()
 {
-    return frameIndex;
+    return m_isPlaying;
 }
 
 /*!
@@ -119,80 +103,143 @@ QList<QImage> Sequence::getFlattenedFrames() {
     return flattenedFrames;
 }
 
-// we set the duration of the frame timer from here
-// assume frame rate in frames per second
-// frames will be set through signals, locked at only valid input
-// the slider will be bound by [1, 20]. bool isPlaying will control
-// the timed loop
-void Sequence::setFrameRate(const QString& frameString) {
-    // we convert to miliseconds per frame here, for the timer
-    // not concerned about integer division precision -- frame rates
-    // will be much lower than 1000
+/*!
+ * \brief Sequence::getWidth
+ * \return width of the project
+ */
+unsigned int Sequence::getWidth()
+{
+    return size.width();
+}
 
-    // eventually have the ability to display error to user and revert with bools like this
+/*!
+ * \brief Sequence::getHeight
+ * \return height of the project
+ */
+unsigned int Sequence::getHeight()
+{
+    return size.height();
+}
+
+// ------------------------- SLOTS --------------------
+
+/*!
+ * \brief Sequence::addFrame is triggered when importing a sprite sheet or manually clicking
+ * 			the add frame button in the UI -- adds another scene to the frames list.
+ */
+void Sequence::onAddFrame()
+{
+    QGraphicsScene* newScene = new QGraphicsScene(QRect(0, 0, size.width(), size.height()), this);
+    QPixmap baseLayerTransparent(size);
+    baseLayerTransparent.fill(Qt::transparent);
+    newScene->addPixmap(baseLayerTransparent);
+    // only increase the frame index for active frame if it isn't the very first frame
+    if (frames.size() > 0)
+        frameIndex++;
+    // insert will push back if idx == size
+    frames.insert(frameIndex, newScene);
+    // emit for main ui update
+    emit activeScene(frames.at(frameIndex));
+    // emit for adding frame selection button in timeline
+    emit frameAdded();
+}
+
+/*!
+ * \brief Sequence::deleteFrame destroys the underlying QGraphicsScene representing
+ * 			a frame, adjusts indices accordingly, sets an adjacent frame as active.
+ * 			Will not execute if there is only one frame in the project.
+ */
+void Sequence::onDeleteFrame()
+{
+    if (frames.size() == 1) {
+        emit sendError("Error: last frame cannot be deleted");
+        return;
+    }
+    onOnionSkinClicked(false);
+    delete frames.value(frameIndex);
+    frames.removeAt(frameIndex);
+
+    // if it was the last frame, move the index back one, otherwise stays where it is
+    if (frameIndex == frames.size()){
+        frameIndex--;
+    }
+    // for the main UI
+    emit activeScene(frames.at(frameIndex));
+    // for removing frame selector button
+    emit frameDeleted();
+}
+
+/*!
+ * \brief Sequence::setFrameRate set by user, default is 10 fps, this function
+ * 			converts that to a duration used by the frame timer when playing.
+ * 			Bound by [1, 24].
+ * \param frameString the string from the dropdown or entered manually.
+ */
+void Sequence::onSelectedFrameRate(const QString& frameString) {
     bool parseSuccess;
     unsigned int frames = frameString.toUInt(&parseSuccess);
     if (!parseSuccess || frames < 1 || frames > 24){
-        const QString error = "Error: Invalid Frame Rate Requested -- Must Be Range [1, 24]";
-        emit sendError(error);
+        emit sendError("Error: frame rate must be in range [1, 24]");
         return;
     }
     frameDuration = 1000 / (frames);
 }
 
-// Sets active frame, scene signaled. it continues setting the timer that triggers it,
-// rotating through all the frames at the specified framerate (determined by
-// frame duration) until playback stops.
-// the sequence can be started from a button click, or continued by the timer.
-void Sequence::playSequence() {
+/*!
+ * \brief Sequence::playSequence self-propagates by repeatedly setting a timer
+ * 			and cycling frames as active until the stop button is pressed.
+ */
+void Sequence::onPlaySequence() {
     m_isPlaying = true;
     frameIndex++;
     if (frameIndex >= frames.size())
         frameIndex = 0;
     setActiveFrame(frameIndex);
     frameTimer->start(frameDuration);
-
 }
 
-// stops the timer
-void Sequence::stopSequence() {
+/*!
+ * \brief Sequence::stopSequence stops the animation, active frame will be the one
+ * 			landed on when the stop button is pressed.
+ */
+void Sequence::onStopSequence() {
     m_isPlaying = false;
     frameTimer->stop();
 }
 
-// send first frame upon initialization
-void Sequence::sendFirstFrame()
+/*!
+ * \brief Sequence::onOnionSkinClicked shows in fading opacities the last few frames for reference.
+ * 			listens for the onion skin button in the TimelineForm ui.
+ * \param isClicked
+ */
+void Sequence::onOnionSkinClicked(bool isClicked)
 {
-    emit activeScene(frames.at(0));
-}
-
-unsigned int Sequence::getFrameCount()
-{
-    return frames.size();
-}
-
-bool Sequence::isPlaying()
-{
-    return m_isPlaying;
+    QList<QPixmap> previousFrames;
+    if(isClicked) {
+        //Find the index of the third to last frame
+        int startIndex = frameIndex-3;
+        if(startIndex < 0) {
+            startIndex = 0;
+        }
+        //Add the last three frames to the list
+        for(unsigned int i = startIndex; i < frameIndex; i++) {
+            previousFrames.push_back(QPixmap::fromImage(flattenFrame(frames[i])));
+        }
+    }
+    emit toggleOnionSkin(previousFrames);
 }
 
 // --------------------- SERIALIZATION --------------------
 
+/*!
+ * \brief Sequence::read Reads the data in this structure to a referenced json object.
+ * \param json object reference to be read to
+ */
 void Sequence::read(const QJsonObject& json)
 {
-    int width = 0, height = 0, frameCount = 0;
-    if (json.contains("width") && json["width"].isDouble())
-        width = json["width"].toInt();
-    if (json.contains("height") && json["height"].isDouble())
-        height = json["height"].toInt();
-
-    this->size.setWidth(width);
-    this->size.setHeight(height);
-
+    int frameCount = 0;
     if (json.contains("numberOfFrames") && json["numberOfFrames"].isDouble())
         frameCount = json["numberOfFrames"].toInt();
-
-    // did a little error checking up here but not worth it for every pixel
 
     if (json.contains("frames") && json["frames"].isObject()) {
         QJsonObject allFrames = json["frames"].toObject();
@@ -203,27 +250,30 @@ void Sequence::read(const QJsonObject& json)
             QJsonArray allRows = allFrames[frameID].toArray();
             QImage frameImage(this->size, QImage::Format_ARGB32);
             frameImage.fill(Qt::transparent);
-            for (int row = 0; row < height; ++row) {
+            for (int row = 0; row < size.height(); ++row) {
                 QJsonArray singleRow = allRows.at(row).toArray();
-                for (int col = 0; col < width; ++col) {
+                for (int col = 0; col < size.width(); ++col) {
                     QJsonArray pixel = singleRow.at(col).toArray();
                     // error colors default to opaque red
                     int red = pixel.at(0).toInt();
                     int green = pixel.at(1).toInt();
                     int blue = pixel.at(2).toInt();
                     int alpha = pixel.at(3).toInt();
-                    frameImage.setPixelColor(col, row, QColor::fromRgba(qRgba(red, green, blue, alpha)));
+                    frameImage.setPixelColor(
+                                col,
+                                row,
+                                QColor::fromRgba(qRgba(red, green, blue, alpha)));
                 }
             }
+            // when loading in a new project, only the project's layers should exist
             frames.value(frameIndex)->clear();
             addLayer(QPixmap::fromImage(frameImage));
             // don't want to add an extra frame at the end
             if (i < frameCount - 1)
-                addFrame();
+                onAddFrame();
         }
     }
-    frameIndex = 0;
-    emit activeScene(frames.at(frameIndex));
+    setActiveFrame(0);
 }
 
 /*!
@@ -273,6 +323,8 @@ void Sequence::write(QJsonObject& json)
     json["frames"] = allFrames;
 }
 
+// ------------------ PRIVATE ------------------
+
 /*!
  * \brief Sequence::flattenFrame renders all the layers in a scene to a single image
  * \param scene a scene from the sequence
@@ -295,37 +347,3 @@ QImage Sequence::flattenFrame(QGraphicsScene* scene)
     scene->setBackgroundBrush(grid);
     return image;
 }
-
-void Sequence::onOnionSkinClicked(bool isClicked)
-{
-    QList<QPixmap> previousFrames;
-
-    if(isClicked)
-    {
-        //Find the index of the third to last frame
-        int startIndex = frameIndex-3;
-        if(startIndex < 0)
-        {
-            startIndex = 0;
-        }
-
-        //Add the last three frames to the list
-        for(unsigned int i = startIndex; i < frameIndex; i++)
-        {
-            previousFrames.push_back(QPixmap::fromImage(flattenFrame(frames[i])));
-        }
-    }
-
-    emit toggleOnionSkin(previousFrames);
-}
-
-unsigned int Sequence::getWidth()
-{
-    return size.width();
-}
-
-unsigned int Sequence::getHeight()
-{
-    return size.height();
-}
-

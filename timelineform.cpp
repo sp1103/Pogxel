@@ -71,15 +71,15 @@ void TimelineForm::initSequence()
     connect(sequence, &Sequence::activeScene, this, &TimelineForm::onActiveScene);
 
     // timeline controls
-    connect(ui->play_sequence_button, &QPushButton::clicked, sequence, &Sequence::playSequence);
+    connect(ui->play_sequence_button, &QPushButton::clicked, sequence, &Sequence::onPlaySequence);
     connect(ui->play_sequence_button, &QPushButton::clicked, ui->onion_skin_button, &QPushButton::setChecked);
-    connect(ui->stop_sequence_button, &QPushButton::clicked, sequence, &Sequence::stopSequence);
+    connect(ui->stop_sequence_button, &QPushButton::clicked, sequence, &Sequence::onStopSequence);
 
     // add/remove frames, set framerate
-    connect(ui->add_frame_button, &QPushButton::clicked, sequence, &Sequence::addFrame);
-    connect(ui->delete_frame_button, &QPushButton::clicked, sequence, &Sequence::deleteFrame);
-    connect(ui->fps_combo_box, &QComboBox::textActivated, sequence, &Sequence::setFrameRate);
-    connect(ui->fps_line_edit, &QLineEdit::textChanged, sequence, &Sequence::setFrameRate);
+    connect(ui->add_frame_button, &QPushButton::clicked, sequence, &Sequence::onAddFrame);
+    connect(ui->delete_frame_button, &QPushButton::clicked, sequence, &Sequence::onDeleteFrame);
+    connect(ui->fps_combo_box, &QComboBox::textActivated, sequence, &Sequence::onSelectedFrameRate);
+    connect(ui->fps_line_edit, &QLineEdit::textChanged, sequence, &Sequence::onSelectedFrameRate);
 
     // signals to maintain button index sync with number of frames
     connect(sequence, &Sequence::frameAdded, this, &TimelineForm::addFrameSelector);
@@ -90,8 +90,7 @@ void TimelineForm::initSequence()
     connect(sequence, &Sequence::toggleOnionSkin, this, &TimelineForm::toggleOnionSkin);
 
     // all necessary signals will propagate from this when not called with constructor
-    sequence->addFrame();
-
+    sequence->onAddFrame();
 }
 
 /*!
@@ -204,7 +203,7 @@ void TimelineForm::onImportPng()
             // if not the last image in sheet and at max frames, new frame needs to be added
             if (i < ssFrameCount - 1) {
                 if (sequence->getActiveFrame() == (sequence->getFrameCount() - 1)) {
-                    sequence->addFrame();
+                    sequence->onAddFrame();
                 } else {
                     sequence->setActiveFrame(sequence->getActiveFrame() + 1);
                 }

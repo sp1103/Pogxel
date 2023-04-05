@@ -2,7 +2,7 @@
  * Data model for the playback of frames
  * Also handles serialization/deserialization tasks for the editor
  *
- * \author Charles Knudson, Samuel Powell
+ * \author Charles Knudson, Samuel Powell, Reviewed by: Joren Larm
  * \date 4/4/2023
 */
 
@@ -21,100 +21,163 @@
 class Sequence : public QWidget
 {
     Q_OBJECT
-
-public:
-    Sequence(unsigned int squareSize, QWidget* parent = nullptr);
-    ~Sequence();
-
-    void addLayer(const QPixmap& layer);
-    void deleteCurrentLayer();
-
-    void sendFirstFrame();
-
-    // allows buttons to be made for the frame selector
-    unsigned int getFrameCount();
-    unsigned int getActiveFrame();
-    bool isPlaying();
-
-    // allows iteration of frames in this QList frames with a pointer
-    QList<QImage> getFlattenedFrames();
-
-    // get dimensions
-    unsigned int getWidth();
-    unsigned int getHeight();
-
-
-
-
-
-
-
-    // ------------------ SERIALIZATION ------------------
-
-
-    // Sequence class contains all state necessary for saving.
-    // read and write to/from json objects
-    // non-destructive -- will need to go through deletion process before
-    // loading into a current project -- spit the json back out to timeline form
-    // and then call delete on this timeline, create a new timeline and then load
-    // -- this is easy way to clean up timeline as long as we delete everything here
-    // that we should
-
-    // consider adding a new() or init() or clear() function in Editor that re-initializes everything
-    // so that there are no dangling pointers to destroyed objects on the heap (workspace
-    // will have a pointer to the scene for example)
-
-    // in timeline form, make new sequence pointer, load from file, call delete on old pointer, set to this
-
-    // if is playing, should stop before loading, saving
-
-    // QJsonValues contain the type enum of Bool, Null, Double, String, Array... etc, double can be cast "toInteger()"
-    // for a 64 bit int
-
-    // flatten scene, return a QImage for serialization
-
-public:
-    // flatten scene, return a QImage for serialization
-    QImage flattenFrame(QGraphicsScene* scene);
-    // deals only with json objects, by ref so can mutate or read only from
-    void read(const QJsonObject& json);
-    void write(QJsonObject& json);
-
-
-
-
-
-
-private:
-    // holds scenes as frames, there IS a memory leak associated with this, we need
-    // to implement pointer deletion every time we remove a pointer from this list
-    // (do not delete a pointer in the list, remove it first and then call delete on it)
+    // frames represented as graphics scene pointers, with this as parent
     QList<QGraphicsScene*> frames;
-
-    // can house a persistent frame timer dedicated to this
+    // persistent frame duration timer, with this as parent
     QTimer* frameTimer;
-    // will tell the frame timer how long to go for
+    // set from the ui, default 10
     unsigned int frameDuration;
-
-    // indices for active
+    // track active frame
     unsigned int frameIndex;
-    unsigned int layerIndex;
-
     // strictly so the UI doesn't try to tell us to select frames with selector during animation play
-    // use m_ notation to not conflict with getter, should use m_ notation with all members though
     bool m_isPlaying;
-
     // the size of the project image (all images in the project same size)
     QSize size;
 
-    // TODO
-//    bool onionskinenabled;
+
+public:
+    /*!
+     * \brief Sequence::Sequence initializes to a square size, sets up a timer on this
+     * \param squareSize height = squareSize, width = squareSize
+     * \param parent intentionally parented to the TimelineForm class
+     */
+    Sequence(unsigned int squareSize, QWidget* parent = nullptr);
+
+    /*!
+     * \brief Sequence::~Sequence all of this members are created with this parent -- destructors
+     * 			for them are called automatically when this gets deleted. We only explicitly
+     * 			delete this' children when performing regular functions like removing frames.
+     */
+    ~Sequence();
+
+    /*!
+     * \brief Sequence::addLayer grabs the active frame and adds a layer to it
+     * \param layer a pixmap to be added to the frame
+     */
+    void addLayer(const QPixmap& layer);
+
+    /*!
+     * \brief Sequence::getFrameCount
+     * \return the size of the list holding the frame pointers
+     */
+    unsigned int getFrameCount();
+
+    /*!
+     * \brief Sequence::getActiveFrame gets index of currently active frame
+     * \return this->frameIndex
+     */
+    unsigned int getActiveFrame();
+
+    /*!
+     * \brief Sequence::setActiveFrame is triggered from TimelineForm in code or with the
+     * 			frame selection radio buttons.
+     * \param index in frames to be set active
+     */
+    void setActiveFrame(unsigned int index);
+
+    /*!
+     * \brief Sequence::isPlaying provides logic with whenther to activate frame selection
+     * 			buttons when auto-checked during animation playing.
+     * \return true if playing animation
+     */
+    bool isPlaying();
+
+    /*!
+     * \brief Sequence::getFlattenedFrames compounds each frame's layers into a single image and
+     * 			returns it in a list.
+     * \return list of images of all flattened frames
+     */
+    QList<QImage> getFlattenedFrames();
+
+    /*!
+     * \brief Sequence::getWidth
+     * \return width of the project
+     */
+    unsigned int getWidth();
+
+    /*!
+     * \brief Sequence::getHeight
+     * \return height of the project
+     */
+    unsigned int getHeight();
+
+    // ----------------- SERIALIZATION ------------------
+
+    /*!
+     * \brief Sequence::read Reads the data in this structure to a referenced json object.
+     * \param json object reference to be read to
+     */
+    void read(const QJsonObject& json);
+
+    /*!
+     * \brief Sequence::write writes all the data in this sequence to a json object
+     * \param json object to be written to
+     */
+    void write(QJsonObject& json);
+
+public slots:
+    /*!
+     * \brief Sequence::addFrame is triggered when importing a sprite sheet or manually clicking
+     * 			the add frame button in the UI -- adds another scene to the frames list.
+     */
+    void onAddFrame();
+
+    /*!
+     * \brief Sequence::deleteFrame destroys the underlying QGraphicsScene representing
+     * 			a frame, adjusts indices accordingly, sets an adjacent frame as active.
+     * 			Will not execute if there is only one frame in the project.
+     */
+    void onDeleteFrame();
+
+    /*!
+     * \brief Sequence::setFrameRate set by user, default is 10 fps, this function
+     * 			converts that to a duration used by the frame timer when playing.
+     * 			Bound by [1, 24].
+     * \param frameString the string from the dropdown or entered manually.
+     */
+    void onSelectedFrameRate(const QString& rateString);
+
+    /*!
+     * \brief Sequence::playSequence self-propagates by repeatedly setting a timer
+     * 			and cycling frames as active until the stop button is pressed.
+     */
+    void onPlaySequence();
+
+    /*!
+     * \brief Sequence::stopSequence stops the animation, active frame will be the one
+     * 			landed on when the stop button is pressed.
+     */
+    void onStopSequence();
+
+
+    /**
+     * @brief onOnionSkinClicked Tells the workspace to toggle onion skin
+     */
+    void onOnionSkinClicked(bool isClicked);
+
+private:
+    /*!
+     * \brief Sequence::flattenFrame renders all the layers in a scene to a single image
+     * \param scene a scene from the sequence
+     * \return image containing all scene layers
+     */
+    QImage flattenFrame(QGraphicsScene* scene);
 
 signals:
-    // will emit a single-layer pixmap the preview window can display
-    // (or that can be displayed on any other surfaces not currently being edited
+    /*!
+     * \brief activeScene tells the UI when a scene is selected
+     * \param scene
+     */
     void activeScene(QGraphicsScene* scene);
+
+    /*!
+     * \brief frameAdded tells the timeline to add a frame button
+     */
     void frameAdded();
+
+    /*!
+     * \brief frameAdded tells the timeline to remove a frame button
+     */
     void frameDeleted();
 
     /*!
@@ -128,29 +191,6 @@ signals:
      * \param errorMessage The message to be displayed.
      */
     void sendError(const QString& errorMessage);
-
-public slots:
-    // signals received from Ui
-
-    // user clicks on frame in timeline
-    void setActiveFrame(unsigned int index);
-    // frame rate selected from Ui
-    void setFrameRate(const QString& rateString);
-
-//    void sendFrame();
-    // play button pressed
-    void playSequence();
-    // stop button pressed
-    void stopSequence();
-    // add frame button pressed
-    void addFrame();
-    // delete frame button pressed
-    void deleteFrame();
-
-    /**
-     * @brief onOnionSkinClicked Tells the workspace to toggle onion skin
-     */
-    void onOnionSkinClicked(bool isClicked);
 };
 
 #endif // SEQUENCE_H

@@ -53,8 +53,13 @@
        </item>
        <item>
         <widget class="QLabel" name="label">
+         <property name="font">
+          <font>
+           <family>Fira Sans</family>
+          </font>
+         </property>
          <property name="text">
-          <string>Playback Speed (fps):</string>
+          <string>Speed (fps):</string>
          </property>
         </widget>
        </item>
