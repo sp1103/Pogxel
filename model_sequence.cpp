@@ -78,6 +78,8 @@ void Sequence::deleteFrame()
 
     qDebug("deleting index %d, frame count is %lld", frameIndex, frames.size());
 
+    onOnionSkinClicked(false);
+
     // logic for where in the list we are
     // trying to find valid order to delete scene in once ref is changed
     delete frames.value(frameIndex);

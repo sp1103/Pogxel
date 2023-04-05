@@ -57,6 +57,7 @@ void TimelineForm::initSequence()
 
     // timeline controls
     connect(ui->play_sequence_button, &QPushButton::clicked, sequence, &Sequence::playSequence);
+    connect(ui->play_sequence_button, &QPushButton::clicked, ui->onion_skin_button, &QPushButton::setChecked);
     connect(ui->stop_sequence_button, &QPushButton::clicked, sequence, &Sequence::stopSequence);
 
     // add/remove frames, set framerate
@@ -99,6 +100,8 @@ void TimelineForm::onNewProject(int size)
 void TimelineForm::onActiveScene(QGraphicsScene* scene)
 {
     emit activeScene(scene);
+
+    sequence->onOnionSkinClicked(ui->onion_skin_button->isChecked());
     // if the active scene doesn't match the frame selector we need to update its position
     // however, it's possible buttons haven't finished adding when frame is selected
     if (frameSelectors->buttons().size() == sequence->getFrameCount()) {
@@ -134,9 +137,6 @@ void TimelineForm::removeFrameSelector()
 // this goes one-way -- to tell the sequence to hard-set the scene selected from ui
 void TimelineForm::onFrameSelected(int buttonID, bool checked)
 {
-    //Turn off the onion skin button
-    ui->onion_skin_button->setChecked(false);
-
     if (!checked || sequence->isPlaying()) return;
     sequence->setActiveFrame(buttonID);
 }
