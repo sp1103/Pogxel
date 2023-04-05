@@ -35,7 +35,7 @@ void LayersForm::onSetUp()
 void LayersForm::onAddLayerButton()
 {
     QPixmap baseLayerTransparent(32, 32);
-    baseLayerTransparent.fill(qRgba(255, 255, 255, 0));
+    baseLayerTransparent.fill(Qt::transparent);
 
     addLayerToDisplay(baseLayerTransparent, ui->label_layout->count());    
     emit layerAdded();
