@@ -57,6 +57,7 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     //Connect all error propagation from other ui docks
     connect(ui->td_widget, &TimelineForm::sendError, this, &Editor::onSendError);
     connect(errorTimer, &QTimer::timeout, this, &Editor::onErrorTimeout);
+    connect(&canvasModel, &MainWorkspace::sendError, this, &Editor::onSendError);
 
     // Ensures reliable behavior cross platform
     int result = 0;

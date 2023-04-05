@@ -158,6 +158,12 @@ signals:
      * \param layers The layers being sent
      */
     void sendLayers(const QList<QPixmap>& layers);
+
+    /*!
+     * \brief sendError Sends an error message to be reported to the user.
+     * \param errorMessage The message to be displayed.
+     */
+    void sendError(const QString& errorMessage);
 };
 
 #endif // MAIN_WORKSPACE_H

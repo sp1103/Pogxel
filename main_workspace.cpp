@@ -131,7 +131,10 @@ void MainWorkspace::onDeleteCurrentLayer()
     //You can not delete the grid layer
     //The program will crash if you delete the last non-grid layer and then cycle the frame selection
     if(layers.count() == 1)
+    {
+        emit sendError("Error: Last Layer Can Not Be Deleted");
         return;
+    }
 
     //Remove the old layer
     QGraphicsPixmapItem* currentLayer = layers[currentLayerIndex];
@@ -164,7 +167,7 @@ void MainWorkspace::onDeleteCurrentLayer()
 void MainWorkspace::onToggleOnionSkin(QList<QPixmap> previousFrames)
 {
     //Delete the previously displayed frames
-    for(auto pixmap : onionSkinFrames)
+    for(QGraphicsPixmapItem* pixmap : onionSkinFrames)
     {
         scene->removeItem(pixmap);
         delete pixmap;
@@ -176,7 +179,7 @@ void MainWorkspace::onToggleOnionSkin(QList<QPixmap> previousFrames)
 
     float opacity = .6;
 
-    for(QPixmap frame : previousFrames)
+    for(const QPixmap &frame : previousFrames)
     {
         //Convert the frame to a QGraphicsPixmapItem
         QGraphicsPixmapItem* onionFrame = new QGraphicsPixmapItem(frame);
