@@ -6,8 +6,8 @@
  * \date 4/3/2023
 */
 
-#ifndef MAIN_EDITOR_H
-#define MAIN_EDITOR_H
+#ifndef EDITOR_H
+#define EDITOR_H
 
 #include <QMainWindow>
 #include <QKeyEvent>
@@ -15,7 +15,7 @@
 #include <QPushButton>
 #include <QCheckBox>
 #include "creationdialog.h"
-#include "main_workspace.h"
+#include "mainworkspace.h"
 #include <QTimer>
 
 QT_BEGIN_NAMESPACE
@@ -95,4 +95,4 @@ signals:
     void onionShortcutPressed();
 
 };
-#endif // MAIN_EDITOR_H
+#endif // EDITOR_H

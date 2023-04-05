@@ -6,8 +6,8 @@
  * \date 4/4/2023
 */
 
-#ifndef MAIN_LAYERBUTTON_H
-#define MAIN_LAYERBUTTON_H
+#ifndef LAYERBUTTON_H
+#define LAYERBUTTON_H
 
 #include <QPushButton>
 
@@ -54,4 +54,4 @@ signals:
     void buttonClicked(int);
 };
 
-#endif // MAIN_LAYERBUTTON_H
+#endif // LAYERBUTTON_H

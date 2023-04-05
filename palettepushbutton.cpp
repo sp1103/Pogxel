@@ -1,4 +1,4 @@
-#include "model_palettepushbutton.h"
+#include "palettepushbutton.h"
 
 PalettePushButton::PalettePushButton(QWidget *parent, QColor color) :
     QPushButton(parent)

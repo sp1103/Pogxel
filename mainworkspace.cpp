@@ -1,4 +1,4 @@
-#include "main_workspace.h"
+#include "mainworkspace.h"
 
 MainWorkspace::MainWorkspace()
 {

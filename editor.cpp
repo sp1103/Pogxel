@@ -1,6 +1,6 @@
-#include "main_editor.h"
-#include "ui_main_editor.h"
-#include "form_timeline.h"
+#include "editor.h"
+#include "ui_editor.h"
+#include "timelineform.h"
 #include <QFile>
 
 
@@ -15,7 +15,7 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
 
 	// Connecting Color Menu to things that need color
 
-    connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::onSetColor);
+    connect(ui->c_widget, &ColorMenuForm::colorChange, &canvasModel, &MainWorkspace::onSetColor);
  
       //Connect the workspace to the layers widget to display the layers properly.
     connect(ui->layers_widget, &LayersForm::layerAdded, &canvasModel, &MainWorkspace::onAddLayer);

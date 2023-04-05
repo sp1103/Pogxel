@@ -2,8 +2,8 @@
  * Reviewed By Joren Larm
 */
 
-#include "form_tools.h"
-#include "ui_form_tools.h"
+#include "toolsform.h"
+#include "ui_toolsform.h"
 
 ToolsForm::ToolsForm(QWidget *parent) :
     QWidget(parent),

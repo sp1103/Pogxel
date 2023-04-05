@@ -7,14 +7,14 @@
  * \date 4/3/2023
 */
 
-#ifndef FORM_TIMELINE_H
-#define FORM_TIMELINE_H
+#ifndef TIMELINEFORM_H
+#define TIMELINEFORM_H
 
 #include <QWidget>
 #include <QRadioButton>
 #include <QButtonGroup>
 #include <QDir>
-#include "model_sequence.h"
+#include "sequence.h"
 
 namespace Ui {
 class TimelineForm;
@@ -176,4 +176,4 @@ public slots:
     void onSendError(const QString& message);
 };
 
-#endif // FORM_TIMELINE_H
+#endif // TIMELINEFORM_H

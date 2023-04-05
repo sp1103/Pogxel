@@ -5,13 +5,13 @@
  * \authors Isaac Glover, Joren Larm, Reviewed by Samuel Powell
 */
 
-#ifndef MAIN_WORKSPACE_H
-#define MAIN_WORKSPACE_H
+#ifndef MAINWORKSPACE_H
+#define MAINWORKSPACE_H
 
 #include "qgraphicsscene.h"
 #include <QObject>
 #include <QGraphicsPixmapItem>
-#include <ToolsEnum.h>
+#include <toolsenum.h>
 
 class MainWorkspace : public QObject
 {
@@ -166,4 +166,4 @@ signals:
     void sendError(const QString& errorMessage);
 };
 
-#endif // MAIN_WORKSPACE_H
+#endif // MAINWORKSPACE_H

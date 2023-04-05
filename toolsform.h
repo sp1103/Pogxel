@@ -7,11 +7,11 @@
  * \date 4/3/2023
 */
 
-#ifndef FORM_TOOLS_H
-#define FORM_TOOLS_H
+#ifndef TOOLSFORM_H
+#define TOOLSFORM_H
 
 #include <QWidget>
-#include <ToolsEnum.h>
+#include <toolsenum.h>
 
 namespace Ui {
 class ToolsForm;
@@ -66,4 +66,4 @@ private:
     Ui::ToolsForm *ui;
 };
 
-#endif // FORM_TOOLS_H
+#endif // TOOLSFORM_H

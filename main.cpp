@@ -1,4 +1,4 @@
-#include "main_editor.h"
+#include "editor.h"
 
 #include <QApplication>
 #include <QFile>

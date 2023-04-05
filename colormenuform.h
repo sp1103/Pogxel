@@ -7,20 +7,20 @@
  * \date 4/1/2023
 */
 
-#ifndef FORM_COLORMENU_H
-#define FORM_COLORMENU_H
+#ifndef COLORMENUFORM_H
+#define COLORMENUFORM_H
 
 #include "qcolordialog.h"
 #include <QWidget>
 
 namespace Ui {
-class Form_ColorMenu;
+class ColorMenuForm;
 }
 
 /*!
  * \brief The Form_ColorMenu class This is the widget of the dock titled "Color" It manages tasks to that effect.
  */
-class Form_ColorMenu : public QWidget
+class ColorMenuForm : public QWidget
 {
     Q_OBJECT
 
@@ -29,19 +29,19 @@ public:
      * \brief Form_ColorMenu Initializes this form to default settings
      * \param parent Represents the parent of this widget
      */
-    explicit Form_ColorMenu(QWidget *parent = nullptr);
+    explicit ColorMenuForm(QWidget *parent = nullptr);
 
     /*!
      * Procedure responsible for handling allocated resources upon destruction of this form
     */
-    ~Form_ColorMenu();
+    ~ColorMenuForm();
 
 private:
 
     /*!
      * \brief ui Member under which all ui elements are collected with the exception of the color dialog
      */
-    Ui::Form_ColorMenu *ui;
+    Ui::ColorMenuForm *ui;
 
     /*!
      * \brief currentColor Tracks the color that the user has currently selected
@@ -101,4 +101,4 @@ signals:
 
 };
 
-#endif // FORM_COLORMENU_H
+#endif // COLORMENUFORM_H

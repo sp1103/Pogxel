@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>Form_ColorMenu</class>
- <widget class="QWidget" name="Form_ColorMenu">
+ <class>ColorMenuForm</class>
+ <widget class="QWidget" name="ColorMenuForm">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -30,8 +30,8 @@
        <rect>
         <x>0</x>
         <y>0</y>
-        <width>147</width>
-        <height>281</height>
+        <width>141</width>
+        <height>275</height>
        </rect>
       </property>
       <layout class="QGridLayout" name="gridLayout_3">

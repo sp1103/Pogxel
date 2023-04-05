@@ -1,4 +1,4 @@
-#include "main_drawingcanvas.h"
+#include "drawingcanvas.h"
 
 DrawingCanvas::DrawingCanvas(QWidget* parent) : QGraphicsView(parent)
 {

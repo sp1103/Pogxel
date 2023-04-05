@@ -6,8 +6,8 @@
  * \date 4/4/2023
 */
 
-#ifndef MAIN_VISIBILITYBOX_H
-#define MAIN_VISIBILITYBOX_H
+#ifndef VISIBILITYBOX_H
+#define VISIBILITYBOX_H
 
 #include <QCheckBox>
 
@@ -52,4 +52,4 @@ signals:
     void checkClicked(int, bool);
 };
 
-#endif // MAIN_VISIBILITYBOX_H
+#endif // VISIBILITYBOX_H

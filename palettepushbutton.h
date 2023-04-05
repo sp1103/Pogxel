@@ -6,8 +6,8 @@
  * \date 4/4/2023
 */
 
-#ifndef MODEL_PALETTEPUSHBUTTON_H
-#define MODEL_PALETTEPUSHBUTTON_H
+#ifndef PALETTEPUSHBUTTON_H
+#define PALETTEPUSHBUTTON_H
 
 #include <QPushButton>
 #include <QObject>
@@ -47,4 +47,4 @@ signals:
 
 };
 
-#endif // MODEL_PALETTEPUSHBUTTON_H
+#endif // PALETTEPUSHBUTTON_H

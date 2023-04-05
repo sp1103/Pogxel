@@ -6,8 +6,8 @@
  * \date 4/3/2023
 */
 
-#ifndef MAIN_DRAWINGCANVAS_H
-#define MAIN_DRAWINGCANVAS_H
+#ifndef DRAWINGCANVAS_H
+#define DRAWINGCANVAS_H
 
 #include <QGraphicsView>
 #include <QMouseEvent>
@@ -52,4 +52,4 @@ signals:
     void mousePressed(QPoint);
 };
 
-#endif // MAIN_DRAWINGCANVAS_H
+#endif // DRAWINGCANVAS_H

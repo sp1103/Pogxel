@@ -9,42 +9,42 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    colormenuform.cpp \
     creationdialog.cpp \
-    form_colormenu.cpp \
-    form_layers.cpp \
-    form_timeline.cpp \
-    form_tools.cpp \
+    drawingcanvas.cpp \
+    editor.cpp \
+    layerbutton.cpp \
+    layersform.cpp \
     main.cpp \
-    main_drawingcanvas.cpp \
-    main_editor.cpp \
-    main_layerbutton.cpp \
-    main_visibilitybox.cpp \
-    main_workspace.cpp \
-    model_palettepushbutton.cpp \
-    model_sequence.cpp
+    mainworkspace.cpp \
+    palettepushbutton.cpp \
+    sequence.cpp \
+    timelineform.cpp \
+    toolsform.cpp \
+    visibilitybox.cpp
 
 HEADERS += \
-    ToolsEnum.h \
+    colormenuform.h \
     creationdialog.h \
-    form_colormenu.h \
-    form_layers.h \
-    form_timeline.h \
-    form_tools.h \
-    main_drawingcanvas.h \
-    main_editor.h \
-    main_layerbutton.h \
-    main_visibilitybox.h \
-    main_workspace.h \
-    model_palettepushbutton.h \
-    model_sequence.h
+    drawingcanvas.h \
+    editor.h \
+    layerbutton.h \
+    layersform.h \
+    mainworkspace.h \
+    palettepushbutton.h \
+    sequence.h \
+    timelineform.h \
+    toolsenum.h \
+    toolsform.h \
+    visibilitybox.h
 
 FORMS += \
+    colormenuform.ui \
     creationdialog.ui \
-    form_colormenu.ui \
-    form_layers.ui \
-    form_timeline.ui \
-    form_tools.ui \
-    main_editor.ui
+    editor.ui \
+    layersform.ui \
+    timelineform.ui \
+    toolsform.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

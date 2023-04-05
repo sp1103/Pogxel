@@ -1,4 +1,4 @@
-#include "main_visibilitybox.h"
+#include "visibilitybox.h"
 
 VisibilityBox::VisibilityBox(QWidget *parent) : QCheckBox(parent)
 {

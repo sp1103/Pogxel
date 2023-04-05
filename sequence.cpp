@@ -3,7 +3,7 @@
  * \date 4/4/23
  */
 
-#include "model_sequence.h"
+#include "sequence.h"
 #include <QPainter>
 #include <QJsonObject>
 #include <QJsonArray>

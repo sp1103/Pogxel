@@ -1,11 +1,11 @@
-#include "form_colormenu.h"
-#include "ui_form_colormenu.h"
-#include "model_palettepushbutton.h"
+#include "colormenuform.h"
+#include "ui_colormenuform.h"
+#include "palettepushbutton.h"
 
 
-Form_ColorMenu::Form_ColorMenu(QWidget *parent) :
+ColorMenuForm::ColorMenuForm(QWidget *parent) :
     QWidget(parent),
-    ui(new Ui::Form_ColorMenu)
+    ui(new Ui::ColorMenuForm)
 {
     ui->setupUi(this);
 
@@ -27,31 +27,31 @@ Form_ColorMenu::Form_ColorMenu(QWidget *parent) :
 
     // Button For Adding
 
-    connect(ui->add_color_button, &QAbstractButton::clicked, this, &Form_ColorMenu::onAddPaletteButton);
+    connect(ui->add_color_button, &QAbstractButton::clicked, this, &ColorMenuForm::onAddPaletteButton);
 
     // Button For Color Dialog
 
-    connect(ui->pick_color_button, &QAbstractButton::clicked, this, &Form_ColorMenu::setColor);
+    connect(ui->pick_color_button, &QAbstractButton::clicked, this, &ColorMenuForm::setColor);
 
     // Slider For Opacity
 
-    connect(ui->opacity_slider, &QAbstractSlider::valueChanged, this, &Form_ColorMenu::onOpacitySliderValueChanged);
+    connect(ui->opacity_slider, &QAbstractSlider::valueChanged, this, &ColorMenuForm::onOpacitySliderValueChanged);
 }
 
-Form_ColorMenu::~Form_ColorMenu()
+ColorMenuForm::~ColorMenuForm()
 {
     delete ui;
     delete colorDialogOptionsWidget;
 }
 
-void Form_ColorMenu::updateColorDisplay(const QColor& color)
+void ColorMenuForm::updateColorDisplay(const QColor& color)
 {
     QString style = QString("background-color:rgb(%1, %2, %3)")
             .arg(QString::number(color.red()), QString::number(color.green()), QString::number(color.blue()));
     ui->pick_color_button->setStyleSheet(style);
 }
 
-void Form_ColorMenu::onPaletteButtonClick(QColor color)
+void ColorMenuForm::onPaletteButtonClick(QColor color)
 {
     qDebug("Color %d %d %d", color.red(), color.green(), color.blue());
 
@@ -65,10 +65,10 @@ void Form_ColorMenu::onPaletteButtonClick(QColor color)
     emit colorChange(currentColor);
 }
 
-void Form_ColorMenu::onAddPaletteButton()
+void ColorMenuForm::onAddPaletteButton()
 {
     PalettePushButton* paletteButton = new PalettePushButton(ui->scrollAreaWidgetContents, currentColor);
-    connect(paletteButton, &PalettePushButton::sendColor, this, &Form_ColorMenu::onPaletteButtonClick);
+    connect(paletteButton, &PalettePushButton::sendColor, this, &ColorMenuForm::onPaletteButtonClick);
     ui->palette_grid->addWidget(paletteButton, currentPaletteRow, currentPaletteColumn);
 
     qDebug("%d, %d", (int)currentPaletteColumn, (int)currentPaletteRow);
@@ -82,7 +82,7 @@ void Form_ColorMenu::onAddPaletteButton()
 
 }
 
-void Form_ColorMenu::setColor()
+void ColorMenuForm::setColor()
 {
     const QColorDialog::ColorDialogOptions options = QFlag(colorDialogOptionsWidget->options());
     const QColor color = QColorDialog::getColor(Qt::green, this, "Select Color", options);
@@ -102,7 +102,7 @@ void Form_ColorMenu::setColor()
     }
 }
 
-void Form_ColorMenu::onOpacitySliderValueChanged(int value)
+void ColorMenuForm::onOpacitySliderValueChanged(int value)
 {
     qDebug("Slider Value %d", value);
 

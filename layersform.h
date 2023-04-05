@@ -6,8 +6,8 @@
  * \date 4/1/2023
 */
 
-#ifndef FORM_LAYERS_H
-#define FORM_LAYERS_H
+#ifndef LAYERSFORM_H
+#define LAYERSFORM_H
 
 #include "qlabel.h"
 #include <QWidget>
@@ -125,4 +125,4 @@ private:
     void addLayerToDisplay(QPixmap, int);
 };
 
-#endif // FORM_LAYERS_H
+#endif // LAYERSFORM_H

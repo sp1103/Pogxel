@@ -1,13 +1,5 @@
 <RCC>
     <qresource prefix="/graphics">
-        <file>images/duck_appendages_1.png</file>
-        <file>images/duck_appendages_2.png</file>
-        <file>images/duck_appendages_3.png</file>
-        <file>images/duck_appendages_4.png</file>
-        <file>images/duck_body_1.png</file>
-        <file>images/duck_body_2.png</file>
-        <file>images/duck_body_3.png</file>
-        <file>images/duck_body_4.png</file>
         <file>images/grid.png</file>
         <file>images/onion_icon.png</file>
         <file>images/pen_icon.png</file>

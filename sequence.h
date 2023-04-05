@@ -6,8 +6,8 @@
  * \date 4/4/2023
 */
 
-#ifndef MODEL_SEQUENCE_H
-#define MODEL_SEQUENCE_H
+#ifndef SEQUENCE_H
+#define SEQUENCE_H
 
 #include <QWidget>
 #include <QTimer>
@@ -153,4 +153,4 @@ public slots:
     void onOnionSkinClicked(bool isClicked);
 };
 
-#endif // MODEL_SEQUENCE_H
+#endif // SEQUENCE_H
