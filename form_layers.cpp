@@ -109,7 +109,9 @@ void LayersForm::addLayerToDisplay(QPixmap layer, int index)
 {
     //Adds a label to display the pixmap
     QLabel* display = new QLabel();
-    display->setPixmap(layer);
+    display->setScaledContents(true);
+    display->setMaximumSize(32, 32);
+    display->setPixmap(layer.scaledToHeight(32));
 
     ui->display_layout->insertWidget(0, display);
     layerDisplays.append(display);
