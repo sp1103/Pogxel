@@ -325,3 +325,13 @@ void Sequence::onOnionSkinClicked(bool isClicked)
     emit toggleOnionSkin(previousFrames);
 }
 
+unsigned int Sequence::getWidth()
+{
+    return size.width();
+}
+
+unsigned int Sequence::getHeight()
+{
+    return size.height();
+}
+

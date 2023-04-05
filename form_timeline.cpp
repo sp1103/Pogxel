@@ -93,6 +93,7 @@ void TimelineForm::initSequence()
  */
 void TimelineForm::onNewProject(int size)
 {
+    qDebug("init new sequence size: %d", size);
     delete sequence;
     sequence = new Sequence(size, size, this);
     for (auto button : frameSelectors->buttons()) {
@@ -169,10 +170,13 @@ void TimelineForm::onImportPng()
     QString file = QFileDialog::getOpenFileName(this, "Select File to Import", QDir::homePath(), tr("*.png"));
     QImage image(file);
     int width = image.width();
+    qDebug("import width: %d", width);
     int height = image.height();
-    if (width == height && width == sequence->width())
+    qDebug("import height: %d", height);
+    qDebug("import sequence width: %d", sequence->getWidth());
+    if (width == height && width == sequence->getWidth())
         sequence->addLayer(QPixmap::fromImage(image));
-    else if (height == sequence->height() && width % height == 0) {
+    else if (height == sequence->getHeight() && width % height == 0) {
         // add a sprite sheet on a series of frames on their own layer, creating new frames if need
         int ssFrameCount = width / height;
         for (int i = 0; i < ssFrameCount; ++i) {
@@ -204,8 +208,8 @@ void TimelineForm::onImportPng()
 void TimelineForm::onExportSpritesheet()
 {
     const QString file = QFileDialog::getSaveFileName(this, "Select File to Export", QDir::homePath(), tr("*.png"));
-    int width = sequence->width() * sequence->getFrameCount();
-    int height = sequence->height();
+    int width = sequence->getWidth() * sequence->getFrameCount();
+    int height = sequence->getHeight();
     QImage toSave(width, height, QImage::Format_ARGB32);
     int frameIdx = 0;
     for (const QImage& frame : sequence->getFlattenedFrames()) {

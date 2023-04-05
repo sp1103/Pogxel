@@ -40,6 +40,10 @@ public:
     // allows iteration of frames in this QList frames with a pointer
     QList<QImage> getFlattenedFrames();
 
+    // get dimensions
+    unsigned int getWidth();
+    unsigned int getHeight();
+
 
 
 
