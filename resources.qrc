@@ -12,5 +12,9 @@
         <file>images/onion_icon.png</file>
         <file>images/pen_icon.png</file>
         <file>images/eraser_icon.png</file>
+        <file>images/play_icon.png</file>
+        <file>images/plus_icon.png</file>
+        <file>images/minus_icon.png</file>
+        <file>images/stop_icon.png</file>
     </qresource>
 </RCC>

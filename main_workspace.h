@@ -2,7 +2,7 @@
  * The main workspace organizes the functioning of the undocked features of the editor
  * Canvas Drawing, preview, etc.
  *
- * \authors Isaac Glover, Joren Larm
+ * \authors Isaac Glover, Joren Larm, Reviewed by Samuel Powell
 */
 
 #ifndef MAIN_WORKSPACE_H

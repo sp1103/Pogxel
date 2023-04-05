@@ -2,7 +2,7 @@
  * The main window of the Pogxel Sprite Editor
  * All ui classes are subordinate, and collected under it.
  *
- * \authors Joren Larm, Charles Knudson, Isaac Glover, Samuel Powell, Spencer Robinson
+ * \authors Joren Larm, Charles Knudson, Isaac Glover, Samuel Powell, Spencer Robinson, Reviewed By Samuel Powell
  * \date 4/3/2023
 */
 

@@ -20,6 +20,18 @@ TimelineForm::TimelineForm(QWidget *parent) :
     QIcon onionSkinIcon(":/graphics/images/onion_icon");
     ui->onion_skin_button->setIcon(onionSkinIcon);
 
+    QIcon plusIcon(":/graphics/images/plus_icon");
+    ui->add_frame_button->setIcon(plusIcon);
+
+    QIcon minusIcon(":/graphics/images/minus_icon");
+    ui->delete_frame_button->setIcon(minusIcon);
+
+    QIcon playIcon(":/graphics/images/play_icon");
+    ui->play_sequence_button->setIcon(playIcon);
+
+    QIcon stopIcon(":/graphics/images/stop_icon");
+    ui->stop_sequence_button->setIcon(stopIcon);
+
     //Populate frame rate box
     ui->fps_combo_box->addItem("6");
     ui->fps_combo_box->addItem("8");

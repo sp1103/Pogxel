@@ -2,7 +2,7 @@
  * The Drawing canvas regards the drawable area of the program
  * It tracks information for editing the behind the scenes data
  *
- * \authors Isaac Glover, Documentation by Joren Larm
+ * \authors Isaac Glover, Documentation by Joren Larm, Reviewed by Samuel Powell
  * \date 4/3/2023
 */
 
