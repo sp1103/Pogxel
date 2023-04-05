@@ -151,14 +151,14 @@ void TimelineForm::onSaveFile()
 {
     QString file = QFileDialog::getSaveFileName(this, "Select File to Save", QDir::homePath(), tr("*.ssp"));
     if (!saveSequenceToFile(file))
-        qDebug("error saving file");
+        emit sendError("Error: Could not save file");
 }
 
 void TimelineForm::onLoadFile()
 {
     QString file = QFileDialog::getOpenFileName(this, "Select File to Open", QDir::homePath(), tr("*.ssp"));
     if (!loadSequenceFromFile(file))
-        qDebug("error loading file");
+        emit sendError("Error: Could not load file");
 }
 
 void TimelineForm::onImportPng()
@@ -218,7 +218,7 @@ void TimelineForm::onExportSpritesheet()
         frameIdx++;
     }
     if (!toSave.save(file))
-        qDebug("error exporting sprite sheet");
+        emit sendError("Error: Could not export spritesheet");
 }
 
 bool TimelineForm::saveSequenceToFile(const QString& filename)
