@@ -11,6 +11,12 @@ LayersForm::LayersForm(QWidget *parent) :
 {
     ui->setupUi(this);
 
+    QIcon plusIcon(":/graphics/images/plus_icon");
+    ui->add_layer_button->setIcon(plusIcon);
+
+    QIcon minusIcon(":/graphics/images/minus_icon");
+    ui->delete_layer_button->setIcon(minusIcon);
+
     connect(ui->add_layer_button, &QPushButton::clicked, this, &LayersForm::onAddLayerButton);
     connect(ui->delete_layer_button, &QPushButton::clicked, this, &LayersForm::onDeleteLayerButton);
 }
