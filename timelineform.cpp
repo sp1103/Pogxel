@@ -183,10 +183,7 @@ void TimelineForm::onImportPng()
     QString file = QFileDialog::getOpenFileName(this, "Select File to Import", path, tr("*.png"));
     QImage image(file);
     unsigned int width = image.width();
-    qDebug("import width: %d", width);
     unsigned int height = image.height();
-    qDebug("import height: %d", height);
-    qDebug("import sequence width: %d", sequence->getWidth());
     if (width == height && width == sequence->getWidth())
         sequence->addLayer(QPixmap::fromImage(image));
     else if (height == sequence->getHeight() && width % height == 0) {
@@ -262,7 +259,6 @@ bool TimelineForm::loadSequenceFromFile(const QString& filename)
 {
     QFile loadFile(filename);
     if (!loadFile.open(QIODevice::ReadOnly)){
-        qDebug("error reading file");
         return false;
     }
 

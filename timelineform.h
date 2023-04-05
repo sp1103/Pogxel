@@ -3,7 +3,7 @@
  * It also handles the playing and stopping of an animation
  * It provides a display to that effect.
  *
- * \authors Charles Knudson
+ * \authors Charles Knudson, Reviewed by: Isaac Glover
  * \date 4/3/2023
 */
 
