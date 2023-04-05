@@ -20,5 +20,4 @@ public:
     enum Tools {pencilTool, eraserTool};
 };
 
-
 #endif // TOOLSENUM_H
