@@ -2,7 +2,7 @@
  * Visibility Buttons allow visibility control of the layers of the currently selected frame,
  * they allow hiding/unhiding of the layer they represent
  *
- * \author Isaac Glover, Documentation by Joren Larm
+ * \author Isaac Glover, Documentation by Joren Larm, Reviewed by Samuel Powell
  * \date 4/4/2023
 */
 

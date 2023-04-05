@@ -2,7 +2,7 @@
  * Layer buttons permit access to the layers of the currently selected frame,
  * they allow selection of the layer they represent
  *
- * \author Isaac Glover, Documentation by Joren Larm
+ * \author Isaac Glover, Documentation by Joren Larm, Reviewed by Samuel Powell
  * \date 4/4/2023
 */
 
