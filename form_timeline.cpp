@@ -169,9 +169,9 @@ void TimelineForm::onImportPng()
 {
     QString file = QFileDialog::getOpenFileName(this, "Select File to Import", QDir::homePath(), tr("*.png"));
     QImage image(file);
-    int width = image.width();
+    unsigned int width = image.width();
     qDebug("import width: %d", width);
-    int height = image.height();
+    unsigned int height = image.height();
     qDebug("import height: %d", height);
     qDebug("import sequence width: %d", sequence->getWidth());
     if (width == height && width == sequence->getWidth())
@@ -182,8 +182,8 @@ void TimelineForm::onImportPng()
         for (int i = 0; i < ssFrameCount; ++i) {
             QImage layer(width, height, QImage::Format_ARGB32);
             // fill in pixels top to bottom here
-            for (int col = i * height; col < height * (i + 1); ++col) {
-                for (int row = 0; row < height; ++row) {
+            for (unsigned int col = i * height; col < height * (i + 1); ++col) {
+                for (unsigned int row = 0; row < height; ++row) {
                     layer.setPixelColor(col % height, row, image.pixelColor(col, row));
                 }
             }
