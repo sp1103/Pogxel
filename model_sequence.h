@@ -13,7 +13,6 @@
 #include <QTimer>
 #include <QPixmap>
 #include <QGraphicsScene>
-#include <QErrorMessage>
 
 /*!
  * \brief The Sequence class represents a series of images as part of an animation.
@@ -94,7 +93,6 @@ private:
 
     // can house a persistent frame timer dedicated to this
     QTimer* frameTimer;
-    QTimer* errorTimer;
     // will tell the frame timer how long to go for
     unsigned int frameDuration;
 
@@ -121,9 +119,7 @@ signals:
 
     void toggleOnionSkin(QList<QPixmap>);
 
-    void errorGiven(const QString& errorMessage);
-
-    void removeErrorMessage();
+    void sendError(const QString& errorMessage);
 
 public slots:
     // signals received from Ui
@@ -147,9 +143,6 @@ public slots:
      * @brief onOnionSkinClicked Tells the workspace to toggle onion skin
      */
     void onOnionSkinClicked(bool isClicked);
-
-    void clearErrorMessage();
-
 };
 
 #endif // MODEL_SEQUENCE_H

@@ -10,6 +10,9 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
 {
     ui->setupUi(this);
 
+    errorTimer = new QTimer(this);
+    errorTimer->setSingleShot(true);
+
 	// Connecting Color Menu to things that need color
 
     connect(ui->c_widget, &Form_ColorMenu::colorChange, &canvasModel, &MainWorkspace::onSetColor);
@@ -51,6 +54,10 @@ Editor::Editor(MainWorkspace& canvasModel, QWidget *parent)
     //Connect the keyboard inputs
     connect(this, &Editor::onionShortcutPressed, ui->td_widget, &TimelineForm::onOnionShortcutPressed);
 
+    //Connect all error propagation from other ui docks
+    connect(ui->td_widget, &TimelineForm::sendError, this, &Editor::onSendError);
+    connect(errorTimer, &QTimer::timeout, this, &Editor::onErrorTimeout);
+
     // Ensures reliable behavior cross platform
     int result = 0;
     while(!result)
@@ -89,4 +96,14 @@ void Editor::onDisplayScene(QGraphicsScene* scene)
     ui->workspace_view->scale(ui->workspace_view->height()/(scene->height()),ui->workspace_view->height()/(scene->width()));
 }
 
+void Editor::onSendError(const QString& message)
+{
+    ui->error_label->setText(message);
+    errorTimer->start(3000);
+}
+
+void Editor::onErrorTimeout()
+{
+    ui->error_label->setText("");
+}
 

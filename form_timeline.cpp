@@ -51,12 +51,8 @@ TimelineForm::~TimelineForm()
 // and reinitializing all buttons that signal it
 void TimelineForm::initSequence()
 {
-    // set error label text color to red
-    ui->error_message_label->setStyleSheet("color: red");
-
     // error messages for user, red text underneath drawing canvas
-    connect(sequence, &Sequence::errorGiven, ui->error_message_label, &QLabel::setText);
-    connect(sequence, &Sequence::removeErrorMessage, ui->error_message_label, &QLabel::clear);
+    connect(sequence, &Sequence::sendError, this, &TimelineForm::onSendError);
 
     // forward active scene signal from timeline data for use in main workspace and preview window
     connect(sequence, &Sequence::activeScene, this, &TimelineForm::onActiveScene);
@@ -200,6 +196,7 @@ void TimelineForm::onImportPng()
         }
     }
     else qDebug("Imported images/spritesheets must be square (width mod height == 0) and match current project size.");
+    sequence->setActiveFrame(sequence->getActiveFrame());
 }
 
 /*!
@@ -271,6 +268,11 @@ bool TimelineForm::loadSequenceFromFile(const QString& filename)
 void TimelineForm::onOnionShortcutPressed()
 {
     ui->onion_skin_button->click();
+}
+
+void TimelineForm::onSendError(const QString& message)
+{
+    emit sendError(message);
 }
 
 

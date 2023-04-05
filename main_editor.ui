@@ -17,6 +17,9 @@
    <layout class="QGridLayout" name="gridLayout_2">
     <item row="5" column="2">
      <widget class="QWidget" name="viewport" native="true">
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
       <widget class="DrawingCanvas" name="workspace_view">
        <property name="geometry">
         <rect>
@@ -57,6 +60,28 @@
          <width>171</width>
          <height>161</height>
         </rect>
+       </property>
+      </widget>
+      <widget class="QLabel" name="error_label">
+       <property name="geometry">
+        <rect>
+         <x>50</x>
+         <y>610</y>
+         <width>891</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>Fira Sans</family>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(224, 27, 36);</string>
+       </property>
+       <property name="text">
+        <string/>
        </property>
       </widget>
      </widget>

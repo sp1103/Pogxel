@@ -16,6 +16,7 @@
 #include <QCheckBox>
 #include "creationdialog.h"
 #include "main_workspace.h"
+#include <QTimer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Editor; }
@@ -51,6 +52,8 @@ private:
 
     CreationDialog creationDialog;
 
+    QTimer* errorTimer;
+
 protected:
 
     /*!
@@ -66,6 +69,9 @@ public slots:
      * \param scene
      */
     void onDisplayScene(QGraphicsScene* scene);
+
+    void onSendError(const QString& error);
+    void onErrorTimeout();
 
 signals:
 

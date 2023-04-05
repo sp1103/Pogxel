@@ -89,6 +89,8 @@ signals:
      */
     void toggleOnionSkin(QList<QPixmap>);
 
+    void sendError(const QString& message);
+
 public slots:
     // relays to propagate signals from Ui user interactions
 
@@ -138,6 +140,8 @@ public slots:
      * @brief onOnionShortcutPressed toggles the onion skin button.
      */
     void onOnionShortcutPressed();
+
+    void onSendError(const QString& message);
 };
 
 #endif // FORM_TIMELINE_H

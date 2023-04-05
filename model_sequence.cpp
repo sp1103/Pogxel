@@ -24,11 +24,8 @@ Sequence::Sequence(unsigned int sizeX, unsigned int sizeY, QWidget *parent)
 {
     // went for the single shot option -- gets retriggered by playSequence() itself
     frameTimer = new QTimer(this);
-    errorTimer = new QTimer(this);
-    errorTimer->setSingleShot(true);
     frameTimer->setSingleShot(true);
     connect(frameTimer, &QTimer::timeout, this, &Sequence::playSequence);
-    connect(errorTimer, &QTimer::timeout, this, &Sequence::clearErrorMessage);
 
     // frame and layer 0 should be initialized from main workspace when new project clicked
 }
@@ -36,7 +33,6 @@ Sequence::Sequence(unsigned int sizeX, unsigned int sizeY, QWidget *parent)
 Sequence::~Sequence()
 {
     delete frameTimer;
-    delete errorTimer;
     // afaik, a good way to scrub the list
     for (auto frame : frames) {
         delete frame;
@@ -76,8 +72,7 @@ void Sequence::deleteFrame()
 {
     if (frames.size() == 1) {
         const QString error = "Error: Last Frame Can Not Be Deleted";
-        errorTimer->start(3000);
-        emit errorGiven(error);
+        emit sendError(error);
         return; //Want to prevent last frame from being deleted and causing a crash
     }
 
@@ -141,8 +136,7 @@ void Sequence::setFrameRate(const QString& frameString) {
     unsigned int frames = frameString.toUInt(&parseSuccess);
     if (!parseSuccess || frames < 1 || frames > 24){
         const QString error = "Error: Invalid Frame Rate Requested -- Must Be Range [1, 24]";
-        errorTimer->start(3000);
-        emit errorGiven(error);
+        emit sendError(error);
         return;
     }
     frameDuration = 1000 / (frames);
@@ -182,10 +176,6 @@ unsigned int Sequence::getFrameCount()
 bool Sequence::isPlaying()
 {
     return m_isPlaying;
-}
-
-void Sequence::clearErrorMessage() {
-    emit removeErrorMessage();
 }
 
 // --------------------- SERIALIZATION --------------------
