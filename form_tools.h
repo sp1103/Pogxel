@@ -3,7 +3,7 @@
  * It also handles the playing and stopping of an animation
  * It provides a display to that effect.
  *
- * \authors Isaac Glover, Joren Larm
+ * \authors Isaac Glover, Reviewed by: Joren Larm
  * \date 4/3/2023
 */
 
@@ -24,8 +24,6 @@ class ToolsForm : public QWidget
 {
     Q_OBJECT
 
-    enum Tools {pencilTool = 1, eraserTool = 0};
-
 public:
 
     /*!
@@ -35,7 +33,7 @@ public:
     explicit ToolsForm(QWidget *parent = nullptr);
 
     /*!
-     * Procedure for managing allocated resources upon destruction
+     * \brief Procedure for managing allocated resources upon destruction
     */
     ~ToolsForm();
 

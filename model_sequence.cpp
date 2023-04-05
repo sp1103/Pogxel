@@ -1,5 +1,5 @@
 /*!
- * \authors Charles Knudson, Samuel Powell
+ * \authors Charles Knudson, Samuel Powell, Reviewed by: Joren Larm
  * \date 4/4/23
  */
 
@@ -41,10 +41,8 @@ Sequence::~Sequence()
 
 // insert a new frame immediately after the active frame in the sequence
 // fix this to have an optional pixmap passed in
-void Sequence::addFrame() {
-//    if (frames.size() == 20) { //Some max to be decided
-//        //Show error message
-//    }
+void Sequence::addFrame()
+{
     qDebug("frame added"); //Just for testing purposes
     QGraphicsScene* newScene = new QGraphicsScene(QRect(0, 0, size.width(), size.height()));
     QPixmap baseLayerTransparent(size);
