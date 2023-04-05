@@ -73,7 +73,10 @@ Editor::~Editor()
 void Editor::keyPressEvent(QKeyEvent* event)
 {
     if (event->key() == Qt::Key_Escape)
+    {
+        ui->td_widget->onSaveFile();
         QApplication::quit();
+    }
 
     if (event->key() == Qt::Key_B) //B key pressed
         ui->tooldoc_widget->onPenToolClicked();
