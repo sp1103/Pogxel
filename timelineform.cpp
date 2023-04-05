@@ -1,5 +1,5 @@
 /*!
- * \authors Charles Knudson
+ * \authors Charles Knudson, Reviewed by: Isaac Glover
  * \date 4/4/23
  */
 
@@ -93,12 +93,8 @@ void TimelineForm::initSequence()
     sequence->onAddFrame();
 }
 
-/*!
- * \brief TimelineForm::onNewProject provides a means of initializing to a select size when the
- * 			user clicks "new" button
- *
- * \param scene
- */
+//TimelineForm::onNewProject provides a means of initializing to a select size when the
+//user clicks "new" button
 void TimelineForm::onNewProject(int size)
 {
     qDebug("init new sequence size: %d", size);
@@ -182,10 +178,7 @@ void TimelineForm::onImportPng()
     QString file = QFileDialog::getOpenFileName(this, "Select File to Import", path, tr("*.png"));
     QImage image(file);
     unsigned int width = image.width();
-    qDebug("import width: %d", width);
     unsigned int height = image.height();
-    qDebug("import height: %d", height);
-    qDebug("import sequence width: %d", sequence->getWidth());
     if (width == height && width == sequence->getWidth())
         sequence->addLayer(QPixmap::fromImage(image));
     else if (height == sequence->getHeight() && width % height == 0) {
@@ -215,9 +208,7 @@ void TimelineForm::onImportPng()
     sequence->setActiveFrame(sequence->getActiveFrame());
 }
 
-/*!
- * \brief TimelineForm::onExportSpritesheet saves a png the height of the project and width = size * frame count
- */
+//TimelineForm::onExportSpritesheet saves a png the height of the project and width = size * frame count
 void TimelineForm::onExportSpritesheet()
 {
     QString path = getPath();
@@ -261,7 +252,6 @@ bool TimelineForm::loadSequenceFromFile(const QString& filename)
 {
     QFile loadFile(filename);
     if (!loadFile.open(QIODevice::ReadOnly)){
-        qDebug("error reading file");
         return false;
     }
 
@@ -290,9 +280,7 @@ void TimelineForm::onSendError(const QString& message)
     emit sendError(message);
 }
 
-/*!
- * \brief TimelineForm::setPath sets last used path if exists, home path otherwise
- */
+//TimelineForm::setPath sets last used path if exists, home path otherwise
 QString TimelineForm::getPath()
 {
     return lastFilePath.size() > 0 ? lastFilePath : QDir::homePath();

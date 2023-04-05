@@ -3,7 +3,7 @@
  * It also handles the playing and stopping of an animation
  * It provides a display to that effect.
  *
- * \authors Charles Knudson
+ * \authors Charles Knudson, Reviewed by: Isaac Glover
  * \date 4/3/2023
 */
 
@@ -77,6 +77,25 @@ private:
      */
     void removeFrameSelector();
 
+    /*!
+     * \brief initSequence initializes a new sequence and buttons and connects all signals
+     */
+    void initSequence();
+
+    /*!
+     * \brief saveSequenceToFile Saves the current sequence to a new file.
+     * \param path The filepath to save at.
+     * \return
+     */
+    bool saveSequenceToFile(const QString& path);
+
+    /*!
+     * \brief loadSequenceFromFile Loads a sequence from the file and opens it.
+     * \param path The filepath of the sequence.
+     * \return
+     */
+    bool loadSequenceFromFile(const QString& path);
+
 signals:
 
     /*!
@@ -92,8 +111,8 @@ signals:
      */
     void frameRateChanged(const QString& frameString);
 
-    /**
-     * @brief toggleOnionSkin Tells the workspace to toggle onion skin
+    /*!
+     * \brief toggleOnionSkin Tells the workspace to toggle onion skin
      */
     void toggleOnionSkin(QList<QPixmap>);
 
@@ -124,24 +143,10 @@ public slots:
      */
     void onSaveFile();
 
-    /**
-     * @brief saveSequenceToFile Saves the current sequence to a new file.
-     * @param path The filepath to save at.
-     * @return
-     */
-    bool saveSequenceToFile(const QString& path);
-
     /*!
      * \brief onLoadFile Handles the event that the user wants to load a file
      */
     void onLoadFile();
-
-    /**
-     * @brief loadSequenceFromFile Loads a sequence from the file and opens it.
-     * @param path The filepath of the sequence.
-     * @return
-     */
-    bool loadSequenceFromFile(const QString& path);
 
     /*!
      * \brief onNewProject reinitializes to starting state when user clicks "new"
@@ -149,29 +154,24 @@ public slots:
      */
     void onNewProject(int size);
 
-    /**
-     * @brief onImportPng Called when importPng has been clicked. Imports a given png to a layer.
+    /*!
+     * \brief onImportPng Called when importPng has been clicked. Imports a given png to a layer.
      */
     void onImportPng();
 
-    /**
-     * @brief onExportSpritesheet Called when export spritesheet has been clicked. This exports the current file to a spritesheet.
+    /*!
+     * \brief onExportSpritesheet Called when export spritesheet has been clicked. This exports the current file to a spritesheet.
      */
     void onExportSpritesheet();
 
     /*!
-     * \brief initSequence initializes a new sequence and buttons and connects all signals
-     */
-    void initSequence();
-
-    /**
-     * @brief onOnionShortcutPressed toggles the onion skin button.
+     * \brief onOnionShortcutPressed toggles the onion skin button.
      */
     void onOnionShortcutPressed();
 
-    /**
-     * @brief onSendError Passes an error message from the sequence to the editor.
-     * @param message The error message to be sent.
+    /*!
+     * \brief onSendError Passes an error message from the sequence to the editor.
+     * \param message The error message to be sent.
      */
     void onSendError(const QString& message);
 };
