@@ -40,6 +40,10 @@ void LayersForm::onAddLayerButton()
         currentLayer = layerButtons[0];
         onLayerClickedButton(0);
     }
+    else //Select the layer
+    {
+        layerButtons[layerButtons.count()-1]->click();
+    }
 }
 
 void LayersForm::onLayerClickedButton(int layer)
